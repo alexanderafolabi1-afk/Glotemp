@@ -81,6 +81,13 @@
   <link rel="stylesheet" href="/styles.css?v=60" />
   <link rel="stylesheet" href="/daily-checkin.css" />
 
+  <!-- LCP: the hero background (CSS url(), so otherwise discovered only after
+       styles.css is parsed) and the instrument image. Lighthouse mobile
+       flagged LCP at 11.4s with "request not discoverable in initial
+       document" and "fetchpriority=high should be applied". -->
+  <link rel="preload" as="image" href="/assets/hero-dusk.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/instrument-base.png" fetchpriority="high" />
+
   <script src="/glotemp-analytics.js" defer></script>
 </head>
 <body>
@@ -208,7 +215,7 @@
         <div class="hero-instrument" id="hero-instrument" tabindex="0" role="img" aria-label="Live instrument for the pinned city">
           <div class="hero-instrument-inner">
             <div class="hero-instrument-glow" id="hero-instrument-glow" aria-hidden="true"></div>
-            <img class="hero-instrument-base" src="/assets/instrument-base.png" alt="" aria-hidden="true" width="1024" height="1024">
+            <img class="hero-instrument-base" src="/assets/instrument-base.png" alt="" aria-hidden="true" width="1024" height="1024" fetchpriority="high" decoding="async">
             <svg class="hero-instrument-live" id="hero-instrument-live" viewBox="0 0 1024 1024" aria-hidden="true"></svg>
             <div class="hero-instrument-weather" id="hero-instrument-weather" aria-hidden="true"></div>
             <!-- Full-housing weather layer (rings + edges, not just the
@@ -280,7 +287,7 @@
           </svg>
           <div class="instrument-visual">
             <div class="instrument-weather" aria-hidden="true"></div>
-            <img class="instrument-image" src="/assets/barometer-equilibrium.png" alt="Barometer" width="300" height="537">
+            <img class="instrument-image" loading="lazy" decoding="async" src="/assets/barometer-equilibrium.png" alt="Barometer" width="300" height="537">
           </div>
           <div class="instrument-label">
             <span class="instrument-city-name">-</span>
@@ -293,7 +300,7 @@
           </svg>
           <div class="instrument-visual">
             <div class="instrument-weather" aria-hidden="true"></div>
-            <img class="instrument-image" src="/assets/barometer-warm.png" alt="Barometer" width="300" height="537">
+            <img class="instrument-image" loading="lazy" decoding="async" src="/assets/barometer-warm.png" alt="Barometer" width="300" height="537">
           </div>
           <div class="instrument-label">
             <span class="instrument-city-name">-</span>
@@ -306,7 +313,7 @@
           </svg>
           <div class="instrument-visual">
             <div class="instrument-weather" aria-hidden="true"></div>
-            <img class="instrument-image" src="/assets/barometer-equilibrium.png" alt="Barometer" width="300" height="537">
+            <img class="instrument-image" loading="lazy" decoding="async" src="/assets/barometer-equilibrium.png" alt="Barometer" width="300" height="537">
           </div>
           <div class="instrument-label">
             <span class="instrument-city-name">-</span>
@@ -319,7 +326,7 @@
           </svg>
           <div class="instrument-visual">
             <div class="instrument-weather" aria-hidden="true"></div>
-            <img class="instrument-image" src="/assets/barometer-low.png" alt="Barometer" width="300" height="537">
+            <img class="instrument-image" loading="lazy" decoding="async" src="/assets/barometer-low.png" alt="Barometer" width="300" height="537">
           </div>
           <div class="instrument-label">
             <span class="instrument-city-name">-</span>
@@ -332,7 +339,7 @@
           </svg>
           <div class="instrument-visual">
             <div class="instrument-weather" aria-hidden="true"></div>
-            <img class="instrument-image" src="/assets/barometer-charged.png" alt="Barometer" width="300" height="537">
+            <img class="instrument-image" loading="lazy" decoding="async" src="/assets/barometer-charged.png" alt="Barometer" width="300" height="537">
           </div>
           <div class="instrument-label">
             <span class="instrument-city-name">-</span>
