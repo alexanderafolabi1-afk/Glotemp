@@ -2,6 +2,7 @@
 
 // Generate sitemap.xml for every indexable URL on the site.
 const fs = require('fs');
+const { execSync } = require('child_process');
 
 // Load cities data
 const citiesDataContent = fs.readFileSync('./cities-data.js', 'utf8');
@@ -80,22 +81,51 @@ comparePairs(topCities).forEach(slug => {
 // timestamp, not per-page freshness data, and is applied identically to
 // every URL for that reason -- it tells a crawler "this sitemap was
 // produced at this time," nothing more specific than that.
-const BUILD_TIMESTAMP = new Date().toISOString();
+
+// ---- lastmod: real last-change dates, from git history -------------------
+// Previously every URL carried the same BUILD_TIMESTAMP (the moment this
+// script ran), which tells crawlers nothing and trains them to ignore the
+// field. Now each URL's <lastmod> is the date of the last commit that
+// touched the file that serves it. A URL whose file can't be found, or a
+// checkout with no history (e.g. a depth-1 CI clone), gets NO <lastmod>
+// rather than a made-up one. In CI use actions/checkout with fetch-depth: 0.
+const lastCommit = new Map();
+try {
+  const log = execSync('git log --format=@%cI --name-only', { maxBuffer: 512 * 1024 * 1024 }).toString();
+  let when = null;
+  for (const line of log.split('\n')) {
+    if (line.startsWith('@')) { when = line.slice(1); continue; }
+    if (line && when && !lastCommit.has(line)) lastCommit.set(line, when);
+  }
+} catch (e) {
+  console.warn('Could not read git history; sitemap will have no <lastmod>:', e.message);
+}
+const missing = [];
+function lastmodFor(loc) {
+  const p = loc.replace('https://glo-temp.com', '').replace(/^\//, '').replace(/\/$/, '');
+  const candidates = p === '' ? ['index.html'] : [`${p}/index.html`, `${p}.html`];
+  for (const c of candidates) if (lastCommit.has(c)) return lastCommit.get(c);
+  missing.push(loc);
+  return null;
+}
+
 
 // Generate sitemap XML
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.map(url => `  <url>
-    <loc>${url.loc}</loc>
-    <lastmod>${BUILD_TIMESTAMP}</lastmod>
-    <changefreq>${url.changefreq}</changefreq>
-    <priority>${url.priority}</priority>
-  </url>`).join('\n')}
+${urls.map(url => {
+  const lm = lastmodFor(url.loc);
+  return `  <url>
+    <loc>${url.loc}</loc>${lm ? `
+    <lastmod>${lm}</lastmod>` : ''}
+  </url>`;
+}).join('\n')}
 </urlset>`;
 
 fs.writeFileSync('./sitemap.xml', sitemapXml);
+if (missing.length) console.warn(`⚠️  ${missing.length} URLs have no source file / history, emitted without <lastmod>, e.g. ${missing.slice(0, 3).join(', ')}`);
 console.log(`✅ Generated sitemap with ${urls.length} URLs`);
 console.log(`   - 1 home page`);
 console.log(`   - 9 top-level pages (explore, about, feed, gem, methodology, movers, verticals, privacy, terms)`);
