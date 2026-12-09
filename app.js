@@ -2614,7 +2614,14 @@ function setupLiveTicker() {
     (a, b) => new Date(b.created_at) - new Date(a.created_at)
   );
 
-  if (!obs.length) return;
+  if (!obs.length) {
+    // Fabricated seed content is no longer shipped (owner decision, 9 Dec 2026).
+    // With nothing real to show, hide the whole ticker card rather than leave
+    // an empty bordered box.
+    const card = ticker.closest('.live-ticker');
+    if (card) card.hidden = true;
+    return;
+  }
 
   function escTick(s) {
     return String(s)
