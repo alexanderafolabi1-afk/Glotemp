@@ -1,5 +1,15 @@
 // Living Echo: autonomous synthetic comment generation engine.
 //
+// ██ SWITCHED OFF (owner decision, 9 Dec 2026) ██
+// Living Echo generated AI/persona comments and inserted them into the public
+// `observations` table as if they were real check-ins. The owner has decided
+// to stop it. This function now refuses EVERY request (410 Gone) before doing
+// anything else, whatever the caller or auth header. The original generation
+// code is kept below, unreachable, so the decision can be audited or reversed
+// deliberately. Do not re-enable without an owner decision.
+// To reverse: delete the early return below AND re-schedule the pg_cron job
+// 'living-echo-run' (see supabase/proposed/002_living_echo_switch_off.sql).
+//
 // Runs every 12 minutes via pg_cron. Generates hyper-realistic community
 // comments into the `observations` table using Claude Haiku as the LLM
 // (with a template fallback when ANTHROPIC_API_KEY is absent).
@@ -219,6 +229,14 @@ const CITY_NAMES: Record<string, string> = {
 // ── Main handler ─────────────────────────────────────────────────────
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
+
+  // SWITCHED OFF: refuse everything, regardless of method or auth. Nothing is
+  // read from or written to the database. 410 = permanently gone.
+  return json({
+    status: "disabled",
+    error: "living_echo_disabled",
+    message: "Living Echo has been switched off by the owner and generates no content.",
+  }, 410);
 
   const sb = createClient(SUPABASE_URL, SERVICE_KEY, { auth: { persistSession: false } });
 
