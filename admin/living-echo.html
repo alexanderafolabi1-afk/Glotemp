@@ -444,10 +444,10 @@
         '<span class="le-controls-label">System state</span>' +
         badge +
         (paused
-          ? '<button class="le-toggle is-resume" id="le-global-resume">Resume generation</button>'
+          ? '' /* Resume removed: Living Echo switched off by owner decision (9 Dec 2026) */
           : '<button class="le-toggle is-danger" id="le-global-pause">Emergency pause</button>'
         ) +
-        '<button class="le-run-btn" id="le-manual-run">▶ Run now</button>' +
+        '<span class="le-badge is-paused" title="Switched off by owner decision, 9 Dec 2026">Switched off &ndash; generation disabled</span>' +
         '<div class="le-fade-row">' +
           '<span class="le-controls-label">Auto-fade at</span>' +
           '<input type="range" id="le-fade-slider" aria-label="Auto-fade threshold" min="0" max="50" value="' + esc(state.autofade) + '" />' +
@@ -587,8 +587,10 @@
     function wireControls() {
       // Global pause / resume
       var pauseBtn  = document.getElementById('le-global-pause');
-      var resumeBtn = document.getElementById('le-global-resume');
-      var runBtn    = document.getElementById('le-manual-run');
+      // Living Echo is switched off (owner decision, 9 Dec 2026): the Resume and
+      // Run now buttons are no longer rendered, so no handler is attached.
+      var resumeBtn = null;
+      var runBtn    = null;
 
       if (pauseBtn) {
         pauseBtn.addEventListener('click', function () {
