@@ -1,0 +1,54 @@
+name: Apply Supabase migrations (manual)
+
+# Why this exists: deploy-functions.yml ships edge functions, but NOTHING ships
+# supabase/migrations/. The live site shows the consequence (Dec 2026 audit):
+#   collect            -> 502  (analytics_events.country/referrer_host/device missing:
+#                              migration 20260821120000 not applied)
+#   city_news?select=scope -> 400  (20260829170000 not applied)
+#   tonight_readings   -> 404  (20260808120000 not applied)
+#   city_comments     -> 404  (20260807000000 not applied / table absent)
+#
+# This workflow is manual-only (workflow_dispatch). Default is a DRY RUN that
+# lists what would be applied; tick `apply` to push.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   SUPABASE_ACCESS_TOKEN, SUPABASE_PROJECT_REF, SUPABASE_DB_PASSWORD
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Really apply (unticked = dry run only)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: db-migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Link project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase link --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
+      - name: Show pending migrations (dry run)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: |
+          supabase migration list
+          supabase db push --dry-run
+      - name: Apply
+        if: ${{ inputs.apply }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: supabase db push
