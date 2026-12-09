@@ -49,6 +49,9 @@ const urls = [
   { loc: 'https://glo-temp.com/verticals', priority: '0.8', changefreq: 'weekly' },
   { loc: 'https://glo-temp.com/privacy', priority: '0.3', changefreq: 'monthly' },
   { loc: 'https://glo-temp.com/terms', priority: '0.3', changefreq: 'monthly' },
+  { loc: 'https://glo-temp.com/blog', priority: '0.6', changefreq: 'weekly' },
+  { loc: 'https://glo-temp.com/creators', priority: '0.5', changefreq: 'monthly' },
+  { loc: 'https://glo-temp.com/suggest-city', priority: '0.4', changefreq: 'monthly' },
 ];
 
 // Vertical ranking pages (verticals/<v>.html -- the detail page) and

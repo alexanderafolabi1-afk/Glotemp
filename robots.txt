@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Allow: /assets/
+Disallow: /admin/
+Disallow: /account/
+Disallow: /redeem/
 
 Sitemap: https://glo-temp.com/sitemap.xml
