@@ -486,7 +486,7 @@
     return fetch(
       SUPABASE_URL + '/rest/v1/observations?city_slug=eq.' + encodeURIComponent(citySlug) +
         '&select=id,note,mood,is_anonymous,created_at,profiles(display_name)' +
-        '&note=not.is.null&order=created_at.desc&limit=' + BOARD_SCAN,
+        '&note=not.is.null&user_id=not.is.null&order=created_at.desc&limit=' + BOARD_SCAN,
       { headers: anonHeaders() }
     )
       .then(function (resp) { return resp.ok ? resp.json() : []; })

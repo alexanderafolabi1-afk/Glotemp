@@ -837,6 +837,7 @@
       const resp = await fetch(
         `${SUPABASE_URL}/rest/v1/observations?city_slug=eq.${encodeURIComponent(citySlug)}` +
         `&select=id,mood,is_anonymous,note,created_at,verify_method,campus_wikidata_id,profiles(display_name,reporter_tier)` +
+        `&user_id=not.is.null` +
         `&order=created_at.desc&offset=${offset}&limit=${PAGE_SIZE}`,
         { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' } }
       );

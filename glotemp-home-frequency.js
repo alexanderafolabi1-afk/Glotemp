@@ -193,7 +193,7 @@
     try {
       const resp = await fetch(
         `${SUPABASE_URL}/rest/v1/observations?city_slug=eq.${encodeURIComponent(citySlug)}` +
-        `&note=not.is.null&select=note,created_at&order=created_at.desc&limit=1`,
+        `&note=not.is.null&user_id=not.is.null&select=note,created_at&order=created_at.desc&limit=1`,
         { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' } }
       );
       if (resp.ok) {

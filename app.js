@@ -1615,7 +1615,7 @@ const OBS_SNIPPET_SUPABASE_KEY = 'sb_publishable_AV3IDw0gfEnwf4ZSTYQPRQ_tzDogHi_
 function fetchLiveObsSnippets() {
   return fetch(
     `${OBS_SNIPPET_SUPABASE_URL}/rest/v1/observations` +
-      `?select=id,city_slug,note,intensity,created_at&note=not.is.null` +
+      `?select=id,city_slug,note,intensity,created_at&note=not.is.null&user_id=not.is.null` +
       `&order=created_at.desc&limit=120`,
     { headers: {
         apikey: OBS_SNIPPET_SUPABASE_KEY,

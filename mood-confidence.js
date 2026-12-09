@@ -48,7 +48,7 @@
     try {
       var url = SUPABASE_URL + '/rest/v1/observations' +
         '?city_slug=eq.' + encodeURIComponent(citySlug) +
-        '&select=created_at&order=created_at.desc&limit=30';
+        '&user_id=not.is.null&select=created_at&order=created_at.desc&limit=30';
       var resp = await fetch(url, {
         headers: {
           apikey: SUPABASE_ANON_KEY,

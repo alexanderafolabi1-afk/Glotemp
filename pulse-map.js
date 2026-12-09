@@ -539,7 +539,7 @@
 
   function pollForShifts() {
     var url = SUPABASE_URL + '/rest/v1/observations' +
-      '?select=id,city_slug,created_at&created_at=gt.' + encodeURIComponent(lastSeenIso) +
+      '?select=id,city_slug,created_at&user_id=not.is.null&created_at=gt.' + encodeURIComponent(lastSeenIso) +
       '&order=created_at.asc&limit=20';
     fetch(url, {
       headers: {

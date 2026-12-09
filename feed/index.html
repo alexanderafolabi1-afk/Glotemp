@@ -261,7 +261,7 @@
       let rows = [];
       try {
         const resp = await fetch(
-          `${SUPABASE_URL}/rest/v1/observations?select=id,city_slug,mode,intensity,note,created_at,profiles(display_name)&order=created_at.desc&limit=400`,
+          `${SUPABASE_URL}/rest/v1/observations?select=id,city_slug,mode,intensity,note,created_at,profiles(display_name)&user_id=not.is.null&order=created_at.desc&limit=400`,
           { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' } }
         );
         if (resp.ok) rows = await resp.json();
