@@ -31,32 +31,63 @@
   <main class="glass-card" style="padding:2rem; max-width:800px; margin:2rem auto;">
     <p class="eyebrow">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="small-print" style="opacity:0.5;">Last updated: August 2026</p>
+    <p class="small-print" style="opacity:0.5;">Last updated: December 2026</p>
 
     <h2>1. Who We Are</h2>
     <p>Glotemp is a product of <strong>RenviaIT Ltd</strong>, registered in England and Wales. If you have any questions about this policy, please contact us at <a href="mailto:info@glo-temp.com" class="contact-link">info@glo-temp.com</a>.</p>
 
+    <!-- DRAFT FOR OWNER / LEGAL REVIEW (ope/audit-fixes).
+         Sections 2-5 rewritten to match what the code actually does as of
+         Dec 2026 (see REPORT-Glotemp.md, section 3). The previous text said
+         mood readings, account details and observations were "stored locally
+         and not transmitted to our servers" and that no third parties are
+         involved; the code sends all of those to Supabase and calls several
+         third-party APIs directly from the browser. Items marked OWNER need
+         a human decision before this is published: retention periods,
+         lawful bases, processors list, and whether the site's
+         synthetic ("Living Echo") content needs disclosing here. -->
     <h2>2. What Data We Collect</h2>
-    <p>We collect and store the minimum amount of data necessary to provide the Glotemp service:</p>
+    <p>We collect the minimum data needed to run Glotemp. What is stored on our servers depends on what you choose to do:</p>
+    <h3>Just browsing (no account)</h3>
     <ul>
-      <li><strong>Language preference</strong>: stored locally in your browser via <code>localStorage</code> so the app remembers your chosen language.</li>
-      <li><strong>Mood reading data</strong>: your anonymous mood submissions and your star/contributor count are stored locally in your browser and are not transmitted to our servers.</li>
-      <li><strong>Cookie consent choice</strong>: stored in <code>localStorage</code> to avoid showing the consent banner repeatedly.</li>
-      <li><strong>Contact email (optional)</strong>: if you choose to contact us via email at <a href="mailto:info@glo-temp.com" class="contact-link">info@glo-temp.com</a>, we will use your email address solely to respond to your enquiry.</li>
-      <li><strong>Optional observatory account details</strong>: if you claim a Constellation badge, your email, display name, and optional public note are stored locally in your browser.</li>
-      <li><strong>Observation intake fields</strong>: when you record an observation, the intensity level, scene type, language lens, contribution cadence, and optional local context note are stored locally in your browser via <code>localStorage</code> (under <code>glotemp-observatory</code>) and are not transmitted to our servers.</li>
-      <li><strong>Invisible human-only observatory counter</strong>: the site performs local heuristics to filter obvious bots, automated browsers, and crawlers before incrementing the internal visitor count used for Constellation Moments.</li>
-      <li><strong>Cached public sports data</strong>: to keep the Sport section fast and avoid re-querying third-party sports APIs on every page view, resolved team identifiers and recent fixture data are cached locally in your browser for a short period. This is public sporting data, not personal to you.</li>
+      <li><strong>Page views</strong>: each page view sends the page path, the type of device (mobile, tablet or desktop), the country (worked out from your request by our hosting layer; your IP address is not stored by us), the website you came from (host name only) and whether you are using the installed app. There is no cookie, device identifier or session identifier, so we cannot tell which views came from the same person.</li>
+      <li><strong>App events</strong>: anonymous counts of events such as installing the app, launching it from your home screen, responding to the install prompt, and check-ins per city.</li>
+      <li><strong>Stored in your browser</strong>: your language choice, your cookie-banner choice, a short-lived cache of rankings and sports data, and your sign-in session if you have an account.</li>
     </ul>
+    <h3>If you create an account or check in</h3>
+    <ul>
+      <li><strong>Account</strong>: your email address, and a display name if you set one. Sign-in is provided by Supabase (see section 3).</li>
+      <li><strong>Check-ins and notes</strong>: the city, mood, optional note, whether you posted anonymously, and any optional campus or verification choice. These are stored on our servers and linked to your account. Posts marked anonymous do not show your name publicly, but remain linked to your account in our database. Notes that fail our moderation check are logged with your account so we can improve moderation.</li>
+      <li><strong>Your activity</strong>: cities you follow, reactions and reports you make, daily check-in streak, stars and referral records, and any offers you unlock or redeem.</li>
+      <li><strong>Location (optional)</strong>: if you choose to verify a check-in, your browser location is sent once to check you are near the city. The result is stored; the coordinates are not.</li>
+      <li><strong>Notifications (optional)</strong>: if you turn on push notifications, your browser's push subscription (an address and keys issued by your browser vendor) is stored so we can send them.</li>
+    </ul>
+    <h3>If you contact us through a form</h3>
+    <ul>
+      <li>Partner, creator and city-suggestion forms store what you type, including your name or business name, email address and message. We use it only to respond to you.</li>
+    </ul>
+    <!-- OWNER: add retention periods for each category, and the lawful basis
+         (e.g. legitimate interests for page views, contract for accounts,
+         consent for push and location). Not stated in code. -->
 
-    <h2>3. No Third-Party Tracking</h2>
-    <p>Glotemp does not use any third-party analytics, advertising, or tracking services. We do not share your data with any third parties.</p>
+    <h2>3. Third Parties</h2>
+    <p>We do not use third-party advertising or behavioural-tracking services, and we do not sell your data. We do rely on other organisations to run the service, and some of them receive your IP address because your browser contacts them directly:</p>
+    <ul>
+      <li><strong>Supabase</strong> hosts our database, sign-in and server functions.</li>
+      <li><strong>GitHub Pages and Cloudflare</strong> host and deliver the website.</li>
+      <li><strong>Google Fonts</strong> serves the site's typefaces.</li>
+      <li><strong>Public data and media providers</strong> contacted from your browser to show live city information: Open-Meteo (weather and air quality), Wikipedia and Wikimedia (city summaries and photographs), Radio Browser and the radio streams you choose to play, TheSportsDB and Jolpica (sport), OpenStreetMap Overpass (places), the World Bank, Openverse, and Mixcloud.</li>
+      <li><strong>Travel links</strong>: Booking.com, Skyscanner, OpenTable, GetYourGuide and Kayak links leave our site when you click them. Some of these may become affiliate links, which means we may earn a commission at no extra cost to you.</li>
+    </ul>
+    <!-- OWNER: confirm the processor list and add each provider's privacy
+         policy link; confirm affiliate disclosure wording before any
+         affiliate IDs are switched on. -->
 
     <h2>4. Cookies and Local Storage</h2>
-    <p>We use browser <code>localStorage</code> (functionally equivalent to cookies) only for essential purposes: remembering your language preference and your local mood data. This is permitted under UK PECR for strictly necessary storage.</p>
+    <p>We use your browser's <code>localStorage</code> and <code>sessionStorage</code> for essential purposes only: remembering your language, your cookie choice, your sign-in session and short-lived caches that make the site faster. Our page-view measurement stores nothing on your device. This is permitted under UK PECR as strictly necessary storage.</p>
 
     <h2>5. Your Rights</h2>
-    <p>Since all personal data is stored locally in your browser, you can delete it at any time by clearing your browser's local storage or site data. You also have the right to contact us at <a href="mailto:info@glo-temp.com" class="contact-link">info@glo-temp.com</a> with any data-related requests.</p>
+    <p>Under UK GDPR you can ask us to access, correct or delete the personal data we hold about you, to restrict or object to its use, and to receive a copy of it. Because account and check-in data is held on our servers, please email <a href="mailto:info@glo-temp.com" class="contact-link">info@glo-temp.com</a> from the address on your account and we will respond. You can also clear data held in your browser at any time by clearing site data. You can complain to the Information Commissioner's Office (ico.org.uk) if you are unhappy with how we handle your data.</p>
 
     <h2>6. Changes to This Policy</h2>
     <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated date.</p>
