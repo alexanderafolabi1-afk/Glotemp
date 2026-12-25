@@ -14,7 +14,7 @@
   }
 
   function currentSlugFromPath() {
-    var m = window.location.pathname.match(/\/cities\/([^/]+)\.html$/);
+    var m = window.location.pathname.match(/\/cities\/([^/]+?)(?:\.html)?\/?$/);
     return m ? m[1] : null;
   }
 

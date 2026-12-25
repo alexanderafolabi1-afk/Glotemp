@@ -485,7 +485,7 @@
 
     return fetch(
       SUPABASE_URL + '/rest/v1/observations?city_slug=eq.' + encodeURIComponent(citySlug) +
-        '&select=id,note,mood,is_anonymous,created_at,profiles(display_name)' +
+        '&select=id,note,mood,is_anonymous,created_at,is_synthetic,profiles(display_name)' +
         '&note=not.is.null&order=created_at.desc&limit=' + BOARD_SCAN,
       { headers: anonHeaders() }
     )
@@ -529,14 +529,15 @@
               '<ol class="gt-intent-list">' +
               top.map(function (id, i) {
                 var row = byId[id];
-                var name = row.is_anonymous ? 'Anonymous'
-                  : ((row.profiles && row.profiles.display_name) || 'Anonymous');
+                var editorial = row.is_synthetic === true;
+                var name = editorial ? 'Glotemp editorial' : (row.is_anonymous ? 'Anonymous'
+                  : ((row.profiles && row.profiles.display_name) || 'Anonymous'));
                 return '<li class="gt-intent-item">' +
                   '<span class="gt-intent-rank">' + (i + 1) + '</span>' +
                   '<div class="gt-intent-body">' +
                     '<p class="gt-intent-note">' + esc(row.note) + '</p>' +
                     '<p class="gt-intent-meta">' +
-                      '<span class="gt-intent-name">' + esc(name) + '</span>' +
+                      '<span class="gt-intent-name' + (editorial ? ' gt-editorial-label' : '') + '">' + esc(name) + '</span>' +
                       '<span class="gt-intent-score">' + tally[id] + ' would go</span>' +
                     '</p>' +
                     barHTML(id) +

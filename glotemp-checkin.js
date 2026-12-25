@@ -87,7 +87,7 @@
   let selectedCampus = '';
 
   function detectCitySlug() {
-    const m = window.location.pathname.match(/\/cities\/([a-z0-9-]+)\.html$/i);
+    const m = window.location.pathname.match(/\/cities\/([a-z0-9-]+)(?:\.html)?\/?$/i);
     return m ? m[1] : null;
   }
 
@@ -231,8 +231,8 @@
   // ---------- examples panel ----------
   function examplesHTML() {
     return `
-      <div class="checkin-examples" aria-label="Recent readings">
-        <p class="checkin-examples-eyebrow">Recent readings</p>
+      <div class="checkin-examples" aria-label="Example notes, Glotemp editorial">
+        <p class="checkin-examples-eyebrow">Example notes <span class="gt-editorial-label">Glotemp editorial</span></p>
         <div class="checkin-examples-grid">
           ${EXAMPLES.map(ex => `
             <div class="checkin-example">
@@ -457,6 +457,7 @@
       </div>
       <div class="checkin-list-wrap" id="checkin-list-wrap" hidden>
         <h3 class="checkin-heading">Recent check-ins</h3>
+        <p class="gt-editorial-legend" id="checkin-editorial-legend" hidden>Notes marked <span class="gt-editorial-label">Glotemp editorial</span> are written by Glotemp, not by visitors.</p>
         <div class="checkin-list" id="checkin-list"></div>
         <div class="checkin-more-row"><button class="pagination-btn" type="button" id="checkin-more" hidden>Load more</button></div>
       </div>`;
@@ -801,22 +802,23 @@
 
   // ---------- check-ins list ----------
   function checkinHTML(row) {
-    const name = row.is_anonymous ? 'Anonymous' : ((row.profiles && row.profiles.display_name) || 'Anonymous');
+    const editorial = row.is_synthetic === true;
+    const name = editorial ? 'Glotemp editorial' : (row.is_anonymous ? 'Anonymous' : ((row.profiles && row.profiles.display_name) || 'Anonymous'));
     const mood = MOOD_BY_KEY[row.mood];
     // No reporter badge on an anonymous post -- the whole point of posting
     // anonymously is that nothing here identifies the account, and a tier
     // badge is exactly that kind of identifying signal.
-    const reporterTier = row.is_anonymous ? null : (row.profiles && row.profiles.reporter_tier);
+    const reporterTier = (row.is_anonymous || editorial) ? null : (row.profiles && row.profiles.reporter_tier);
     // Real name looked up from the same real table the composer's
     // dropdown was built from -- an id campusByWikidataId doesn't
     // recognize (map not loaded yet on this render, or the university
     // row has since gone away) renders no chip at all, never the raw id.
     const campusName = row.campus_wikidata_id ? campusByWikidataId.get(row.campus_wikidata_id) : null;
     return `
-      <article class="checkin-item">
+      <article class="checkin-item${editorial ? ' is-editorial' : ''}">
         <div class="checkin-item-head">
           ${mood ? moodGlyphSVG(row.mood, 'checkin-item-glyph') : ''}
-          <span class="checkin-item-name">${esc(name)}</span>
+          <span class="checkin-item-name${editorial ? ' gt-editorial-label' : ''}">${esc(name)}</span>
           ${reporterTier && window.GlotempReporter ? GlotempReporter.badgeHTML(reporterTier) : ''}
           <span class="checkin-item-mood">${esc(mood ? mood.label : row.mood)}</span>
           ${campusName ? `<span class="checkin-item-campus">&#127891; ${esc(campusName)}</span>` : ''}
@@ -836,7 +838,7 @@
     try {
       const resp = await fetch(
         `${SUPABASE_URL}/rest/v1/observations?city_slug=eq.${encodeURIComponent(citySlug)}` +
-        `&select=id,mood,is_anonymous,note,created_at,verify_method,campus_wikidata_id,profiles(display_name,reporter_tier)` +
+        `&select=id,mood,is_anonymous,note,created_at,verify_method,campus_wikidata_id,is_synthetic,profiles(display_name,reporter_tier)` +
         `&order=created_at.desc&offset=${offset}&limit=${PAGE_SIZE}`,
         { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' } }
       );
@@ -864,6 +866,8 @@
       // it has not seen, so paging in more rows costs one request for
       // the new page rather than a re-fetch of the whole list.
       if (window.GlotempReactions) GlotempReactions.mount(list);
+      const legend = document.getElementById('checkin-editorial-legend');
+      if (legend) legend.hidden = !list.querySelector('.checkin-item.is-editorial');
     } catch (e) {
       if (offset === 0) {
         list.innerHTML = '';

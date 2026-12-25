@@ -387,7 +387,7 @@
   }
 
   function mountCityPage() {
-    var m = window.location.pathname.match(/\/cities\/([a-z0-9-]+)\.html$/i);
+    var m = window.location.pathname.match(/\/cities\/([a-z0-9-]+)(?:\.html)?\/?$/i);
     if (!m) return;
     var city = cityBy(m[1]);
     if (!city || typeof city.lat !== 'number' || typeof city.lon !== 'number') return;

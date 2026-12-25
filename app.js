@@ -1615,7 +1615,7 @@ const OBS_SNIPPET_SUPABASE_KEY = 'sb_publishable_AV3IDw0gfEnwf4ZSTYQPRQ_tzDogHi_
 function fetchLiveObsSnippets() {
   return fetch(
     `${OBS_SNIPPET_SUPABASE_URL}/rest/v1/observations` +
-      `?select=id,city_slug,note,intensity,created_at&note=not.is.null` +
+      `?select=id,city_slug,note,intensity,created_at,is_synthetic&note=not.is.null` +
       `&order=created_at.desc&limit=120`,
     { headers: {
         apikey: OBS_SNIPPET_SUPABASE_KEY,
@@ -1631,6 +1631,8 @@ function fetchLiveObsSnippets() {
         sentiment: Number.isFinite(Number(r.intensity)) ? Number(r.intensity) / 10 : 0.5,
         context: r.note,
         created_at: r.created_at,
+        // Living Echo rows are generated, not written by a visitor.
+        editorial: r.is_synthetic === true,
       }));
     })
     .catch(() => { obsSnippetLive = []; });
@@ -1654,13 +1656,21 @@ function buildObsSnippetPool() {
   });
   // Real rows next: a live comment for a city always outranks the seed
   // sample for that same city, same rule the feed already follows.
+  // Visitor notes first, so a real person's note always leads over a
+  // generated one for the same city.
+  obsSnippetLive.forEach(o => {
+    if (o.city && !o.editorial && !bySlug.has(o.city)) bySlug.set(o.city, o);
+  });
   obsSnippetLive.forEach(o => {
     if (o.city && !bySlug.has(o.city)) bySlug.set(o.city, o);
   });
+  // The client-side seed set is sample copy, so it is always editorial.
   (window.SEED_OBSERVATIONS || []).forEach(o => {
-    if (o.city && !bySlug.has(o.city)) bySlug.set(o.city, o);
+    if (o.city && !bySlug.has(o.city)) bySlug.set(o.city, Object.assign({}, o, { editorial: true }));
   });
-  obsSnippetPool = Array.from(bySlug.values());
+  // Visitor notes lead the rotation; generated notes follow, still shown.
+  const all = Array.from(bySlug.values());
+  obsSnippetPool = all.filter(o => !o.editorial).concat(all.filter(o => o.editorial));
 }
 
 function renderObsSnippet() {
@@ -1672,8 +1682,9 @@ function renderObsSnippet() {
   const bandInfo = moodToBand((obs.sentiment || 0.5) * 10);
   const text = (obs.context || obs.text || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   el.style.setProperty('--obs-band', bandInfo.color);
-  el.innerHTML = `<span class="obs-snippet-pin" aria-hidden="true">${OBS_PIN_SVG}</span><span class="obs-snippet-body"><span class="obs-snippet-city">${cityName}</span><span class="obs-snippet-text">&ldquo;${text}&rdquo;</span></span>`;
+  el.innerHTML = `<span class="obs-snippet-pin" aria-hidden="true">${OBS_PIN_SVG}</span><span class="obs-snippet-body"><span class="obs-snippet-city">${cityName}</span><span class="obs-snippet-text">&ldquo;${text}&rdquo;</span>${obs.editorial ? '<span class="gt-editorial-label">Glotemp editorial</span>' : ''}</span>`;
   el.dataset.citySlug = obs.city;
+  el.classList.toggle('is-editorial', !!obs.editorial);
 
   // The reaction bar is a sibling, not a child: #obs-snippet is itself a
   // button (tapping it pins the city) and a button cannot contain
@@ -2610,9 +2621,16 @@ function setupLiveTicker() {
   const ticker = document.getElementById('ticker-content');
   if (!ticker) return;
 
+  // One note per city, capped, so the loop stays a readable length: the
+  // full seed set made one pass last well over an hour.
+  const seenTickCities = new Set();
   const obs = (window.SEED_OBSERVATIONS || []).slice().sort(
     (a, b) => new Date(b.created_at) - new Date(a.created_at)
-  );
+  ).filter(o => {
+    if (seenTickCities.has(o.city)) return false;
+    seenTickCities.add(o.city);
+    return true;
+  }).slice(0, 36);
 
   if (!obs.length) return;
 

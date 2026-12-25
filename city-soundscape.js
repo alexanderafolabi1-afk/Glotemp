@@ -65,7 +65,7 @@
       <div class="soundscape-block soundscape-mixcloud">
         <span class="context-tag">Real DJ sets &middot; Mixcloud</span>
         <iframe class="mixcloud-embed" title="${esc(top.name)}" width="100%" height="120"
-          src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=1&feed=${encodeURIComponent(top.url)}"
+          src="https://www.mixcloud.com/widget/iframe/?hide_cover=1&light=0&feed=${encodeURIComponent(top.url)}"
           frameborder="0" loading="lazy"></iframe>
         ${rest.length ? '<ul class="soundscape-more-list">' + rest.map((r) => (
           `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></li>`

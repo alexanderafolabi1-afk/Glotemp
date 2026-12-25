@@ -24,7 +24,7 @@
   function context() {
     var m = window.location.pathname.match(/\/cities\/([^/]+)\/([^/]+)\/?$/);
     if (m) return { citySlug: m[1], vertical: m[2] };
-    m = window.location.pathname.match(/\/cities\/([^/]+)\.html$/);
+    m = window.location.pathname.match(/\/cities\/([^/]+?)(?:\.html)?\/?$/);
     if (m) return { citySlug: m[1], vertical: null };
     return null;
   }

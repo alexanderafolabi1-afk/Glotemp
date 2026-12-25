@@ -137,7 +137,7 @@
   }
 
   function detectCitySlug() {
-    const m = window.location.pathname.match(/\/cities\/([a-z0-9-]+)\.html$/i);
+    const m = window.location.pathname.match(/\/cities\/([a-z0-9-]+)(?:\.html)?\/?$/i);
     return m ? m[1] : null;
   }
 

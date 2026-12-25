@@ -89,6 +89,16 @@
     return d.toISOString().slice(0, 10);
   }
 
+  // readings.source is an internal collector id (github_activity, ...);
+  // show the human name instead, as the Stories page already does.
+  const ARCHIVE_SOURCE_LABELS = {
+    github_activity: 'GitHub', world_bank: 'World Bank', remotive_jobs: 'Remotive',
+    hipolabs_universities: 'Hipolabs', ticketmaster: 'Ticketmaster', gdelt_sentiment: 'GDELT',
+    gdelt_fashion: 'GDELT', overpass_osm: 'OpenStreetMap', sportsdb: 'TheSportsDB',
+    transitland: 'Transitland', waqi: 'World Air Quality Index', open_meteo: 'Open-Meteo',
+    seed: 'Glotemp',
+  };
+
   function renderSnapshot(row) {
     if (!row) {
       return '<p class="archive-empty">No snapshot stored for this date.</p>';
@@ -96,7 +106,12 @@
 
     const parts = [];
     const n = row.observation_count || 0;
-    parts.push(`<p class="archive-stat"><strong>${n}</strong> real reading${n === 1 ? '' : 's'} logged as of this day.</p>`);
+    // "0 real readings logged" read as an error and left a dead gap. A
+    // quiet day is described as quiet instead, and the live signals for
+    // that day (listed below) carry the section.
+    parts.push(n > 0
+      ? `<p class="archive-stat"><strong>${n}</strong> visitor reading${n === 1 ? '' : 's'} logged as of this day.</p>`
+      : '<p class="archive-stat archive-stat-quiet">A quiet day for visitor readings. The city signals recorded that day are below.</p>');
 
     if (typeof row.avg_intensity === 'number') {
       parts.push(`<p class="archive-stat">Average intensity <strong>${esc(row.avg_intensity)}</strong> / 10.</p>`);
@@ -118,7 +133,7 @@
         deeper.map(([vert, sig]) => {
           const val = sig && sig.value != null ? esc(sig.value) : 'n/a';
           const metric = sig && sig.metric ? esc(sig.metric).replace(/_/g, ' ') : '';
-          const source = sig && sig.source ? esc(sig.source) : '';
+          const source = sig && sig.source ? esc(ARCHIVE_SOURCE_LABELS[sig.source] || String(sig.source).replace(/_/g, ' ')) : '';
           return `<li><strong>${esc(verticalLabel(vert))}:</strong> ${val}${metric ? ` ${metric}` : ''}${source ? ` <span class="archive-source">&middot; ${source}</span>` : ''}</li>`;
         }).join('') +
         '</ul>',

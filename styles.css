@@ -11843,3 +11843,126 @@ a:active:not(.btn-neon):not(.nav-logo):not([class*="chip"]) {
 .redeem-result.is-valid { color: #6FCF97; }
 .redeem-result.is-used { color: var(--sand); }
 .redeem-result.is-invalid { color: #E07856; }
+
+/* ===== Draft: editorial labels + polish (Dec 2026) =====
+   Generated notes (Living Echo rows and the client-side seed set) carry a
+   small brass "Glotemp editorial" tag so they are never mistaken for a
+   visitor's own words. Visitor notes carry no tag. */
+.gt-editorial-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-variant-caps: small-caps;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  color: var(--brass);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.08rem 0.55rem 0.04rem;
+  white-space: nowrap;
+  vertical-align: middle;
+  background: rgba(176, 141, 87, 0.06);
+}
+.gt-editorial-label--inline {
+  font-size: 0.62rem;
+  padding: 0 0.45rem;
+  margin-right: 0.35rem;
+  opacity: 0.9;
+}
+.gt-editorial-legend {
+  color: var(--ash);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin: 0.35rem 0 0;
+  max-width: 60ch;
+}
+.gt-editorial-legend .gt-editorial-label { font-size: 0.62rem; }
+.obs-snippet-body .gt-editorial-label {
+  align-self: flex-start;
+  margin-top: 0.55rem;
+}
+.checkin-examples-eyebrow .gt-editorial-label { margin-left: 0.5rem; }
+.social-proof-reading-city .gt-editorial-label { margin-left: 0.4rem; }
+.feed-name.gt-editorial-label { color: var(--brass); font-size: 0.68rem; }
+.checkin-item-name.gt-editorial-label,
+.gt-intent-name.gt-editorial-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--brass);
+}
+.archive-stat-quiet { color: var(--sand); }
+
+/* City pages: the static "City reading" placeholder is only ever seen if
+   the live check-in layer fails to mount; give it the same rhythm as the
+   sections around it rather than a bare heading. */
+.checkin-hero-section > h2 { font-family: var(--font-display); font-weight: 400; }
+/* ---- Draft polish, pass 2 ---- */
+
+/* Homepage hero on phones: the search field and its "Go" button sat
+   stacked, two full-width rows that pushed the instrument below the
+   fold. Side by side they read as one control and save a row. */
+@media (max-width: 480px) {
+  .hero-search { flex-direction: row; align-items: stretch; }
+  .hero-search-go { width: auto; flex: 0 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+
+/* The astrolabe artwork has a sentence baked into its top ("Every city
+   here runs on people who show up for it."). On phones the crop lands
+   that sentence behind page text, where it reads as a ghosted overlay.
+   A deeper wash keeps the artwork's atmosphere but lets the sentence
+   recede. The artwork file itself is untouched. */
+@media (max-width: 720px) {
+  .live-blog-home-card,
+  .vertical-section[open] > .vertical-body {
+    background:
+      radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--card-color, var(--brass)) 22%, transparent), transparent 64%),
+      linear-gradient(rgba(5, 3, 12, 0.86), rgba(5, 3, 12, 0.93)),
+      url('/assets/vertical-instrument-panel.png') center bottom / cover no-repeat;
+  }
+}
+
+/* Soundscape credits: the Freesound link showed in the browser's default
+   blue, the only blue link on the site. */
+.soundscape-credit a {
+  color: var(--brass);
+  text-decoration: underline;
+  text-decoration-color: var(--brass-dim);
+  text-underline-offset: 0.2em;
+}
+.soundscape-credit a:hover { text-decoration-color: var(--brass); }
+
+/* The Mixcloud player sat in a tall empty black box on phones while it
+   loaded. */
+.mixcloud-embed { display: block; border: 0; background: transparent; }
+
+/* Footer legal row, added at runtime on pages whose footer lacked one
+   (city pages and vertical pages). */
+.footer-legal-row a { color: inherit; }
+.footer-legal-row a:hover { color: var(--brass); }
+
+/* Tonight on wide screens: five stacked rows left most of the width
+   empty. As a row of columns the five modes read together. */
+@media (min-width: 960px) {
+  .tonight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0 1.25rem;
+  }
+  .tonight-grid > .tonight-mode { border-top: none; }
+}
+
+/* Phones: anchor the astrolabe artwork to its lower edge so the sentence
+   baked into its top stays out of frame behind the panel text. */
+@media (max-width: 720px) {
+  .live-blog-home-card,
+  .vertical-section[open] > .vertical-body {
+    background-position: 0 0, 0 0, center bottom;
+    background-size: auto, auto, auto 165%;
+  }
+}
+
+/* The scrolling strip is drawn entirely from Glotemp's own notes. One
+   fixed label at its left stays in view at every moment, on any screen
+   width, instead of repeating a label on each item as it scrolls past. */
+.live-ticker-source { flex: 0 0 auto; margin-right: 0.9rem; }
+@media (max-width: 480px) { .live-ticker-source { margin-right: 0.6rem; } }

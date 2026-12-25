@@ -131,7 +131,7 @@
 
   // ---------- CITY PAGE MOUNT ----------
   async function mountCityPage() {
-    const m = window.location.pathname.match(/\/cities\/([a-z0-9-]+)\.html$/i);
+    const m = window.location.pathname.match(/\/cities\/([a-z0-9-]+)(?:\.html)?\/?$/i);
     if (!m) return;
     const slug = m[1];
     const city = cityBy(slug);

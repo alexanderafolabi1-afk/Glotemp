@@ -107,7 +107,7 @@
     return (
       '<div class="social-proof-reading">' +
         '<p class="social-proof-reading-text">' + esc(o.context) + '</p>' +
-        '<p class="social-proof-reading-city">' + esc(o.cityName) + '</p>' +
+        '<p class="social-proof-reading-city">' + esc(o.cityName) + ' <span class="gt-editorial-label">Glotemp editorial</span></p>' +
       '</div>'
     );
   }
@@ -129,7 +129,7 @@
       if (hasCount) parts.push('<span class="social-proof-stat-num">' + count.toLocaleString() + '</span> readings collected so far');
       if (countries != null) parts.push('cities tracked across <span class="social-proof-stat-num">' + countries + '</span> countries');
       if (parts.length) {
-        statsHTML = '<p class="social-proof-stats">' + parts.join(', ') + '.</p>';
+        statsHTML = '<p class="social-proof-stats">' + parts.join(' &middot; ') + '.</p>';
       }
     }
 
@@ -140,7 +140,7 @@
     if (!statsHTML && !readingsHTML) { host.hidden = true; return; }
 
     host.innerHTML =
-      '<p class="eyebrow">Real people, real cities</p>' +
+      '<p class="eyebrow">Across the Glotemp register</p>' +
       statsHTML +
       readingsHTML;
     host.hidden = false;

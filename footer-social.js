@@ -72,9 +72,26 @@
     else footer.appendChild(p);
   }
 
+  // Privacy and Terms links: the homepage footer has them, but the city
+  // and vertical footers did not. Added at runtime, only where missing,
+  // so no page gets them twice.
+  function mountLegalLinks() {
+    var footer = document.querySelector('footer.footer');
+    if (!footer || footer.querySelector('a[href^="/privacy"]')) return;
+    var p = document.createElement('p');
+    p.className = 'small-print footer-legal-row';
+    p.innerHTML = '<a href="/privacy">Privacy Policy</a> | <a href="/terms">Terms of Service</a>';
+    var social = footer.querySelector('.footer-social');
+    var langRow = footer.querySelector('.footer-lang-row');
+    var before = social || langRow;
+    if (before) footer.insertBefore(p, before);
+    else footer.appendChild(p);
+  }
+
   function mountAll() {
     mount();
     mountPartnerLink();
+    mountLegalLinks();
   }
 
   if (document.readyState === 'loading') {
