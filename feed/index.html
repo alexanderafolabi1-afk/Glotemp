@@ -238,7 +238,7 @@
 
     function itemHTML(row) {
       const editorial = row.is_synthetic === true || String(row.id || '').indexOf('seed-') === 0;
-      const name = editorial ? 'Glotemp editorial' : ((row.profiles && row.profiles.display_name) ? row.profiles.display_name : 'Anonymous');
+      const name = editorial ? 'Glotemp editorial' : ((!row.is_anonymous && row.profiles && row.profiles.display_name) ? row.profiles.display_name : 'Anonymous');
       const slug = row.city_slug;
       return `
         <article class="feed-item">
@@ -264,7 +264,7 @@
       let rows = [];
       try {
         const resp = await fetch(
-          `${SUPABASE_URL}/rest/v1/observations?select=id,city_slug,mode,intensity,note,created_at,is_synthetic,profiles(display_name)&order=created_at.desc&limit=400`,
+          `${SUPABASE_URL}/rest/v1/observations?select=id,city_slug,mode,intensity,note,created_at,is_anonymous,is_synthetic,profiles(display_name)&order=created_at.desc&limit=400`,
           { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' } }
         );
         if (resp.ok) rows = await resp.json();
@@ -323,8 +323,6 @@
       await buildWeights();
       await loadFeed();
       startRefresh();
-      const lang = localStorage.getItem('glotemp-lang') || 'en';
-      document.documentElement.lang = lang;
     })();
   </script>
   <script src="/cookie-consent.js" defer></script>

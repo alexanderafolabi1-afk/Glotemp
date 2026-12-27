@@ -44,6 +44,13 @@
     return data;
   }
 
+  // Use the verified article title where the display name is ambiguous
+  // (e.g. "Hue" is the colour article).
+  function titleFor(cityName, country) {
+    const core = window.GlotempCore;
+    return core && core.wikiTitleForName ? core.wikiTitleForName(cityName, country) : cityName;
+  }
+
   // Same title-then-title,country fallback as loadCityWiki, memoized so
   // the per-vertical fallback pass below can reuse the same fetch
   // instead of re-requesting Wikipedia once per empty vertical.
@@ -52,7 +59,7 @@
     const key = `${cityName}|${country || ''}`;
     if (summaryCache.has(key)) return summaryCache.get(key);
     const promise = (async () => {
-      let data = await fetchSummary(cityName);
+      let data = await fetchSummary(titleFor(cityName, country));
       if (!data && country) data = await fetchSummary(`${cityName}, ${country}`);
       return data;
     })();
@@ -184,7 +191,7 @@
     const key = `${cityName}|${country || ''}`;
     if (sectionsCache.has(key)) return sectionsCache.get(key);
     const promise = (async () => {
-      let sections = await fetchFullSections(cityName);
+      let sections = await fetchFullSections(titleFor(cityName, country));
       if (!sections && country) sections = await fetchFullSections(`${cityName}, ${country}`);
       return sections;
     })();
@@ -295,9 +302,10 @@
       // Wikipedia itself resolved to (follows redirects/disambiguation
       // already), then the plain city name, then "City, Country".
       const resolvedTitle = data && data.title;
-      let img = await fetchPageImageCached(resolvedTitle || cityName);
-      if (!img && resolvedTitle && resolvedTitle !== cityName) {
-        img = await fetchPageImageCached(cityName);
+      const title = titleFor(cityName, country);
+      let img = await fetchPageImageCached(resolvedTitle || title);
+      if (!img && resolvedTitle && resolvedTitle !== title) {
+        img = await fetchPageImageCached(title);
       }
       if (!img && country) {
         img = await fetchPageImageCached(`${cityName}, ${country}`);

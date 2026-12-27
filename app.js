@@ -2204,6 +2204,8 @@ function loadCoverageStats() {
   const trackedEl = document.getElementById('cities-tracked-count');
   if (trackedEl) tickStatUp(trackedEl, tracked, 800);
 
+  // These counters are no longer on the page; skip the lookup entirely.
+  if (!document.getElementById('obs-count') && !document.getElementById('obs-today') && !document.getElementById('cities-moving')) return;
   getRecentComments(1000).then(comments => {
     const now = Date.now();
     const h24 = 24 * 3600000;
@@ -2646,7 +2648,7 @@ function setupLiveTicker() {
   // Build a wide inline track that repeats for continuous scroll
   const items = [...obs, ...obs].map(o => {
     const city = escTick(o.cityName || o.city || '');
-    const note = escTick((o.context || '').slice(0, 80));
+    const note = escTick((o.context || '').trim());
     const cityObj = (window.CITIES_DATA || []).find(c => c.slug === o.city);
     const mood = cityObj ? (cityObj.mood || 7.0) : 7.0;
     const { color } = moodToBand(mood);
@@ -2669,7 +2671,7 @@ function setupLiveTicker() {
     // Show first item statically
     const first = obs[0];
     const fc = escTick(first.cityName || first.city);
-    const fn = escTick((first.context || '').slice(0, 100));
+    const fn = escTick((first.context || '').trim());
     ticker.innerHTML = `<p class="ticker-placeholder"><strong>${fc}</strong> - ${fn}</p>`;
   }
 }

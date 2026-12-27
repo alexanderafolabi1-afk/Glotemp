@@ -82,7 +82,14 @@
       status.textContent = 'Thank you -- a person will read this.';
       document.getElementById('partner-lead-form').reset();
     } catch (err) {
-      status.textContent = "Couldn't send that just now -- try again shortly.";
+      // Keep the enquiry reachable if the form's store is unavailable.
+      var body = ['Business: ' + businessName, 'City: ' + cityValue, 'Vertical: ' + (vertical || '-'), 'Email: ' + email, '', note].join('\n');
+      status.textContent = "Couldn't send that just now. ";
+      var mail = document.createElement('a');
+      mail.className = 'contact-link';
+      mail.href = 'mailto:marketing@glo-temp.com?subject=' + encodeURIComponent('Partner enquiry: ' + businessName) + '&body=' + encodeURIComponent(body);
+      mail.textContent = 'Email this enquiry to us instead';
+      status.appendChild(mail);
     } finally {
       btn.disabled = false;
     }

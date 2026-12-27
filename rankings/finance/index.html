@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://hnysztednzqfzbmiqqgl.supabase.co" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1&family=Manrope:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=58" />
+  <link rel="stylesheet" href="/styles.css?v=61" />
   <style>
     .rank-row {
       position: relative;
@@ -140,7 +140,7 @@
       const emptyEl = document.getElementById('rankings-empty');
       try {
         const resp = await fetch(
-          `${SUPABASE_URL}/rest/v1/readings?vertical=eq.${VERTICAL}&select=city_slug,metric,value,fetched_at&order=fetched_at.desc&limit=3000`,
+          `${SUPABASE_URL}/rest/v1/readings?vertical=eq.${VERTICAL}&metric=eq.${METRIC}&select=city_slug,metric,value,fetched_at&order=fetched_at.desc&limit=3000`,
           { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' } }
         );
         if (!resp.ok) throw new Error('fetch failed');

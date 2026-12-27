@@ -31,7 +31,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1&family=Manrope:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=58">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=61">
   <script src="/glotemp-analytics.js" defer></script>
 </head>
 <body>
@@ -47,7 +49,7 @@
     </section>
 
     <div class="ranking-controls glass-card">
-      <button id="toggle-details" class="btn-text" data-i18n="show_details">Show Details</button>
+      <a href="/rankings/finance/" class="secondary-link">Open the league table</a>
       <span id="last-updated" class="ranking-updated"></span>
     </div>
 
@@ -160,7 +162,14 @@
           </a>
         `).join('');
 
-        lastUpdatedEl.textContent = `Updated ${verticals.getTimeAgo(new Date())}`;
+        if (!ranked.length) {
+          rankingEl.innerHTML = '<p class="ranking-empty">No city has a reading for this ranking yet.</p>';
+          lastUpdatedEl.textContent = '';
+          return;
+        }
+        // The newest stored reading, not the moment this page was opened.
+        const newest = readings.map(r => r.fetched_at).filter(Boolean).sort().pop();
+        lastUpdatedEl.textContent = newest ? `Latest reading ${verticals.getTimeAgo(verticals.parseTime(newest))}` : '';
       } catch (error) {
         console.error('Error loading Finance ranking:', error);
         rankingEl.innerHTML = '<p data-i18n="error_loading">Error loading rankings.</p>';

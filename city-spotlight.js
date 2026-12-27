@@ -139,7 +139,9 @@
   function fetchWikiFacts(city) {
     if (cityFactCache.has(city.slug)) return cityFactCache.get(city.slug);
     var promise = (async () => {
-      var facts = await fetchWikiExtractSentences(city.name);
+      var core = window.GlotempCore;
+      var title = core && core.wikiTitle ? core.wikiTitle(city.slug, city.name) : city.name;
+      var facts = await fetchWikiExtractSentences(title);
       if (!facts && city.country) facts = await fetchWikiExtractSentences(city.name + ', ' + city.country);
       return facts;
     })();

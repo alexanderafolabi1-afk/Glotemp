@@ -66,7 +66,7 @@ class VerticalsEngine {
   // (no raw metric key, no raw source, values rounded to 1 decimal) for
   // any caller that reaches this class method instead.
   renderReading(reading) {
-    const timeAgo = this.getTimeAgo(new Date(reading.fetched_at));
+    const timeAgo = this.getTimeAgo(this.parseTime(reading.fetched_at));
     const shownValue = reading.value !== null && reading.value !== undefined ? Number(reading.value).toFixed(1) : null;
 
     return `
@@ -78,6 +78,12 @@ class VerticalsEngine {
         <time class="reading-time" datetime="${reading.fetched_at}">${timeAgo}</time>
       </div>
     `;
+  }
+
+  // readings.fetched_at is stored without a zone; it is UTC.
+  parseTime(value) {
+    const s = String(value || '');
+    return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(s) || !s.includes('T') ? s : s + 'Z');
   }
 
   // Helper: format time ago

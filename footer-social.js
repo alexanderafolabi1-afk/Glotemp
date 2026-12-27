@@ -88,11 +88,25 @@
     else footer.appendChild(p);
   }
 
+  // The language switcher lives in app.js. Pages that don't load it have
+  // no translations, so the button did nothing there. Hide it on those
+  // pages and keep the document language as English, which is what the
+  // page actually shows.
+  function tidyLanguageSwitch() {
+    if (document.querySelector('script[src^="/app.js"]')) return;
+    var row = document.querySelector('footer.footer .footer-lang-row');
+    if (row) row.style.display = 'none';
+    document.documentElement.lang = 'en';
+  }
+
   function mountAll() {
     mount();
     mountPartnerLink();
     mountLegalLinks();
+    tidyLanguageSwitch();
   }
+
+  window.addEventListener('load', tidyLanguageSwitch);
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mountAll);

@@ -75,7 +75,7 @@ function pageHTML(a, b) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://hnysztednzqfzbmiqqgl.supabase.co" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1&family=Manrope:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=58" />
+  <link rel="stylesheet" href="/styles.css?v=61" />
   <style>
     .compare-header-row {
       display: grid;
@@ -231,7 +231,7 @@ function pageHTML(a, b) {
       const container = document.getElementById('compare-metrics');
       try {
         const resp = await fetch(
-          \`\${SUPABASE_URL}/rest/v1/readings?city_slug=in.(\${CITY_A},\${CITY_B})&select=city_slug,vertical,metric,value&order=fetched_at.desc&limit=1500\`,
+          \`\${SUPABASE_URL}/rest/v1/latest_readings?city_slug=in.(\${CITY_A},\${CITY_B})&metric=in.(\${VERTICALS.map(v => v.metric).join(',')})&select=city_slug,vertical,metric,value&order=fetched_at.desc&limit=1500\`,
           { headers: { apikey: SUPABASE_ANON_KEY, Authorization: \`Bearer \${SUPABASE_ANON_KEY}\`, Accept: 'application/json' } }
         );
         const rows = resp.ok ? await resp.json() : [];

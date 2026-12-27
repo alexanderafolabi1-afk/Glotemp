@@ -40,6 +40,10 @@ const urls = [
   { loc: 'https://glo-temp.com/explore', priority: '0.9', changefreq: 'daily' },
   { loc: 'https://glo-temp.com/about', priority: '0.8', changefreq: 'weekly' },
   { loc: 'https://glo-temp.com/feed', priority: '0.9', changefreq: 'daily' },
+  { loc: 'https://glo-temp.com/blog', priority: '0.8', changefreq: 'daily' },
+  { loc: 'https://glo-temp.com/cities', priority: '0.8', changefreq: 'weekly' },
+  { loc: 'https://glo-temp.com/creators', priority: '0.5', changefreq: 'monthly' },
+  { loc: 'https://glo-temp.com/suggest-city', priority: '0.4', changefreq: 'monthly' },
   { loc: 'https://glo-temp.com/developers', priority: '0.7', changefreq: 'weekly' },
   { loc: 'https://glo-temp.com/gem', priority: '0.6', changefreq: 'daily' },
   { loc: 'https://glo-temp.com/methodology', priority: '0.5', changefreq: 'monthly' },
@@ -74,13 +78,43 @@ comparePairs(topCities).forEach(slug => {
   urls.push({ loc: `https://glo-temp.com/compare/${slug}/`, priority: '0.7', changefreq: 'weekly' });
 });
 
-// No per-page last-changed date is tracked anywhere in this stack --
-// pages are regenerated in bulk on each build regardless of whether that
-// specific city/vertical actually changed. This is honestly a build
-// timestamp, not per-page freshness data, and is applied identically to
-// every URL for that reason -- it tells a crawler "this sitemap was
-// produced at this time," nothing more specific than that.
+// lastmod is the date each page's own HTML file last changed, read from
+// git history. Files with uncommitted changes get today's date. If git
+// history is unavailable (a shallow checkout), fall back to the date
+// already in sitemap.xml, then to now.
+const { execFileSync } = require('child_process');
+
+function fileFor(loc) {
+  const p = loc.replace('https://glo-temp.com/', '');
+  if (p === '' || p.endsWith('/')) return p + 'index.html';
+  return fs.existsSync(p + '.html') ? p + '.html' : p + '/index.html';
+}
+
 const BUILD_TIMESTAMP = new Date().toISOString();
+const lastChanged = new Map();
+const previous = new Map();
+if (fs.existsSync('./sitemap.xml')) {
+  const old = fs.readFileSync('./sitemap.xml', 'utf8');
+  for (const m of old.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) previous.set(m[1], m[2]);
+}
+try {
+  const git = (args) => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+  if (git(['rev-parse', '--is-shallow-repository']).trim() === 'false') {
+    let date = null;
+    for (const line of git(['log', '--format=@%cI', '--name-only', '--', '*.html']).split('\n')) {
+      if (line.startsWith('@')) date = new Date(line.slice(1)).toISOString();
+      else if (line && !lastChanged.has(line)) lastChanged.set(line, date);
+    }
+    for (const line of git(['status', '--porcelain', '--', '*.html']).split('\n')) {
+      if (line) lastChanged.set(line.slice(3), BUILD_TIMESTAMP);
+    }
+  }
+} catch (e) {
+  console.warn('git history unavailable; keeping previous lastmod dates.');
+}
+function lastmodFor(loc) {
+  return lastChanged.get(fileFor(loc)) || previous.get(loc) || BUILD_TIMESTAMP;
+}
 
 // Generate sitemap XML
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -89,7 +123,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map(url => `  <url>
     <loc>${url.loc}</loc>
-    <lastmod>${BUILD_TIMESTAMP}</lastmod>
+    <lastmod>${lastmodFor(url.loc)}</lastmod>
     <changefreq>${url.changefreq}</changefreq>
     <priority>${url.priority}</priority>
   </url>`).join('\n')}
@@ -98,7 +132,7 @@ ${urls.map(url => `  <url>
 fs.writeFileSync('./sitemap.xml', sitemapXml);
 console.log(`✅ Generated sitemap with ${urls.length} URLs`);
 console.log(`   - 1 home page`);
-console.log(`   - 9 top-level pages (explore, about, feed, gem, methodology, movers, verticals, privacy, terms)`);
+console.log(`   - 15 top-level pages`);
 console.log(`   - ${VERTICALS.length} vertical detail pages + ${VERTICALS.length} ranking pages`);
 console.log(`   - ${cities.length} city profile pages`);
 console.log(`   - ${cities.length * VERTICALS.length} city x vertical pages`);

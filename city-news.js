@@ -70,7 +70,10 @@
       // rather than rendered without one.
       var since = new Date(Date.now() - MAX_AGE_HOURS * 3600000).toISOString();
       var qs = '?city_slug=eq.' + encodeURIComponent(citySlug) +
-        '&select=title,url,domain,published_at,scope' +
+        // '*' rather than a column list: the live table may not have the
+      // optional scope column yet, and naming a missing column fails the
+      // whole read.
+      '&select=*' +
         '&published_at=gte.' + encodeURIComponent(since) +
         '&order=published_at.desc.nullslast' +
         '&limit=' + encodeURIComponent(limit || SHOW);

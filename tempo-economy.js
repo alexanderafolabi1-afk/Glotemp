@@ -234,7 +234,9 @@ async function getAdminStats() {
   }
 }
 
-async function getRecentComments(limit = 10) {
+// Named apart from app.js getRecentComments(): both are global, and
+// this file loading second used to replace the homepage version.
+async function getRecentTempoComments(limit = 10) {
   try {
     const comments = await supabaseClient.request(
       'GET',

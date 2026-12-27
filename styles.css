@@ -11962,7 +11962,48 @@ a:active:not(.btn-neon):not(.nav-logo):not([class*="chip"]) {
 }
 
 /* The scrolling strip is drawn entirely from Glotemp's own notes. One
-   fixed label at its left stays in view at every moment, on any screen
-   width, instead of repeating a label on each item as it scrolls past. */
-.live-ticker-source { flex: 0 0 auto; margin-right: 0.9rem; }
-@media (max-width: 480px) { .live-ticker-source { margin-right: 0.6rem; } }
+   fixed label sits on its own line above the moving notes, so the notes
+   never appear to slide underneath it and get the strip's full width. */
+.live-ticker { flex-direction: column; align-items: stretch; gap: 0.7rem; }
+.live-ticker-source { flex: 0 0 auto; align-self: flex-start; margin: 0; }
+.live-ticker > .ticker-content { flex: 0 0 auto; width: 100%; }
+.ticker-placeholder { padding: 0 28px; }
+
+/* League tables on phones: the value and movement used to hold their
+   full width and were cut off at the card's edge. */
+@media (max-width: 640px) {
+  #rankings-list .rank-row {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    gap: 0.35rem 0.8rem;
+    padding: 1rem;
+  }
+  #rankings-list .rank-pos { grid-row: 1 / span 2; width: auto; }
+  #rankings-list .rank-city { grid-column: 2 / -1; }
+  #rankings-list .rank-value { grid-column: 2; text-align: left; font-size: 1rem; }
+  #rankings-list .rank-movement { grid-column: 3; width: auto; }
+}
+
+/* Vertical ranking rows on phones: keep the position beside the city. */
+@media (max-width: 768px) {
+  .ranking-item {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    gap: 0.3rem 0.8rem;
+    padding: 1rem 0.75rem;
+  }
+  .ranking-position { order: 0; width: auto; min-width: 0; text-align: left; grid-row: 1 / span 2; }
+  .ranking-city { min-width: 0; }
+  .ranking-score { grid-column: 3; grid-row: 1 / span 2; max-width: 8.5rem; }
+  .ranking-signal { grid-column: 2; }
+}
+.ranking-empty { color: var(--sand); padding: 1.5rem 0; }
+.ranking-controls { gap: 1rem; flex-wrap: wrap; }
+
+/* City header below desktop: the photo was boxed inside the card's
+   padding, so the text sat flush against the photo's edges. Let the
+   photo fill the whole card, as intended. */
+@media (max-width: 899px) {
+  .city-header-grid { position: static; }
+}
+.city-live-badge { margin-right: 0.5rem; }

@@ -175,7 +175,57 @@
     inject('/glotemp-moderation-wire.js');
   })();
 
+  // Verified Wikipedia article titles for cities whose display name is a
+  // different subject or not a title at all. Same list as city-photos.js.
+  const WIKI_TITLES = {
+    nyc: 'New York City',                       // "New York" is the state
+    'washington-dc': 'Washington, D.C.',
+    phoenix: 'Phoenix, Arizona',                // "Phoenix" is the bird
+    'xi-an': "Xi'an",                           // our data has a curly apostrophe
+    nara: 'Nara, Nara',
+    split: 'Split, Croatia',
+    cordoba: 'Córdoba, Spain',
+    cartagena: 'Cartagena, Colombia',
+    'granada-nicaragua': 'Granada, Nicaragua',
+    salvador: 'Salvador, Bahia',
+    oaxaca: 'Oaxaca City',                      // "Oaxaca" is the state
+    mendoza: 'Mendoza, Argentina',
+    nassau: 'Nassau, Bahamas',
+    aruba: 'Oranjestad, Aruba',
+    banff: 'Banff, Alberta',
+    whistler: 'Whistler, British Columbia',
+    queenstown: 'Queenstown, New Zealand',
+    'gold-coast': 'Gold Coast, Queensland',
+    'george-town-cayman': 'George Town, Cayman Islands',
+    'george-town-penang': 'George Town, Penang',
+    'el-nido': 'El Nido, Palawan',
+    'wadi-musa': 'Wadi Musa',                   // name carries "(Petra)"
+    'bali-denpasar': 'Denpasar',                // name carries "(Denpasar)"
+    goa: 'Panaji',                              // name carries "(Panaji)"
+    faro: 'Faro, Portugal',
+    santiago: 'Santiago, Chile',
+    'lake-como': 'Como',
+    sapa: 'Sa Pa',
+    hue: 'Huế',
+    banos: 'Baños de Agua Santa',
+    'aguas-calientes': 'Aguas Calientes, Peru',
+    pai: 'Pai District',
+    'iguazu': 'Puerto Iguazú',
+  };
+
+  function wikiTitle(slug, fallback) {
+    return WIKI_TITLES[slug] || fallback;
+  }
+
+  function wikiTitleForName(name, country) {
+    const list = window.CITIES_DATA || [];
+    const city = list.find((c) => c.name === name && (!country || c.country === country)) || list.find((c) => c.name === name);
+    return city ? wikiTitle(city.slug, name) : name;
+  }
+
   window.GlotempCore = {
+    wikiTitle,
+    wikiTitleForName,
     moodToBand,
     getPinnedCity,
     setPinnedCity,

@@ -64,7 +64,9 @@
     if (LANDMARK_TITLES[slug]) return LANDMARK_TITLES[slug];
     const city = (typeof window !== 'undefined' && window.CITIES_DATA || [])
       .find((c) => c.slug === slug);
-    return city ? city.name : null;
+    if (!city) return null;
+    const core = typeof window !== 'undefined' && window.GlotempCore;
+    return core && core.wikiTitle ? core.wikiTitle(slug, city.name) : city.name;
   }
 
   function fetchThumbnail(title) {

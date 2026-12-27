@@ -333,8 +333,9 @@
 
     // ---- Data sources merged into one pool ----
     function storiesAsFeedItems() {
-      if (!window.STORIES) return [];
-      return window.STORIES.map(story => {
+      // stories.js declares STORIES with const, so it is not on window.
+      const stories = typeof STORIES !== 'undefined' && Array.isArray(STORIES) ? STORIES : [];
+      return stories.map(story => {
         const slug = (story.image || '').replace(/^city-/, '');
         return {
           vertical: 'pulse',
@@ -343,7 +344,7 @@
           headline: story.title,
           context: story.excerpt || (story.content || '').slice(0, 140),
           timestamp: story.date,
-          source: 'Glotemp Editorial',
+          source: 'Glotemp editorial',
           kind: 'story',
         };
       });
@@ -351,7 +352,12 @@
 
     function checkinsAsFeedItems() {
       if (!window.SEED_OBSERVATIONS) return [];
-      return window.SEED_OBSERVATIONS.slice(0, 60).map(obs => ({
+      const seen = new Set();
+      return window.SEED_OBSERVATIONS.filter(obs => {
+        if (seen.has(obs.city)) return false;
+        seen.add(obs.city);
+        return true;
+      }).slice(0, 60).map(obs => ({
         vertical: 'pulse',
         citySlug: obs.city,
         cityName: obs.cityName,
@@ -391,32 +397,85 @@
       return SOURCE_LABELS[source] || String(source || '').replace(/_/g, ' ');
     }
 
+    // readings.fetched_at is stored without a zone; it is UTC.
+    function utcTime(value) {
+      const s = String(value || '');
+      return s.includes('T') && !/[zZ]|[+-]\d\d:?\d\d$/.test(s) ? s + 'Z' : s;
+    }
+
+    function formatValue(value) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return String(value);
+      return n.toLocaleString('en-GB', { maximumFractionDigits: Number.isInteger(n) ? 0 : 1 });
+    }
+
     function readingsAsFeedItems(rows) {
-      return rows.map(r => ({
-        vertical: r.vertical,
-        citySlug: r.city_slug,
-        cityName: (window.CITIES_DATA.find(c => c.slug === r.city_slug) || {}).name || r.city_slug,
-        headline: `${r.metric.replace(/_/g, ' ')}${r.value !== null && r.value !== undefined ? `: ${r.value}` : ''}`,
-        context: r.label || '',
-        timestamp: r.fetched_at,
-        source: humanizeSource(r.source),
-        confidence: r.confidence,
-        kind: 'reading',
-      }));
+      // One entry per city and metric: the newest reading only. The
+      // readings log keeps every hourly refresh, so listing it raw
+      // repeated the same handful of cities over and over.
+      const seen = new Set();
+      const out = [];
+      rows.slice().sort((a, b) => new Date(utcTime(b.fetched_at)) - new Date(utcTime(a.fetched_at))).forEach(r => {
+        const key = r.city_slug + '|' + r.vertical + '|' + r.metric;
+        if (seen.has(key)) return;
+        seen.add(key);
+        const name = r.label || r.metric.replace(/_/g, ' ');
+        const hasValue = r.value !== null && r.value !== undefined;
+        out.push({
+          vertical: r.vertical,
+          metric: r.metric,
+          citySlug: r.city_slug,
+          cityName: (window.CITIES_DATA.find(c => c.slug === r.city_slug) || {}).name || r.city_slug,
+          headline: hasValue ? `${name}: ${formatValue(r.value)}` : name,
+          context: '',
+          timestamp: utcTime(r.fetched_at),
+          source: humanizeSource(r.source),
+          confidence: r.confidence,
+          kind: 'reading',
+        });
+      });
+      // Fold a city's several metrics in one vertical into a single entry.
+      const byCity = new Map();
+      out.forEach(item => {
+        const key = item.citySlug + '|' + item.vertical;
+        const first = byCity.get(key);
+        if (!first) { byCity.set(key, item); return; }
+        first.context = first.context ? first.context + ' · ' + item.headline : item.headline;
+      });
+      return [...byCity.values()];
     }
 
     async function fetchReadings() {
+      const select = 'select=city_slug,vertical,metric,value,label,source,confidence,fetched_at&source=neq.seed&order=fetched_at.desc&limit=1000';
+      const headers = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' };
       try {
-        const resp = await fetch(
-          `${SUPABASE_URL}/rest/v1/readings?select=city_slug,vertical,metric,value,label,source,source_url,confidence,fetched_at&order=fetched_at.desc&limit=500`,
-          { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' } }
-        );
+        // latest_readings holds the newest value for every city and
+        // metric, so every vertical is represented.
+        let resp = await fetch(`${SUPABASE_URL}/rest/v1/latest_readings?${select}`, { headers });
+        if (!resp.ok) resp = await fetch(`${SUPABASE_URL}/rest/v1/readings?${select}`, { headers });
         if (!resp.ok) return [];
         return await resp.json();
       } catch (e) {
         console.warn('Feed: readings fetch failed, showing local sources only:', e.message);
         return [];
       }
+    }
+
+    // Take turns between kinds of signal, newest first within each, so a
+    // single collector's batch cannot fill the whole stream.
+    function interleave(items) {
+      const groups = new Map();
+      items.forEach(item => {
+        const key = item.kind === 'reading' ? item.vertical : item.kind;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(item);
+      });
+      const queues = [...groups.values()];
+      const out = [];
+      for (let i = 0; out.length < items.length; i++) {
+        queues.forEach(q => { if (i < q.length) out.push(q[i]); });
+      }
+      return out;
     }
 
     function mergePool(readingRows) {
@@ -426,24 +485,31 @@
         ...checkinsAsFeedItems(),
       ];
       merged.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-      state.pool = merged;
+      state.pool = interleave(merged);
     }
 
     // ---- Rendering ----
     function filteredPool() {
       let list = state.pool;
       if (state.vertical) list = list.filter(i => i.vertical === state.vertical);
-      if (state.city) list = list.filter(i => i.citySlug === state.city);
+      if (state.city) list = list.filter(i => i.citySlug === state.city).sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
       if (state.search) {
         const q = state.search.toLowerCase();
-        list = list.filter(i => (i.cityName || '').toLowerCase().includes(q));
+        list = list.filter(i => {
+          if ((i.cityName || '').toLowerCase().includes(q)) return true;
+          const c = window.CITIES_DATA.find(c => c.slug === i.citySlug);
+          return !!c && (c.country || '').toLowerCase().includes(q);
+        });
       }
       return list;
     }
 
     function itemHTML(item) {
       const color = item.citySlug ? cityBandColor(item.citySlug) : 'var(--band-equilibrium)';
-      const time = GlotempCore.getTimeAgo(new Date(item.timestamp));
+      const when = new Date(item.timestamp);
+      const time = Date.now() - when.getTime() > 30 * 86400000
+        ? when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+        : GlotempCore.getTimeAgo(when);
       const verticalLabel = (VERTICALS.find(v => v.slug === item.vertical) || { label: item.vertical }).label;
       // Attribution text only, never a link: a collector's source_url is
       // its bare API root (e.g. https://api.github.com), not a page a

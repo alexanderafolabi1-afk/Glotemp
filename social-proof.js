@@ -115,6 +115,7 @@
   async function mount() {
     var host = document.getElementById('social-proof-mount');
     if (!host) return;
+    host.setAttribute('aria-label', 'Across the Glotemp register');
 
     var countries = countryCount();
     var readingsList = strongestReadings(3);
