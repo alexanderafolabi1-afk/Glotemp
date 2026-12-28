@@ -12210,3 +12210,48 @@ body { animation: none; }
   --ash: #D8C8B0;
 }
 .city-sell-card [style*="#F0E0C8" i], .pulse-gravity-item [style*="#F0E0C8" i], .ranking-item [style*="#F0E0C8" i], .elsewhere-panel-photo [style*="#F0E0C8" i], .vertical-body [style*="#F0E0C8" i] { color: #F0E0C8 !important; }
+
+/* Follow-up polish: surfaces that still carried light-room text. */
+.vertical-nav .vertical-link { color: #F3EBDD !important; }
+.vertical-nav .vertical-link:hover,
+.vertical-nav .vertical-link.active { color: #FFFFFF !important; }
+
+.daily-checkin-section,
+.daily-checkin-section .daily-checkin-title,
+.daily-checkin-section .daily-checkin-done .daily-checkin-title,
+.daily-checkin-section .daily-checkin-streak { color: #1E1A16 !important; }
+.daily-checkin-section .daily-checkin-eyebrow,
+.daily-checkin-section .daily-checkin-copy,
+.daily-checkin-section .daily-checkin-copy.subtle,
+.daily-checkin-section .daily-checkin-streak-hint,
+.daily-checkin-section .daily-checkin-perks-note,
+.daily-checkin-section .daily-note-label,
+.daily-checkin-section .daily-checkin-status,
+.daily-checkin-section .daily-checkin-mood-label,
+.daily-checkin-section .daily-checkin-note-echo { color: #5A5046 !important; }
+.daily-checkin-section .daily-mood-btn { color: #2A241E !important; border-color: rgba(90, 70, 48, 0.4) !important; }
+.daily-checkin-section .daily-mood-btn:hover,
+.daily-checkin-section .daily-mood-btn[aria-pressed="true"] { color: #1E1A16 !important; border-color: #6B5A3E !important; background: rgba(107, 90, 62, 0.08) !important; }
+.daily-checkin-section .daily-checkin-note { color: #1E1A16 !important; background: #FBF8F2 !important; border-color: #E3DACA !important; }
+.daily-checkin-section .daily-checkin-note::placeholder { color: #7A6E60 !important; }
+.daily-checkin-section .daily-checkin-perks-note { border-top-color: rgba(120, 96, 60, 0.28) !important; }
+
+/* Brighter homepage vertical cards: near-white copy on the dark card. */
+.city-sell-card .city-sell-fact,
+.city-sell-card .city-sell-subhead { color: #F6EFE3 !important; }
+
+/* Elsewhere panel: lift the dark wash toward paper so the city photo
+   reads bright, and set the copy in dark ink. */
+.elsewhere-photo-scrim {
+  background: linear-gradient(180deg, rgba(246, 241, 232, 0.78) 0%, rgba(246, 241, 232, 0.84) 55%, rgba(246, 241, 232, 0.90) 100%) !important;
+}
+.elsewhere-panel-photo,
+.elsewhere-panel-photo * {
+  --bone: #1E1A16;
+  --ivory: #1E1A16;
+  --ash: #4A4036;
+  --sand: #4A4036;
+  --band-equilibrium: #5A4630;
+}
+.elsewhere-panel-photo { color: #1E1A16; }
+.elsewhere-panel-photo [style*="#F0E0C8" i] { color: #5A4630 !important; }
