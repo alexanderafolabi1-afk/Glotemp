@@ -84,12 +84,12 @@ async function fetchSportData(city: string, teams: Array<{ name: string; id: str
       const teamId = team.id;
       const url = `https://www.thesportsdb.com/api/v1/json/${SPORTSDB_KEY}/eventslast.php?id=${teamId}`;
       let response: Response | null = null;
-      for (let attempt = 0; attempt < 3; attempt++) {
+      for (let attempt = 0; attempt < 2; attempt++) {
         await pace();
         response = await fetch(url, { headers: { "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)" } });
         if (response.status !== 429) break;
         const retryAfter = Number(response.headers.get("retry-after"));
-        const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 20_000) : 8_000 * (attempt + 1);
+        const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 12_000) : 6_000;
         diag.push(`${city}/${team.name}: eventslast HTTP 429, retry-after=${response.headers.get("retry-after") ?? "none"}, waiting ${waitMs}ms`);
         await response.body?.cancel();
         await new Promise((r) => setTimeout(r, waitMs));
@@ -136,7 +136,45 @@ async function insertReading(citySlug: string, metric: string, value: number, la
   return true;
 }
 
-Deno.serve(async (_req: Request) => {
+const RUN_BUDGET_MS = 95_000;
+const MAX_CHAIN_DEPTH = 8;
+
+async function oldestSportFetch(): Promise<Map<string, number>> {
+  const latest = new Map<string, number>();
+  const { data, error } = await supabase
+    .from("readings")
+    .select("city_slug,fetched_at")
+    .eq("vertical", "sport")
+    .eq("source", "sportsdb")
+    .order("fetched_at", { ascending: false })
+    .limit(1000);
+  if (error) {
+    console.error(`[sportsdb-sport] could not read previous sport rows: ${error.message}`);
+    return latest;
+  }
+  for (const row of data ?? []) {
+    if (!latest.has(row.city_slug)) latest.set(row.city_slug, Date.parse(row.fetched_at) || 0);
+  }
+  return latest;
+}
+
+function chainNext(done: string[], depth: number) {
+  const url = `${SUPABASE_URL}/functions/v1/sportsdb-sport`;
+  const p = fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${SUPABASE_SERVICE_ROLE_KEY ?? ""}`,
+    },
+    body: JSON.stringify({ sports_continue: true, done, depth }),
+  }).then((r) => r.text()).catch((e) => console.error(`[sportsdb-sport] chain failed: ${e}`));
+  try {
+    // @ts-ignore EdgeRuntime is provided by Supabase
+    if (typeof EdgeRuntime !== "undefined" && EdgeRuntime?.waitUntil) EdgeRuntime.waitUntil(p);
+  } catch (_e) { /* ignore */ }
+}
+
+Deno.serve(async (req: Request) => {
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     return new Response(JSON.stringify({ success: false, error: "Missing Supabase credentials" }), {
       headers: { "Content-Type": "application/json" }, status: 500,
@@ -144,20 +182,52 @@ Deno.serve(async (_req: Request) => {
   }
 
   try {
+    const started = Date.now();
+    const body = await req.json().catch(() => ({}));
+    const done = new Set<string>(Array.isArray(body?.done) ? body.done.filter((s: unknown) => typeof s === "string") : []);
+    const depth = Number(body?.depth) || 0;
+    const continuing = body?.sports_continue === true;
+
+    // A follow-up run starts after the free key's rate-limit window has
+    // had time to clear. The first run starts immediately.
+    if (continuing) await new Promise((r) => setTimeout(r, 45_000));
+
+    const latest = await oldestSportFetch();
+    const ordered = Object.entries(cityTeams)
+      .filter(([city]) => !done.has(city))
+      .sort((a, b) => (latest.get(a[0]) ?? 0) - (latest.get(b[0]) ?? 0));
+
     let rowsWritten = 0;
     let citiesProcessed = 0;
+    const attempted: string[] = [];
+    let stoppedForTime = false;
 
-    for (const [city, teams] of Object.entries(cityTeams)) {
+    for (const [city, teams] of ordered) {
+      if (Date.now() - started > RUN_BUDGET_MS) { stoppedForTime = true; break; }
       const result = await fetchSportData(city, teams);
+      attempted.push(city);
+      done.add(city);
       if (!result) continue;
       const ok = await insertReading(city, "major_events", result.major_events, "Major sporting events, recent", result.confidence);
       if (ok) { rowsWritten++; citiesProcessed++; }
     }
 
-    console.log(`[sportsdb-sport] wrote ${rowsWritten} row(s) across ${citiesProcessed} of ${Object.keys(cityTeams).length} cities`);
+    const remaining = Object.keys(cityTeams).filter((city) => !done.has(city));
+    const chained = remaining.length > 0 && depth < MAX_CHAIN_DEPTH;
+    if (chained) chainNext([...done], depth + 1);
+
+    console.log(`[sportsdb-sport] wrote ${rowsWritten} row(s) across ${citiesProcessed} cities; remaining ${remaining.length}; chained ${chained}; stoppedForTime ${stoppedForTime}`);
 
     return new Response(
-      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed, diag }),
+      JSON.stringify({
+        success: true,
+        rows: rowsWritten,
+        cities: citiesProcessed,
+        attempted,
+        remaining,
+        chained,
+        diag,
+      }),
       { headers: { "Content-Type": "application/json" }, status: 200 }
     );
   } catch (error) {
