@@ -44,7 +44,7 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0
 
       - name: Check the secrets are set
         # Without this the deploy fails several steps later with a generic
