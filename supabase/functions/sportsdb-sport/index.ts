@@ -18,8 +18,10 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const supabase = createClient(SUPABASE_URL ?? "", SUPABASE_SERVICE_ROLE_KEY ?? "");
 
-// TheSportsDB's public free test key.
-const SPORTSDB_KEY = "3";
+// TheSportsDB's public free test key. The old key "3" is permanently
+// disabled (HTTP 403, "Please use the new test key 123"), which is why
+// this collector stopped writing sport rows.
+const SPORTSDB_KEY = "123";
 
 const cityTeams: Record<string, string[]> = {
   "tokyo": ["Tokyo Verdy", "Tokyo Metropolitan Police"],

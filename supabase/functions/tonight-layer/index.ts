@@ -349,24 +349,133 @@ async function computeCity(city: City) {
   return rows.length;
 }
 
+// Cron calls this function with an empty body (invoke_edge_function posts
+// '{}'), so "no cities supplied" means "use the site's city list", not
+// "reject the request". The list lives in city_points, the same table the
+// other collectors read, so newly onboarded cities are picked up
+// automatically and nothing is capped at a fixed count.
+//
+// One invocation cannot cover every city: each city costs an Overpass
+// query plus a pause, and the platform stops an invocation at about 150
+// seconds. A default run therefore takes the cities whose Tonight rows
+// are missing or oldest, works through them until its time budget is
+// spent, and then calls itself again for the rest. Cities attempted in
+// this chain are passed along so a city that yields no data is not
+// retried forever within the same run.
+const DEFAULT_BATCH_LIMIT = 40;
+const DEFAULT_TIME_BUDGET_MS = 100_000;
+const MAX_CHAIN_DEPTH = 60;
+
+async function loadDefaultCities(done: Set<string>): Promise<{ batch: City[]; remaining: number }> {
+  const points: Array<{ city_slug: string; name: string | null; country: string | null; lat: number; lon: number }> = [];
+  const page = 1000;
+  for (let from = 0; ; from += page) {
+    const { data, error } = await supabase
+      .from("city_points")
+      .select("city_slug,name,country,lat,lon")
+      .order("city_slug", { ascending: true })
+      .range(from, from + page - 1);
+    if (error) throw new Error("city_points: " + error.message);
+    points.push(...(data ?? []));
+    if (!data || data.length < page) break;
+  }
+
+  const latest = new Map<string, number>();
+  for (let from = 0; ; from += page) {
+    const { data, error } = await supabase
+      .from("tonight_readings")
+      .select("city_slug,computed_at")
+      .range(from, from + page - 1);
+    if (error) throw new Error("tonight_readings: " + error.message);
+    for (const row of data ?? []) {
+      const ts = Date.parse(row.computed_at) || 0;
+      latest.set(row.city_slug, Math.max(latest.get(row.city_slug) ?? 0, ts));
+    }
+    if (!data || data.length < page) break;
+  }
+
+  const pending = points
+    .filter((p) => p.lat != null && p.lon != null && !done.has(p.city_slug))
+    .sort((a, b) => (latest.get(a.city_slug) ?? 0) - (latest.get(b.city_slug) ?? 0));
+
+  const batch = pending.slice(0, DEFAULT_BATCH_LIMIT).map((p) => ({
+    slug: p.city_slug,
+    name: p.name || p.city_slug,
+    country: p.country || "",
+    iso: "",
+    lat: Number(p.lat),
+    lon: Number(p.lon),
+    timezone: "UTC",
+    metro_pop: 0,
+  }));
+  return { batch, remaining: pending.length };
+}
+
+function chainNext(done: string[], depth: number) {
+  const url = Deno.env.get("SUPABASE_URL") + "/functions/v1/tonight-layer";
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const p = fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+    body: JSON.stringify({ tonight_continue: true, done, depth }),
+  }).then((r) => r.text()).catch((e) => console.error("[tonight-layer] chain failed: " + e));
+  // Keep the follow-up request alive after this invocation responds,
+  // where the runtime supports it.
+  try {
+    // @ts-ignore EdgeRuntime is provided by Supabase
+    if (typeof EdgeRuntime !== "undefined" && EdgeRuntime?.waitUntil) EdgeRuntime.waitUntil(p);
+  } catch (_e) { /* ignore */ }
+  return p;
+}
+
 Deno.serve(async (req) => {
   try {
+    const started = Date.now();
     const body = await req.json().catch(() => ({}));
-    const cities: City[] = body.cities || [];
-    if (!Array.isArray(cities) || !cities.length) {
-      return new Response(JSON.stringify({ error: "cities[] required" }), {
-        status: 400, headers: { "Content-Type": "application/json" },
-      });
+    let cities: City[] = Array.isArray(body.cities) ? body.cities : [];
+    const supplied = cities.length > 0;
+    let defaultRemaining = 0;
+    const done = new Set<string>(Array.isArray(body.done) ? body.done.filter((s: unknown) => typeof s === "string") : []);
+    const depth = Number(body.depth) || 0;
+
+    if (!supplied) {
+      // A caller that sent cities in the wrong shape still gets the old error.
+      if (body.cities !== undefined && !Array.isArray(body.cities)) {
+        return new Response(JSON.stringify({ error: "cities[] required" }), {
+          status: 400, headers: { "Content-Type": "application/json" },
+        });
+      }
+      const loaded = await loadDefaultCities(done);
+      cities = loaded.batch;
+      defaultRemaining = loaded.remaining;
+      if (!cities.length) {
+        return new Response(JSON.stringify({ ok: true, mode: "default", published: 0, cities_with_no_data: 0, note: "no cities left to process" }), {
+          headers: { "Content-Type": "application/json" },
+        });
+      }
     }
 
-    let published = 0, skipped = 0;
+    let published = 0, skipped = 0, attempted = 0;
     // Sequential with a pause: Overpass is a shared free endpoint and
     // will (rightly) rate-limit a burst of 150 parallel queries.
     for (const city of cities) {
+      if (!supplied && attempted > 0 && Date.now() - started > DEFAULT_TIME_BUDGET_MS) break;
       const n = await computeCity(city);
       published += n;
       if (n === 0) skipped++;
+      attempted++;
+      if (!supplied) done.add(city.slug);
       await new Promise((r) => setTimeout(r, 1200));
+    }
+
+    if (!supplied) {
+      const remaining = defaultRemaining - attempted;
+      const chained = remaining > 0 && depth < MAX_CHAIN_DEPTH;
+      if (chained) chainNext([...done], depth + 1);
+      return new Response(JSON.stringify({
+        ok: true, mode: "default", published, cities_with_no_data: skipped,
+        cities_attempted: attempted, cities_remaining: Math.max(0, remaining), chained,
+      }), { headers: { "Content-Type": "application/json" } });
     }
 
     return new Response(JSON.stringify({ ok: true, published, cities_with_no_data: skipped }), {

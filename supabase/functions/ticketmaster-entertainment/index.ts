@@ -93,7 +93,7 @@ Deno.serve(async (req: Request) => {
     console.log(`[ticketmaster-entertainment] wrote ${rowsWritten} row(s) across ${citiesProcessed} of ${Object.keys(cityCodes).length} cities`);
 
     return new Response(
-      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed }),
+      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed, key_configured: Boolean(TICKETMASTER_API_KEY) }),
       { headers: { "Content-Type": "application/json" }, status: 200 }
     );
   } catch (error) {

@@ -117,7 +117,7 @@ Deno.serve(async (req: Request) => {
     console.log(`[transitland-transport] wrote ${rowsWritten} row(s) across ${citiesProcessed} of ${cities.length} cities checked`);
 
     return new Response(
-      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed, checked: cities.length }),
+      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed, checked: cities.length, key_configured: Boolean(TRANSITLAND_API_KEY) }),
       { headers: { "Content-Type": "application/json" }, status: 200 }
     );
   } catch (error) {
