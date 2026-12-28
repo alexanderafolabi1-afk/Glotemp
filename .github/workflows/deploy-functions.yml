@@ -44,7 +44,7 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.8.0
 
       - name: Check the secrets are set
         # Without this the deploy fails several steps later with a generic
@@ -92,7 +92,7 @@ jobs:
               continue
             fi
             echo "::group::$name"
-            supabase functions deploy "$name" \
+            supabase functions deploy --yes "$name" \
               --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
             echo "::endgroup::"
           done

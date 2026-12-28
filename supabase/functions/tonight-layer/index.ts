@@ -40,19 +40,48 @@ interface City {
 // make  = workshops, classes, maker spaces
 // ---------------------------------------------------------------------
 const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
+// overpass-api.de refuses connections from the Supabase edge runtime
+// ("tcp connect error: Connection refused"), so venue counts are tried
+// against public mirrors in turn. Same query, same OpenStreetMap data.
+// mail.ru is first because it is the global mirror that still answers
+// the edge runtime. London's count query took about 31 seconds there, so
+// it gets a longer timeout than the mirrors that fail immediately.
+const OVERPASS_MIRRORS: Array<{ url: string; timeoutMs: number }> = [
+  { url: "https://maps.mail.ru/osm/tools/overpass/api/interpreter", timeoutMs: 50_000 },
+  { url: OVERPASS_URL, timeoutMs: 8_000 },
+  { url: "https://overpass.private.coffee/api/interpreter", timeoutMs: 8_000 },
+  { url: "https://lz4.overpass-api.de/api/interpreter", timeoutMs: 8_000 },
+];
 
 function overpassQuery(lat: number, lon: number, radius = 12000): string {
   const a = (k: string, v: string) => `nwr[${k}="${v}"](around:${radius},${lat},${lon});`;
-  return `[out:json][timeout:60];
+  // Ask Overpass for one count per mode instead of every matching
+  // element's tags. The tag listing was capped at 4000 elements (London
+  // alone has far more) and weighed about 1.5 MB per city, which the edge
+  // runtime could not handle. Counts are a few hundred bytes and are the
+  // same venue totals, without the cap.
+  return `[out:json][timeout:45];
 (
   ${a("amenity", "restaurant")} ${a("amenity", "cafe")} ${a("amenity", "fast_food")} ${a("amenity", "food_court")}
+)->.eat;
+(
   ${a("amenity", "bar")} ${a("amenity", "pub")} ${a("amenity", "nightclub")} ${a("amenity", "biergarten")}
+)->.drink;
+(
   ${a("amenity", "cinema")} ${a("amenity", "theatre")} ${a("amenity", "arts_centre")} ${a("tourism", "museum")} ${a("leisure", "stadium")}
+)->.watch;
+(
   ${a("leisure", "park")} ${a("leisure", "sports_centre")} ${a("leisure", "swimming_pool")} ${a("leisure", "pitch")}
   ${a("leisure", "fitness_centre")} ${a("sport", "climbing")} ${a("sport", "canoe")} ${a("route", "hiking")} ${a("route", "bicycle")}
+)->.move;
+(
   ${a("amenity", "workshop")} ${a("leisure", "hackerspace")} ${a("amenity", "community_centre")} ${a("craft", "workshop")} ${a("shop", "craft")}
-);
-out tags qt 4000;`;
+)->.make;
+.eat out count;
+.drink out count;
+.watch out count;
+.move out count;
+.make out count;`;
 }
 
 // Which OSM tag values roll up into which mode.
@@ -67,29 +96,51 @@ const TAXONOMY: Record<Mode, Array<[string, string]>> = {
 
 async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
   try {
-    const resp = await fetch(OVERPASS_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
-    });
-    if (!resp.ok) return null;
-    const data = await resp.json();
-    const elements: Array<{ tags?: Record<string, string> }> = data.elements || [];
-    if (!elements.length) return null;
-
-    const counts = { eat: 0, drink: 0, watch: 0, move: 0, make: 0 } as Record<Mode, number>;
-    for (const el of elements) {
-      const tags = el.tags || {};
-      for (const mode of MODES) {
-        if (TAXONOMY[mode].some(([k, v]) => tags[k] === v)) { counts[mode]++; break; }
-      }
+    // Overpass rejects requests without an identifying User-Agent with
+    // HTTP 406, which silently dropped every venue count (only the
+    // weather-based "move" mode was ever written). Bound the wait too, so
+    // one slow Overpass answer cannot use up the whole invocation.
+    let resp: Response | null = null;
+    for (const mirror of OVERPASS_MIRRORS) {
+        const mirrorUrl = mirror.url;
+        try {
+          const r = await fetch(mirrorUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+              "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)",
+            },
+            body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
+            signal: AbortSignal.timeout(mirror.timeoutMs),
+          });
+          if (r.ok) { resp = r; break; }
+          await r.body?.cancel();
+        } catch (e) {
+          console.warn("[tonight-layer] " + mirrorUrl + " failed: " + String(e).slice(0, 120));
+        }
     }
+    if (!resp) {
+      return null;
+    }
+    if (!resp.ok) {
+      return null;
+    }
+    const data = await resp.json();
+    const elements: Array<{ type?: string; tags?: Record<string, string> }> = data.elements || [];
+    const countEls = elements.filter((el) => el.type === "count");
+    if (countEls.length !== MODES.length) {
+      return null;
+    }
+    const counts = { eat: 0, drink: 0, watch: 0, move: 0, make: 0 } as Record<Mode, number>;
+    MODES.forEach((mode, i) => {
+      counts[mode] = parseInt(countEls[i].tags?.total ?? "0", 10) || 0;
+    });
+    if (MODES.every((m) => counts[m] === 0)) return null;
     return counts;
-  } catch (_e) {
+  } catch (e) {
     return null;
   }
 }
-
 // ---------------------------------------------------------------------
 // Ticketmaster Discovery -> watch event count + a REAL start-time curve.
 // Key comes from the environment only.
@@ -339,6 +390,23 @@ async function computeCity(city: City) {
   }
 
   if (!rows.length) return 0;
+
+  // A failed venue lookup must not erase a venue count stored earlier.
+  // Move is still published from weather, and its upsert would otherwise
+  // write venue_count null over the previous OpenStreetMap count.
+  if (!venues) {
+    const { data: existing } = await supabase
+      .from("tonight_readings")
+      .select("mode,venue_count")
+      .eq("city_slug", city.slug);
+    const previous = new Map((existing ?? []).map((r) => [r.mode, r.venue_count]));
+    for (const row of rows) {
+      if (row.venue_count == null && previous.get(row.mode as string) != null) {
+        row.venue_count = previous.get(row.mode as string);
+      }
+    }
+  }
+
   const { error } = await supabase
     .from("tonight_readings")
     .upsert(rows, { onConflict: "city_slug,mode" });
@@ -349,24 +417,133 @@ async function computeCity(city: City) {
   return rows.length;
 }
 
+// Cron calls this function with an empty body (invoke_edge_function posts
+// '{}'), so "no cities supplied" means "use the site's city list", not
+// "reject the request". The list lives in city_points, the same table the
+// other collectors read, so newly onboarded cities are picked up
+// automatically and nothing is capped at a fixed count.
+//
+// One invocation cannot cover every city: each city costs an Overpass
+// query plus a pause, and the platform stops an invocation at about 150
+// seconds. A default run therefore takes the cities whose Tonight rows
+// are missing or oldest, works through them until its time budget is
+// spent, and then calls itself again for the rest. Cities attempted in
+// this chain are passed along so a city that yields no data is not
+// retried forever within the same run.
+const DEFAULT_BATCH_LIMIT = 12;
+const DEFAULT_TIME_BUDGET_MS = 60_000;
+const MAX_CHAIN_DEPTH = 60;
+
+async function loadDefaultCities(done: Set<string>): Promise<{ batch: City[]; remaining: number }> {
+  const points: Array<{ city_slug: string; name: string | null; country: string | null; lat: number; lon: number }> = [];
+  const page = 1000;
+  for (let from = 0; ; from += page) {
+    const { data, error } = await supabase
+      .from("city_points")
+      .select("city_slug,name,country,lat,lon")
+      .order("city_slug", { ascending: true })
+      .range(from, from + page - 1);
+    if (error) throw new Error("city_points: " + error.message);
+    points.push(...(data ?? []));
+    if (!data || data.length < page) break;
+  }
+
+  const latest = new Map<string, number>();
+  for (let from = 0; ; from += page) {
+    const { data, error } = await supabase
+      .from("tonight_readings")
+      .select("city_slug,computed_at")
+      .range(from, from + page - 1);
+    if (error) throw new Error("tonight_readings: " + error.message);
+    for (const row of data ?? []) {
+      const ts = Date.parse(row.computed_at) || 0;
+      latest.set(row.city_slug, Math.max(latest.get(row.city_slug) ?? 0, ts));
+    }
+    if (!data || data.length < page) break;
+  }
+
+  const pending = points
+    .filter((p) => p.lat != null && p.lon != null && !done.has(p.city_slug))
+    .sort((a, b) => (latest.get(a.city_slug) ?? 0) - (latest.get(b.city_slug) ?? 0));
+
+  const batch = pending.slice(0, DEFAULT_BATCH_LIMIT).map((p) => ({
+    slug: p.city_slug,
+    name: p.name || p.city_slug,
+    country: p.country || "",
+    iso: "",
+    lat: Number(p.lat),
+    lon: Number(p.lon),
+    timezone: "UTC",
+    metro_pop: 0,
+  }));
+  return { batch, remaining: pending.length };
+}
+
+function chainNext(done: string[], depth: number) {
+  const url = Deno.env.get("SUPABASE_URL") + "/functions/v1/tonight-layer";
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const p = fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+    body: JSON.stringify({ tonight_continue: true, done, depth }),
+  }).then((r) => r.text()).catch((e) => console.error("[tonight-layer] chain failed: " + e));
+  // Keep the follow-up request alive after this invocation responds,
+  // where the runtime supports it.
+  try {
+    // @ts-ignore EdgeRuntime is provided by Supabase
+    if (typeof EdgeRuntime !== "undefined" && EdgeRuntime?.waitUntil) EdgeRuntime.waitUntil(p);
+  } catch (_e) { /* ignore */ }
+  return p;
+}
+
 Deno.serve(async (req) => {
   try {
+    const started = Date.now();
     const body = await req.json().catch(() => ({}));
-    const cities: City[] = body.cities || [];
-    if (!Array.isArray(cities) || !cities.length) {
-      return new Response(JSON.stringify({ error: "cities[] required" }), {
-        status: 400, headers: { "Content-Type": "application/json" },
-      });
+    let cities: City[] = Array.isArray(body.cities) ? body.cities : [];
+    const supplied = cities.length > 0;
+    let defaultRemaining = 0;
+    const done = new Set<string>(Array.isArray(body.done) ? body.done.filter((s: unknown) => typeof s === "string") : []);
+    const depth = Number(body.depth) || 0;
+
+    if (!supplied) {
+      // A caller that sent cities in the wrong shape still gets the old error.
+      if (body.cities !== undefined && !Array.isArray(body.cities)) {
+        return new Response(JSON.stringify({ error: "cities[] required" }), {
+          status: 400, headers: { "Content-Type": "application/json" },
+        });
+      }
+      const loaded = await loadDefaultCities(done);
+      cities = loaded.batch;
+      defaultRemaining = loaded.remaining;
+      if (!cities.length) {
+        return new Response(JSON.stringify({ ok: true, mode: "default", published: 0, cities_with_no_data: 0, note: "no cities left to process" }), {
+          headers: { "Content-Type": "application/json" },
+        });
+      }
     }
 
-    let published = 0, skipped = 0;
+    let published = 0, skipped = 0, attempted = 0;
     // Sequential with a pause: Overpass is a shared free endpoint and
     // will (rightly) rate-limit a burst of 150 parallel queries.
     for (const city of cities) {
+      if (!supplied && attempted > 0 && Date.now() - started > DEFAULT_TIME_BUDGET_MS) break;
       const n = await computeCity(city);
       published += n;
       if (n === 0) skipped++;
+      attempted++;
+      if (!supplied) done.add(city.slug);
       await new Promise((r) => setTimeout(r, 1200));
+    }
+
+    if (!supplied) {
+      const remaining = defaultRemaining - attempted;
+      const chained = remaining > 0 && depth < MAX_CHAIN_DEPTH;
+      if (chained) chainNext([...done], depth + 1);
+      return new Response(JSON.stringify({
+        ok: true, mode: "default", published, cities_with_no_data: skipped,
+        cities_attempted: attempted, cities_remaining: Math.max(0, remaining), chained,
+      }), { headers: { "Content-Type": "application/json" } });
     }
 
     return new Response(JSON.stringify({ ok: true, published, cities_with_no_data: skipped }), {

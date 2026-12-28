@@ -19,6 +19,18 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.0";
 // is configured. Without a real token every request 403s and nothing is
 // written -- that is a real, disclosed gap, not something this code can
 // fabricate its way around.
+//
+// HOURLY COVERAGE: the scheduled call used to walk every city in slug
+// order inside one worker. The 18:15 UTC run on 28 Dec 2026 wrote
+// abu-dhabi through cali (53 cities) between 18:15:08 and 18:17:30 and
+// then stopped, about 150 seconds after the minute the cron fires. That
+// matches the 150 second request idle timeout, not a WAQI failure: the
+// next cities in slug order already had real readings from the afternoon.
+// Each invocation now refreshes the stalest cities first and stops at
+// RUN_BUDGET_MS, then chains another invocation for the cities it has
+// not attempted yet. Cities WAQI cannot report are marked attempted for
+// that chain so they are not retried in a loop, and they still write
+// nothing.
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -28,19 +40,47 @@ const supabase = createClient(SUPABASE_URL ?? "", SUPABASE_SERVICE_ROLE_KEY ?? "
 
 const FULL_COVERAGE_LIMIT = 300;
 
+// Stay well under the 150s idle timeout that cut the hourly run off.
+const RUN_BUDGET_MS = 80_000;
+const MAX_CHAIN_DEPTH = 16;
+const WAQI_TIMEOUT_MS = 8_000;
+
 interface CityRow { city_slug: string; lat: number; lon: number }
 
-async function loadCities(limit: number, slugs?: string[]): Promise<CityRow[]> {
-  const filter = slugs && slugs.length ? `&city_slug=in.(${slugs.map(encodeURIComponent).join(",")})` : "";
+async function loadCities(): Promise<CityRow[]> {
   const { data, error } = await supabase
     .from("city_points")
     .select("city_slug,lat,lon")
     .order("city_slug", { ascending: true })
-    .limit(limit);
+    .limit(FULL_COVERAGE_LIMIT);
   if (error) throw error;
-  if (!slugs || !slugs.length) return data ?? [];
-  const set = new Set(slugs);
-  return (data ?? []).filter((c: CityRow) => set.has(c.city_slug));
+  return data ?? [];
+}
+
+async function latestHealthFetch(): Promise<Map<string, number>> {
+  const latest = new Map<string, number>();
+  const pageSize = 1000;
+  for (let from = 0; from < 20000; from += pageSize) {
+    const { data, error } = await supabase
+      .from("readings")
+      .select("city_slug,fetched_at")
+      .eq("vertical", "health")
+      .eq("metric", "air_quality_index")
+      .eq("source", "waqi")
+      .order("fetched_at", { ascending: false })
+      .range(from, from + pageSize - 1);
+    if (error) {
+      console.error(`[waqi-health] could not read previous health rows: ${error.message}`);
+      break;
+    }
+    const rows = data ?? [];
+    for (const row of rows) {
+      if (!latest.has(row.city_slug)) latest.set(row.city_slug, Date.parse(row.fetched_at) || 0);
+    }
+    if (rows.length < pageSize) break;
+    if (latest.size >= FULL_COVERAGE_LIMIT) break;
+  }
+  return latest;
 }
 
 async function fetchAirQuality(city: string, lat: number, lon: number): Promise<number | null> {
@@ -50,7 +90,10 @@ async function fetchAirQuality(city: string, lat: number, lon: number): Promise<
   }
   try {
     const url = `https://api.waqi.info/feed/geo:${lat};${lon}/?token=${WAQI_API_TOKEN}`;
-    const response = await fetch(url, { headers: { "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)" } });
+    const response = await fetch(url, {
+      headers: { "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)" },
+      signal: AbortSignal.timeout(WAQI_TIMEOUT_MS),
+    });
     if (!response.ok) {
       console.warn(`[waqi-health] ${city}: HTTP ${response.status}, skipping`);
       return null;
@@ -80,6 +123,22 @@ async function insertReading(citySlug: string, metric: string, value: number, la
   return true;
 }
 
+function chainNext(done: string[], depth: number, scope: string[] | null) {
+  const url = `${SUPABASE_URL}/functions/v1/waqi-health`;
+  const p = fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${SUPABASE_SERVICE_ROLE_KEY ?? ""}`,
+    },
+    body: JSON.stringify({ waqi_continue: true, done, depth, scope }),
+  }).then((r) => r.text()).catch((e) => console.error(`[waqi-health] chain failed: ${e}`));
+  try {
+    // @ts-ignore EdgeRuntime is provided by Supabase
+    if (typeof EdgeRuntime !== "undefined" && EdgeRuntime?.waitUntil) EdgeRuntime.waitUntil(p);
+  } catch (_e) { /* ignore */ }
+}
+
 Deno.serve(async (req: Request) => {
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
     return new Response(JSON.stringify({ success: false, error: "Missing Supabase credentials" }), {
@@ -88,27 +147,80 @@ Deno.serve(async (req: Request) => {
   }
 
   const url = new URL(req.url);
-  const limit = Math.min(Math.max(Number(url.searchParams.get("limit") ?? FULL_COVERAGE_LIMIT) || FULL_COVERAGE_LIMIT, 1), FULL_COVERAGE_LIMIT);
+  const limitParam = url.searchParams.get("limit");
+  const limit = limitParam
+    ? Math.min(Math.max(Number(limitParam) || FULL_COVERAGE_LIMIT, 1), FULL_COVERAGE_LIMIT)
+    : FULL_COVERAGE_LIMIT;
   const rawSlugs = url.searchParams.get("slugs");
-  const slugs = rawSlugs ? rawSlugs.split(",").map((s) => s.trim()).filter(Boolean) : undefined;
+  const querySlugs = rawSlugs ? rawSlugs.split(",").map((s) => s.trim()).filter(Boolean) : undefined;
 
   try {
-    const cities = await loadCities(limit, slugs);
-    let rowsWritten = 0;
-    let citiesProcessed = 0;
+    const started = Date.now();
+    const body = await req.json().catch(() => ({}));
+    const done = new Set<string>(Array.isArray(body?.done) ? body.done.filter((s: unknown) => typeof s === "string") : []);
+    const depth = Number(body?.depth) || 0;
+    const bodyScope = Array.isArray(body?.scope) ? body.scope.filter((s: unknown) => typeof s === "string") : null;
 
-    for (const c of cities) {
-      if (c.lat == null || c.lon == null) continue;
-      const aqi = await fetchAirQuality(c.city_slug, c.lat, c.lon);
-      if (aqi === null) continue;
-      const ok = await insertReading(c.city_slug, "air_quality_index", aqi, "Air Quality Index", 0.85);
-      if (ok) { rowsWritten++; citiesProcessed++; }
+    let cities = await loadCities();
+    const scope = bodyScope ?? querySlugs ?? null;
+    if (scope && scope.length) {
+      const set = new Set(scope);
+      cities = cities.filter((c) => set.has(c.city_slug));
+    } else if (limit < FULL_COVERAGE_LIMIT) {
+      cities = cities.slice(0, limit);
     }
 
-    console.log(`[waqi-health] wrote ${rowsWritten} row(s) across ${citiesProcessed} of ${cities.length} cities checked`);
+    const latest = await latestHealthFetch();
+    const ordered = cities
+      .filter((c) => !done.has(c.city_slug))
+      .sort((a, b) => {
+        const diff = (latest.get(a.city_slug) ?? 0) - (latest.get(b.city_slug) ?? 0);
+        return diff !== 0 ? diff : a.city_slug.localeCompare(b.city_slug);
+      });
+
+    let rowsWritten = 0;
+    let citiesProcessed = 0;
+    const attempted: string[] = [];
+    const skipped: string[] = [];
+    let stoppedForTime = false;
+
+    for (const c of ordered) {
+      if (Date.now() - started > RUN_BUDGET_MS) { stoppedForTime = true; break; }
+      attempted.push(c.city_slug);
+      done.add(c.city_slug);
+      if (c.lat == null || c.lon == null) {
+        skipped.push(c.city_slug);
+        continue;
+      }
+      const aqi = await fetchAirQuality(c.city_slug, c.lat, c.lon);
+      if (aqi === null) {
+        skipped.push(c.city_slug);
+        continue;
+      }
+      const ok = await insertReading(c.city_slug, "air_quality_index", aqi, "Air Quality Index", 0.85);
+      if (ok) { rowsWritten++; citiesProcessed++; }
+      else skipped.push(c.city_slug);
+    }
+
+    const scopeSlugs = cities.map((c) => c.city_slug);
+    const remaining = scopeSlugs.filter((slug) => !done.has(slug));
+    const chained = remaining.length > 0 && depth < MAX_CHAIN_DEPTH;
+    if (chained) chainNext([...done], depth + 1, scopeSlugs);
+
+    console.log(`[waqi-health] wrote ${rowsWritten} row(s) across ${citiesProcessed} cities; attempted ${attempted.length}; remaining ${remaining.length}; chained ${chained}; stoppedForTime ${stoppedForTime}; depth ${depth}`);
 
     return new Response(
-      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed, checked: cities.length }),
+      JSON.stringify({
+        success: true,
+        rows: rowsWritten,
+        cities: citiesProcessed,
+        checked: attempted.length,
+        attempted,
+        skipped,
+        remaining: remaining.length,
+        chained,
+        depth,
+      }),
       { headers: { "Content-Type": "application/json" }, status: 200 }
     );
   } catch (error) {
