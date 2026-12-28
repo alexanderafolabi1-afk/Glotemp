@@ -1,4 +1,4 @@
-name: Apply missing Supabase schema and diagnose cron
+name: Apply missing Supabase schema and fix collector crons
 
 on:
   workflow_dispatch:
@@ -17,51 +17,51 @@ jobs:
         with:
           version: latest
 
-      - name: Diagnose cron jobs, HTTP responses, vault names, and latest readings
+      - name: Apply missing schema and fix broken collector crons
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           set -euo pipefail
-          echo "=== CRON JOBS ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select jobid, jobname, schedule, active, left(command, 120) as cmd from cron.job order by jobname;" || true
 
-          echo "=== RECENT CRON RUN FAILURES (last 30) ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select j.jobname, d.status, d.start_time, left(d.return_message, 180) as msg from cron.job_run_details d left join cron.job j on j.jobid = d.jobid where d.status <> 'succeeded' order by d.start_time desc limit 30;" || true
+          run_file() {
+            local file="$1"
+            for i in 1 2 3; do
+              if supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f "$file"; then
+                return 0
+              fi
+              echo "Attempt $i failed for $file, retrying in 5s..."
+              sleep 5
+            done
+            return 1
+          }
 
-          echo "=== RECENT CRON RUNS (last 20 overall) ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select j.jobname, d.status, d.start_time, left(d.return_message, 120) as msg from cron.job_run_details d left join cron.job j on j.jobid = d.jobid order by d.start_time desc limit 20;" || true
-
-          echo "=== RECENT PG_NET HTTP RESPONSES (last 30) ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select id, status_code, timed_out, left(error_msg, 120) as err, left(content, 160) as body, created from net._http_response order by created desc limit 30;" || true
-
-          echo "=== VAULT SECRET NAMES (names only, no values) ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select name, created_at, updated_at from vault.secrets order by name;" || true
-
-          echo "=== LATEST READINGS BY VERTICAL AND SOURCE ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select vertical, source, count(*) as rows, max(fetched_at) as latest from readings group by vertical, source order by latest desc nulls last;" || true
-
-      - name: Apply missing tables, columns, policies, and RPCs idempotently
-        env:
-          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
-        run: |
-          set -euo pipefail
+          run_sql() {
+            local sql="$1"
+            for i in 1 2 3; do
+              if supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "$sql"; then
+                return 0
+              fi
+              echo "Attempt $i failed, retrying in 5s..."
+              sleep 5
+            done
+            return 1
+          }
 
           echo "--- 1. tonight_readings ---"
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f supabase/migrations/20260808120000_create_tonight_layer.sql
+          run_file supabase/migrations/20260808120000_create_tonight_layer.sql
 
           echo "--- 2. partner offers, offer_unlocks, partner_leads & RPCs ---"
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f supabase/migrations/20260825000000_partner_offers.sql
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "grant insert on partner_leads to anon, authenticated; grant select, update on partner_leads to authenticated;"
+          run_file supabase/migrations/20260825000000_partner_offers.sql
+          run_sql "grant insert on partner_leads to anon, authenticated; grant select, update on partner_leads to authenticated;"
 
           echo "--- 3. admin_push_subscriptions & admin_notification_log ---"
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f supabase/migrations/20260823120100_admin_push_notifications_schema.sql
+          run_file supabase/migrations/20260823120100_admin_push_notifications_schema.sql
 
           echo "--- 4. city_news.scope & purge job ---"
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f supabase/migrations/20260829170000_city_news_scope_and_72h.sql
+          run_file supabase/migrations/20260829170000_city_news_scope_and_72h.sql
 
-          echo "--- 5. city_pulse_cache, reporters, city_comments (read-only for public; service_role writes) ---"
+          echo "--- 5. city_pulse_cache, reporters, city_comments ---"
           cat <<'SQL' > /tmp/legacy_tables.sql
           create table if not exists reporters (
             id uuid primary key default gen_random_uuid(),
@@ -107,15 +107,36 @@ jobs:
           drop policy if exists "city_pulse_cache_select" on city_pulse_cache;
           create policy "city_pulse_cache_select" on city_pulse_cache for select using (true);
           grant select on city_pulse_cache to anon, authenticated;
-
-          notify pgrst, 'reload schema';
           SQL
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f /tmp/legacy_tables.sql
+          run_file /tmp/legacy_tables.sql
+
+          echo "--- 6. Fix broken collector pg_cron schedules ---"
+          run_file supabase/migrations/20261228000000_fix_collector_cron_jobs.sql
+
+          echo "--- 7. Reload PostgREST schema cache & kick off immediate collector refresh ---"
+          run_sql "
+            notify pgrst, 'reload schema';
+            select invoke_edge_function('gdelt-sentiment');
+            select invoke_edge_function('city-news');
+            select invoke_edge_function('overpass-food');
+            select invoke_edge_function('overpass-property');
+            select invoke_edge_function('sportsdb-sport');
+            select invoke_edge_function('world-bank-finance');
+            select invoke_edge_function('gdelt-fashion');
+            select invoke_edge_function('waqi-health');
+            select invoke_edge_function('ticketmaster-entertainment');
+            select invoke_edge_function('transitland-transport');
+            select invoke_edge_function('tonight-layer');
+            select invoke_edge_function('aggregate-city-mood');
+          "
+
+          echo "--- 8. Confirm updated cron.job table ---"
+          run_sql "select jobid, jobname, schedule, active, left(command, 90) as cmd from cron.job order by jobname;"
 
       - name: Verify restored REST endpoints
         run: |
           set -euo pipefail
-          sleep 6
+          sleep 8
           KEY="sb_publishable_AV3IDw0gfEnwf4ZSTYQPRQ_tzDogHi_"
           URL="https://hnysztednzqfzbmiqqgl.supabase.co"
           for ep in "tonight_readings?limit=1" "offers?limit=1" "offer_unlocks?limit=1" "partner_leads?limit=1" "admin_push_subscriptions?limit=1" "admin_notification_log?limit=1" "city_pulse_cache?limit=1" "reporters?limit=1" "city_comments?limit=1" "city_news?select=scope&limit=1"; do
