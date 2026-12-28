@@ -1,0 +1,547 @@
+
+/* =========================================================================
+   Product Value Upgrades: My Cities Watchlist, 300-City Finder & Compare,
+   City Page "Right Now & 3-Day Window" Brief, and Shareable Pulse Card
+   ========================================================================= */
+.gt-value-section,
+.gt-city-brief {
+  opacity: 1 !important;
+  transform: none !important;
+  padding: 1.75rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.gt-section-top,
+.gt-brief-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.gt-section-top h2,
+.gt-brief-head h2 {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  color: var(--ivory);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.gt-section-lead {
+  color: var(--sand);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0 0 1.25rem;
+  max-width: 66ch;
+}
+
+.gt-mono-chip {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--sand);
+  background: rgba(176, 141, 87, 0.09);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  white-space: nowrap;
+}
+
+.gt-watch-add-bar {
+  margin-bottom: 1.15rem;
+}
+
+.gt-input-wrap {
+  position: relative;
+  max-width: 460px;
+  width: 100%;
+}
+
+.gt-input,
+.gt-select {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--basalt);
+  color: var(--ivory);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.gt-input::placeholder {
+  color: var(--sand);
+  opacity: 0.7;
+}
+
+.gt-input:focus,
+.gt-select:focus {
+  border-color: var(--brass);
+}
+
+.gt-suggestions {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--basalt-raised);
+  border: 1px solid var(--brass-dim);
+  border-radius: 10px;
+  z-index: 40;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.gt-suggest-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  padding: 0.7rem 0.9rem;
+  color: var(--ivory);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.gt-suggest-item:last-child { border-bottom: none; }
+.gt-suggest-item:hover { background: rgba(176, 141, 87, 0.14); }
+.gt-suggest-item small { color: var(--sand); margin-left: 0.35rem; }
+.gt-suggest-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--brass); }
+
+.gt-watch-empty {
+  background: rgba(27, 22, 16, 0.65);
+  border: 1px dashed var(--hairline);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+}
+
+.gt-empty-copy {
+  margin: 0 0 0.75rem;
+  color: var(--sand);
+  font-size: 0.92rem;
+}
+
+.gt-starter-pills,
+.gt-band-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.gt-band-pills { margin-bottom: 1rem; }
+
+.gt-starter-pill,
+.gt-filter-pill {
+  background: var(--basalt);
+  color: var(--ivory);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 0.42rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.gt-starter-pill:hover,
+.gt-filter-pill:hover {
+  border-color: var(--brass);
+  background: rgba(176, 141, 87, 0.15);
+}
+
+.gt-filter-pill.is-active {
+  background: var(--brass);
+  color: var(--obsidian);
+  border-color: var(--brass);
+  font-weight: 600;
+}
+
+.gt-watch-grid,
+.gt-finder-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 0.9rem;
+}
+
+.gt-watch-card,
+.gt-finder-card {
+  background: var(--basalt);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 1rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.gt-watch-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gt-watch-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ivory);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.gt-watch-name:hover { color: var(--brass); }
+
+.gt-watch-country {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--sand);
+  margin-top: 0.15rem;
+}
+
+.gt-band-pill {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--pill-color, var(--ivory));
+  border: 1px solid var(--pill-color, var(--hairline));
+  background: rgba(10, 10, 12, 0.55);
+  border-radius: 999px;
+  padding: 0.22rem 0.6rem;
+  white-space: nowrap;
+}
+
+.gt-watch-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.gt-watch-actions,
+.gt-compare-links,
+.gt-brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.gt-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--basalt-raised);
+  color: var(--ivory);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 0.38rem 0.72rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.gt-mini-btn:hover { border-color: var(--brass); background: rgba(176, 141, 87, 0.16); }
+.gt-mini-btn--primary { background: var(--brass); color: var(--obsidian); border-color: var(--brass); font-weight: 600; }
+.gt-mini-btn--primary:hover { background: #c5a16a; border-color: #c5a16a; }
+.gt-mini-btn.is-active { border-color: var(--brass); color: var(--brass); background: rgba(176, 141, 87, 0.12); }
+.gt-mini-btn--ghost { background: transparent; color: var(--sand); }
+
+.gt-finder-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 1.15rem;
+}
+
+.gt-finder-more-wrap {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.5rem;
+}
+
+.gt-finder-empty {
+  grid-column: 1 / -1;
+  color: var(--sand);
+  padding: 1rem 0;
+}
+
+.gt-compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  background: var(--basalt-raised);
+  border: 1px solid var(--brass-dim);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  color: var(--ivory);
+  font-size: 0.9rem;
+}
+
+.gt-compare-panel {
+  background: var(--basalt-raised);
+  border: 1px solid var(--brass-dim);
+  border-radius: 14px;
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.gt-compare-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.gt-compare-header h3 {
+  margin: 0.15rem 0 0.2rem;
+  font-family: var(--font-display);
+  color: var(--ivory);
+  font-size: 1.3rem;
+}
+
+.gt-compare-delta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--brass);
+}
+
+.gt-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gt-compare-col {
+  background: var(--basalt);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gt-compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.gt-compare-stats {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.gt-compare-stats dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brass);
+}
+
+.gt-compare-stats dd {
+  margin: 0.1rem 0 0;
+  color: var(--ivory);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+/* City Page "Right Now & 3-Day Window" Brief */
+.gt-brief-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.gt-metric-tile {
+  background: var(--basalt);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.gt-metric-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--brass);
+}
+
+.gt-metric-val {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ivory);
+  line-height: 1.25;
+}
+
+.gt-metric-sub {
+  font-size: 0.82rem;
+  color: var(--sand);
+  line-height: 1.4;
+}
+
+.gt-brief-guidance {
+  background: rgba(176, 141, 87, 0.08);
+  border-left: 3px solid var(--brass);
+  padding: 0.8rem 1rem;
+  border-radius: 0 8px 8px 0;
+  color: var(--ivory);
+  font-size: 0.93rem;
+  line-height: 1.5;
+  margin: 0 0 1rem;
+}
+
+.gt-forecast-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.gt-forecast-day {
+  background: var(--basalt);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gt-forecast-label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--brass);
+}
+
+.gt-forecast-day strong {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  color: var(--ivory);
+}
+
+.gt-forecast-cond {
+  font-size: 0.8rem;
+  color: var(--sand);
+}
+
+.gt-brief-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--hairline);
+}
+
+/* Share Pulse Card Modal */
+.gt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 6, 10, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 9999;
+}
+
+.gt-modal-card {
+  background: var(--basalt-raised);
+  border: 1px solid var(--brass-dim);
+  border-radius: 16px;
+  padding: 1.25rem;
+  width: 100%;
+  max-width: 680px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.gt-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.gt-modal-head h3 {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display);
+  color: var(--ivory);
+  font-size: 1.3rem;
+}
+
+.gt-canvas-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  margin-bottom: 1rem;
+}
+
+.gt-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gt-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.gt-copy-feedback {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--brass);
+}
+
+@media (max-width: 760px) {
+  .gt-value-section,
+  .gt-city-brief {
+    padding: 1.2rem 1rem;
+  }
+  .gt-finder-controls,
+  .gt-compare-grid,
+  .gt-brief-metrics,
+  .gt-forecast-strip {
+    grid-template-columns: 1fr;
+  }
+}

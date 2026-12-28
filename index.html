@@ -80,6 +80,7 @@
   <!-- Version must be bumped on CSS-affecting deploys -->
   <link rel="stylesheet" href="/styles.css?v=61" />
   <link rel="stylesheet" href="/daily-checkin.css" />
+  <link rel="stylesheet" href="/glotemp-value-upgrades.css" />
 
   <script src="/glotemp-analytics.js" defer></script>
 </head>
@@ -226,6 +227,30 @@
       <button type="button" class="hero-sound-toggle" id="hero-sound-toggle" aria-pressed="false" aria-label="Turn on instrument sound" title="Instrument sound: off">&#128263;</button>
     </section>
 
+    
+    <!-- My Cities: personal zero-login live watchlist (synced with city-page Follow buttons) -->
+    <section class="glass-card gt-value-section" id="my-cities-section" aria-label="My Cities live watchlist">
+      <div class="gt-section-top">
+        <div>
+          <p class="eyebrow">Your personal board</p>
+          <h2>My Cities</h2>
+        </div>
+        <span class="gt-mono-chip" id="my-cities-count">Zero-login · saved on this device</span>
+      </div>
+      <p class="gt-section-lead">Pin the cities you live in, work with, or plan to visit. Local clock, live weather, and pulse score stay ready every time you return.</p>
+      <div class="gt-watch-add-bar">
+        <div class="gt-input-wrap">
+          <input type="search" id="my-cities-add-input" class="gt-input" placeholder="Add any of 300 cities (e.g. London, Lisbon, Tokyo)..." autocomplete="off" aria-label="Add a city to My Cities">
+          <div class="gt-suggestions" id="my-cities-suggestions" hidden></div>
+        </div>
+      </div>
+      <div class="gt-watch-empty" id="my-cities-empty">
+        <p class="gt-empty-copy">No cities pinned yet. Tap one below to build your live board in seconds:</p>
+        <div class="gt-starter-pills" id="my-cities-starter-pills"></div>
+      </div>
+      <div class="gt-watch-grid" id="my-cities-grid" hidden></div>
+    </section>
+
     <!-- City sell: the second thing a first-time visitor sees, right
          after the hero -- a personalized hook (guesses roughly where
          they are with zero permission prompt, via browser timezone, not
@@ -365,6 +390,42 @@
          Placed right after Instrument Room so the scale claim just
          shown visually is immediately backed by real figures. -->
     <section class="glass-card social-proof-section" id="social-proof-mount" aria-label="Across the Glotemp register" hidden></section>
+
+    
+    <!-- Interactive 300-City Finder & Side-by-Side Compare -->
+    <section class="glass-card gt-value-section" id="city-finder-section" aria-label="Where should I go city finder">
+      <div class="gt-section-top">
+        <div>
+          <p class="eyebrow">Interactive 300-city finder</p>
+          <h2>Where should I go right now?</h2>
+        </div>
+        <span class="gt-mono-chip" id="finder-count">300 cities</span>
+      </div>
+      <p class="gt-section-lead">Filter every city on the register by live energy band, region, or local time of day — then pick any two to compare side-by-side.</p>
+
+      <div class="gt-band-pills" id="finder-band-pills" role="group" aria-label="Filter by pulse band">
+        <button type="button" class="gt-filter-pill is-active" data-band="all">All bands</button>
+        <button type="button" class="gt-filter-pill" data-band="charged">Charged 8.5+</button>
+        <button type="button" class="gt-filter-pill" data-band="warm">Warm 7.0+</button>
+        <button type="button" class="gt-filter-pill" data-band="equilibrium">Equilibrium 5.0+</button>
+        <button type="button" class="gt-filter-pill" data-band="restrained">Restrained 3.0+</button>
+        <button type="button" class="gt-filter-pill" data-band="low">Low &lt;3.0</button>
+      </div>
+
+      <div class="gt-finder-controls">
+        <input type="search" id="finder-search" class="gt-input" placeholder="Search city or country..." aria-label="Search cities">
+        <select id="finder-region" class="gt-select" aria-label="Filter by region"></select>
+        <select id="finder-time" class="gt-select" aria-label="Filter by local time">
+          <option value="all">Any local time</option>
+          <option value="evening">Evening / Tonight (17:00–23:00)</option>
+          <option value="daytime">Daytime (09:00–17:00)</option>
+          <option value="morning">Morning (06:00–11:00)</option>
+        </select>
+      </div>
+
+      <div id="finder-compare-drawer" hidden></div>
+      <div class="gt-finder-grid" id="finder-results"></div>
+    </section>
 
     <!-- Trip Engine: verdict line plus the three real action links (room,
          flight, table). Moved up: this is the single most concrete
@@ -689,6 +750,7 @@
   <script src="/glotemp-home-frequency.js" defer></script>
   <script src="/tempo-economy.js" defer></script>
   <script src="/cookie-consent.js" defer></script>
+  <script src="/glotemp-value-upgrades.js" defer></script>
   <script defer>
     // Trip Engine slot: flight / room / table. The insurance link was
     // replaced by Table, so every lookup is guarded -- an absent slot must

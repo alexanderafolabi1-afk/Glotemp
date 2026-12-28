@@ -173,6 +173,7 @@
     }
     inject('/glotemp-moderation.js');
     inject('/glotemp-moderation-wire.js');
+    inject('/glotemp-value-upgrades.js');
   })();
 
   // Verified Wikipedia article titles for cities whose display name is a
