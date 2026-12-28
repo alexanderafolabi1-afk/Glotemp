@@ -670,7 +670,7 @@
       const empty = document.getElementById('cities-empty');
       const fullList = filteredSortedCities();
 
-      document.getElementById('cities-count').textContent = `${fullList.length} ${fullList.length === 1 ? 'city' : 'cities'}`;
+      document.getElementById('cities-count').textContent = `${fullList.length}${fullList.length === CITIES_DATA.length ? '+' : ''} ${fullList.length === 1 ? 'city' : 'cities'}`;
 
       if (!fullList.length) {
         grid.innerHTML = '';
