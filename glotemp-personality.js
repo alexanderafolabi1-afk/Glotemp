@@ -276,6 +276,37 @@
     if (activeToast) { activeToast.remove(); activeToast = null; }
   }
 
+
+  // The city brief now fills the first screen, so a fixed bottom-right
+  // card lands on the forecast. Keep the note, but place it in the page
+  // flow directly after the brief so it cannot cover the outlook.
+  function dockToast(el) {
+    el.classList.add('gt-toast-inline');
+    el.style.position = 'relative';
+    el.style.right = 'auto';
+    el.style.left = 'auto';
+    el.style.bottom = 'auto';
+    el.style.zIndex = '1';
+    el.style.width = 'min(36rem, 100%)';
+    el.style.maxWidth = '100%';
+    el.style.margin = '1.25rem auto 1.5rem';
+    el.style.borderRadius = '18px';
+    el.style.animation = 'none';
+    el.style.boxSizing = 'border-box';
+    var brief = document.getElementById('city-practical-brief');
+    if (brief && brief.parentNode) {
+      brief.insertAdjacentElement('afterend', el);
+      return;
+    }
+    var header = document.querySelector('.city-header');
+    if (header && header.parentNode) {
+      header.insertAdjacentElement('afterend', el);
+      return;
+    }
+    var main = document.querySelector('main');
+    (main || document.body).appendChild(el);
+  }
+
   function showToast(eyebrow, body) {
     removeToast();
     var el = document.createElement('div');
@@ -288,7 +319,7 @@
       '<p class="gt-toast-eyebrow">' + eyebrow + '</p>' +
       '<p class="gt-toast-body">' + esc(body) + '</p>';
     el.querySelector('.gt-toast-close').addEventListener('click', removeToast);
-    document.body.appendChild(el);
+    dockToast(el);
     activeToast = el;
     dismissTimer = setTimeout(removeToast, 9000);
   }
