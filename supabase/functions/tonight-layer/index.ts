@@ -47,6 +47,8 @@ const OVERPASS_MIRRORS = [
   OVERPASS_URL,
   "https://overpass.private.coffee/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass.osm.ch/api/interpreter",
+  "https://lz4.overpass-api.de/api/interpreter",
 ];
 
 function overpassQuery(lat: number, lon: number, radius = 12000): string {
