@@ -92,7 +92,7 @@ jobs:
               continue
             fi
             echo "::group::$name"
-            supabase functions deploy "$name" \
+            supabase functions deploy --yes "$name" \
               --project-ref "${{ secrets.SUPABASE_PROJECT_REF }}"
             echo "::endgroup::"
           done
