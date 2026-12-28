@@ -43,11 +43,14 @@ const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
 // overpass-api.de refuses connections from the Supabase edge runtime
 // ("tcp connect error: Connection refused"), so venue counts are tried
 // against public mirrors in turn. Same query, same OpenStreetMap data.
-const OVERPASS_MIRRORS = [
-  OVERPASS_URL,
-  "https://overpass.private.coffee/api/interpreter",
-  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-  "https://lz4.overpass-api.de/api/interpreter",
+// mail.ru is first because it is the global mirror that still answers
+// the edge runtime. London's count query took about 31 seconds there, so
+// it gets a longer timeout than the mirrors that fail immediately.
+const OVERPASS_MIRRORS: Array<{ url: string; timeoutMs: number }> = [
+  { url: "https://maps.mail.ru/osm/tools/overpass/api/interpreter", timeoutMs: 50_000 },
+  { url: OVERPASS_URL, timeoutMs: 8_000 },
+  { url: "https://overpass.private.coffee/api/interpreter", timeoutMs: 8_000 },
+  { url: "https://lz4.overpass-api.de/api/interpreter", timeoutMs: 8_000 },
 ];
 
 function overpassQuery(lat: number, lon: number, radius = 12000): string {
@@ -57,7 +60,7 @@ function overpassQuery(lat: number, lon: number, radius = 12000): string {
   // alone has far more) and weighed about 1.5 MB per city, which the edge
   // runtime could not handle. Counts are a few hundred bytes and are the
   // same venue totals, without the cap.
-  return `[out:json][timeout:25];
+  return `[out:json][timeout:45];
 (
   ${a("amenity", "restaurant")} ${a("amenity", "cafe")} ${a("amenity", "fast_food")} ${a("amenity", "food_court")}
 )->.eat;
@@ -101,21 +104,22 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
     let usedMirror = "";
     const failures: string[] = [];
     for (const mirror of OVERPASS_MIRRORS) {
+        const mirrorUrl = mirror.url;
         try {
-          const r = await fetch(mirror, {
+          const r = await fetch(mirrorUrl, {
             method: "POST",
             headers: {
               "Content-Type": "application/x-www-form-urlencoded",
               "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)",
             },
             body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
-            signal: AbortSignal.timeout(20_000),
+            signal: AbortSignal.timeout(mirror.timeoutMs),
           });
-          if (r.ok) { resp = r; usedMirror = mirror; break; }
-          failures.push(mirror + " http " + r.status);
+          if (r.ok) { resp = r; usedMirror = mirrorUrl; break; }
+          failures.push(mirrorUrl + " http " + r.status);
           await r.body?.cancel();
         } catch (e) {
-          failures.push(mirror + " " + String(e).slice(0, 120));
+          failures.push(mirrorUrl + " " + String(e).slice(0, 120));
         }
     }
     if (!resp) {
@@ -396,6 +400,23 @@ async function computeCity(city: City) {
   }
 
   if (!rows.length) return 0;
+
+  // A failed venue lookup must not erase a venue count stored earlier.
+  // Move is still published from weather, and its upsert would otherwise
+  // write venue_count null over the previous OpenStreetMap count.
+  if (!venues) {
+    const { data: existing } = await supabase
+      .from("tonight_readings")
+      .select("mode,venue_count")
+      .eq("city_slug", city.slug);
+    const previous = new Map((existing ?? []).map((r) => [r.mode, r.venue_count]));
+    for (const row of rows) {
+      if (row.venue_count == null && previous.get(row.mode as string) != null) {
+        row.venue_count = previous.get(row.mode as string);
+      }
+    }
+  }
+
   const { error } = await supabase
     .from("tonight_readings")
     .upsert(rows, { onConflict: "city_slug,mode" });
