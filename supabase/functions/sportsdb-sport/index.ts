@@ -59,19 +59,15 @@ async function pace() {
   lastCall = Date.now();
 }
 
-const diag: string[] = [];
-
 async function resolveTeamId(teamName: string): Promise<string | null> {
   const url = `https://www.thesportsdb.com/api/v1/json/${SPORTSDB_KEY}/searchteams.php?t=${encodeURIComponent(teamName)}`;
   await pace();
   const response = await fetch(url, { headers: { "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)" } });
   if (!response.ok) {
-    diag.push(`search ${teamName}: HTTP ${response.status} ${(await response.text().catch(() => "")).slice(0, 80)}`);
     return null;
   }
   const data = await response.json().catch(() => null);
   const id = data?.teams?.[0]?.idTeam ?? null;
-  if (!id) diag.push(`search ${teamName}: no team`);
   return id;
 }
 
@@ -90,17 +86,14 @@ async function fetchSportData(city: string, teams: Array<{ name: string; id: str
         if (response.status !== 429) break;
         const retryAfter = Number(response.headers.get("retry-after"));
         const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter * 1000, 12_000) : 6_000;
-        diag.push(`${city}/${team.name}: eventslast HTTP 429, retry-after=${response.headers.get("retry-after") ?? "none"}, waiting ${waitMs}ms`);
         await response.body?.cancel();
         await new Promise((r) => setTimeout(r, waitMs));
         response = null;
       }
       if (!response) {
-        diag.push(`${city}/${team.name}: still HTTP 429 after retries`);
         continue;
       }
       if (!response.ok) {
-        diag.push(`${city}/${team.name}: eventslast HTTP ${response.status}`);
         continue;
       }
       const data = await response.json();
@@ -130,7 +123,6 @@ async function insertReading(citySlug: string, metric: string, value: number, la
     fetched_at: new Date().toISOString(),
   });
   if (error) {
-    diag.push(`insert ${citySlug}: ${error.message}`);
     return false;
   }
   return true;
@@ -226,7 +218,6 @@ Deno.serve(async (req: Request) => {
         attempted,
         remaining,
         chained,
-        diag,
       }),
       { headers: { "Content-Type": "application/json" }, status: 200 }
     );
