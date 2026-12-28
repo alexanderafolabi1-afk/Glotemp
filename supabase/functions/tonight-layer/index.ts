@@ -43,16 +43,33 @@ const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
 
 function overpassQuery(lat: number, lon: number, radius = 12000): string {
   const a = (k: string, v: string) => `nwr[${k}="${v}"](around:${radius},${lat},${lon});`;
-  return `[out:json][timeout:60];
+  // Ask Overpass for one count per mode instead of every matching
+  // element's tags. The tag listing was capped at 4000 elements (London
+  // alone has far more) and weighed about 1.5 MB per city, which the edge
+  // runtime could not handle. Counts are a few hundred bytes and are the
+  // same venue totals, without the cap.
+  return `[out:json][timeout:25];
 (
   ${a("amenity", "restaurant")} ${a("amenity", "cafe")} ${a("amenity", "fast_food")} ${a("amenity", "food_court")}
+)->.eat;
+(
   ${a("amenity", "bar")} ${a("amenity", "pub")} ${a("amenity", "nightclub")} ${a("amenity", "biergarten")}
+)->.drink;
+(
   ${a("amenity", "cinema")} ${a("amenity", "theatre")} ${a("amenity", "arts_centre")} ${a("tourism", "museum")} ${a("leisure", "stadium")}
+)->.watch;
+(
   ${a("leisure", "park")} ${a("leisure", "sports_centre")} ${a("leisure", "swimming_pool")} ${a("leisure", "pitch")}
   ${a("leisure", "fitness_centre")} ${a("sport", "climbing")} ${a("sport", "canoe")} ${a("route", "hiking")} ${a("route", "bicycle")}
+)->.move;
+(
   ${a("amenity", "workshop")} ${a("leisure", "hackerspace")} ${a("amenity", "community_centre")} ${a("craft", "workshop")} ${a("shop", "craft")}
-);
-out tags qt 4000;`;
+)->.make;
+.eat out count;
+.drink out count;
+.watch out count;
+.move out count;
+.make out count;`;
 }
 
 // Which OSM tag values roll up into which mode.
@@ -92,16 +109,17 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
       return null;
     }
     const data = await resp.json();
-    const elements: Array<{ tags?: Record<string, string> }> = data.elements || [];
-    if (!elements.length) return null;
-
-    const counts = { eat: 0, drink: 0, watch: 0, move: 0, make: 0 } as Record<Mode, number>;
-    for (const el of elements) {
-      const tags = el.tags || {};
-      for (const mode of MODES) {
-        if (TAXONOMY[mode].some(([k, v]) => tags[k] === v)) { counts[mode]++; break; }
-      }
+    const elements: Array<{ type?: string; tags?: Record<string, string> }> = data.elements || [];
+    const countEls = elements.filter((el) => el.type === "count");
+    if (countEls.length !== MODES.length) {
+      console.warn("[tonight-layer] " + city.slug + ": Overpass returned " + countEls.length + " counts");
+      return null;
     }
+    const counts = { eat: 0, drink: 0, watch: 0, move: 0, make: 0 } as Record<Mode, number>;
+    MODES.forEach((mode, i) => {
+      counts[mode] = parseInt(countEls[i].tags?.total ?? "0", 10) || 0;
+    });
+    if (MODES.every((m) => counts[m] === 0)) return null;
     return counts;
   } catch (_e) {
     return null;
