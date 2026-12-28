@@ -105,26 +105,29 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
       clearTimeout(timer);
     }
     if (!resp.ok) {
-      console.warn("[tonight-layer] " + city.slug + ": Overpass HTTP " + resp.status);
+      lastVenueError = "http " + resp.status + " " + (await resp.text().catch(() => "")).slice(0, 160);
       return null;
     }
     const data = await resp.json();
     const elements: Array<{ type?: string; tags?: Record<string, string> }> = data.elements || [];
     const countEls = elements.filter((el) => el.type === "count");
     if (countEls.length !== MODES.length) {
-      console.warn("[tonight-layer] " + city.slug + ": Overpass returned " + countEls.length + " counts");
+      lastVenueError = "counts " + countEls.length + " body " + JSON.stringify(data).slice(0, 200);
       return null;
     }
     const counts = { eat: 0, drink: 0, watch: 0, move: 0, make: 0 } as Record<Mode, number>;
     MODES.forEach((mode, i) => {
       counts[mode] = parseInt(countEls[i].tags?.total ?? "0", 10) || 0;
     });
-    if (MODES.every((m) => counts[m] === 0)) return null;
+    if (MODES.every((m) => counts[m] === 0)) { lastVenueError = "all zero"; return null; }
+    lastVenueError = "ok " + JSON.stringify(counts);
     return counts;
-  } catch (_e) {
+  } catch (e) {
+    lastVenueError = "exception: " + String(e).slice(0, 200);
     return null;
   }
 }
+let lastVenueError = "";
 
 // ---------------------------------------------------------------------
 // Ticketmaster Discovery -> watch event count + a REAL start-time curve.
@@ -514,7 +517,7 @@ Deno.serve(async (req) => {
       }), { headers: { "Content-Type": "application/json" } });
     }
 
-    return new Response(JSON.stringify({ ok: true, published, cities_with_no_data: skipped }), {
+    return new Response(JSON.stringify({ ok: true, published, cities_with_no_data: skipped, venue_debug: lastVenueError }), {
       headers: { "Content-Type": "application/json" },
     });
   } catch (e) {
