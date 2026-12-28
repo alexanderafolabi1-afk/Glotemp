@@ -40,6 +40,14 @@ interface City {
 // make  = workshops, classes, maker spaces
 // ---------------------------------------------------------------------
 const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
+// overpass-api.de refuses connections from the Supabase edge runtime
+// ("tcp connect error: Connection refused"), so venue counts are tried
+// against public mirrors in turn. Same query, same OpenStreetMap data.
+const OVERPASS_MIRRORS = [
+  OVERPASS_URL,
+  "https://overpass.private.coffee/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+];
 
 function overpassQuery(lat: number, lon: number, radius = 12000): string {
   const a = (k: string, v: string) => `nwr[${k}="${v}"](around:${radius},${lat},${lon});`;
@@ -90,19 +98,33 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
     // one slow Overpass answer cannot use up the whole invocation.
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 25_000);
-    let resp: Response;
+    let resp: Response | null = null;
+    const failures: string[] = [];
     try {
-      resp = await fetch(OVERPASS_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-          "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)",
-        },
-        body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
-        signal: ctl.signal,
-      });
+      for (const mirror of OVERPASS_MIRRORS) {
+        try {
+          const r = await fetch(mirror, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/x-www-form-urlencoded",
+              "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)",
+            },
+            body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
+            signal: ctl.signal,
+          });
+          if (r.ok) { resp = r; break; }
+          failures.push(mirror + " http " + r.status);
+          await r.body?.cancel();
+        } catch (e) {
+          failures.push(mirror + " " + String(e).slice(0, 120));
+        }
+      }
     } finally {
       clearTimeout(timer);
+    }
+    if (!resp) {
+      lastVenueError = "all mirrors failed: " + failures.join(" | ").slice(0, 400);
+      return null;
     }
     if (!resp.ok) {
       lastVenueError = "http " + resp.status + " " + (await resp.text().catch(() => "")).slice(0, 160);
