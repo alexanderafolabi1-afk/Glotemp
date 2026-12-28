@@ -52,11 +52,11 @@
     var m = typeof mood === 'number' && !isNaN(mood) ? mood : 5.0;
     // Vivid band colours: same five bands and thresholds as the rest of
     // the site, brightened so each band is recognisable at a glance.
-    if (m >= 8.5) return { key: 'charged', label: 'Charged', color: '#FF3FD8', color2: '#8B3DFF', ink: '#1A0420', guidance: 'High energy and busy venues — book tables ahead and lean into the buzz.' };
-    if (m >= 7.0) return { key: 'warm', label: 'Warm', color: '#FF9A2E', color2: '#FF4D6D', ink: '#2A0E00', guidance: 'Lively without feeling overwhelming — prime window for walking, dining, and exploring.' };
-    if (m >= 5.0) return { key: 'equilibrium', label: 'Equilibrium', color: '#FFD84A', color2: '#FF9F1C', ink: '#2A1E00', guidance: 'Balanced, unhurried pace — easy to get around with minimal friction.' };
-    if (m >= 3.0) return { key: 'restrained', label: 'Restrained', color: '#4D8DFF', color2: '#7A5CFF', ink: '#03102E', guidance: 'Quieter than usual — good for museums, calm cafés, and uncrowded walks.' };
-    return { key: 'low', label: 'Low', color: '#1FE3F0', color2: '#2E7BFF', ink: '#00202A', guidance: 'Slow and subdued — keep plans flexible and favour cosy indoor spots.' };
+    if (m >= 8.5) return { key: 'charged', label: 'Charged', color: '#C2299B', color2: '#C2299B', ink: '#1A0420', guidance: 'High energy and busy venues — book tables ahead and lean into the buzz.' };
+    if (m >= 7.0) return { key: 'warm', label: 'Warm', color: '#D9701A', color2: '#D9701A', ink: '#2A0E00', guidance: 'Lively without feeling overwhelming — prime window for walking, dining, and exploring.' };
+    if (m >= 5.0) return { key: 'equilibrium', label: 'Equilibrium', color: '#B8860B', color2: '#B8860B', ink: '#2A1E00', guidance: 'Balanced, unhurried pace — easy to get around with minimal friction.' };
+    if (m >= 3.0) return { key: 'restrained', label: 'Restrained', color: '#2F6BD8', color2: '#2F6BD8', ink: '#03102E', guidance: 'Quieter than usual — good for museums, calm cafés, and uncrowded walks.' };
+    return { key: 'low', label: 'Low', color: '#0E8FA3', color2: '#0E8FA3', ink: '#00202A', guidance: 'Slow and subdued — keep plans flexible and favour cosy indoor spots.' };
   }
 
   // Live register size, always read from the site's own city list so new
@@ -84,6 +84,20 @@
       '</svg>' +
       '<span class="gt-ring-num">' + scoreOf(city.mood).toFixed(1) + '</span>' +
     '</div>';
+  }
+
+  function scoreHTML(city, band) {
+    return '<span class="gt-score" style="--band:' + band.color + '"><b>' + scoreOf(city.mood).toFixed(1) + '</b><small>/10</small></span>';
+  }
+
+  function statusHTML(city, band, lt, extraAttr) {
+    return '<p class="gt-status"><span class="gt-dot" style="--band:' + band.color + '" aria-hidden="true"></span>' +
+      esc(band.label) + ' <span class="gt-status-sep" aria-hidden="true">·</span> ' +
+      '<span' + (extraAttr || '') + '>' + esc(lt.timeStr) + ' local</span></p>';
+  }
+
+  function moreHTML(items) {
+    return '<details class="gt-more"><summary aria-label="More options">More</summary><div class="gt-more-menu">' + items + '</div></details>';
   }
 
   function bandPillHTML(city, band) {
@@ -302,7 +316,8 @@
       });
 
       if (countBadge) {
-        countBadge.textContent = watched.length ? (watched.length + ' saved') : 'Zero-login · saved on this device';
+        countBadge.textContent = '';
+        countBadge.hidden = true;
       }
 
       if (!watched.length) {
@@ -339,33 +354,19 @@
         var lt = getLocalTimeInfo(c.timezone);
         var isPin = pinned === c.slug;
         return (
-          '<article class="gt-watch-card gt-band-' + band.key + '" data-watch-slug="' + esc(c.slug) + '" style="--band:' + band.color + ';--band2:' + band.color2 + '">' +
-            '<div class="gt-card-media">' +
-              photoHTML(c) +
-              '<div class="gt-card-media-shade"></div>' +
-              '<div class="gt-card-media-text">' +
-                '<a href="/cities/' + esc(c.slug) + '.html" class="gt-watch-name">' + esc(c.name) + '</a>' +
-                '<span class="gt-watch-country">' + esc(c.country) + (isPin ? ' · <b class="gt-home-tag">Home</b>' : '') + '</span>' +
-              '</div>' +
-              ringHTML(c, band, 'md') +
-            '</div>' +
-            '<div class="gt-card-body">' +
-            '<div class="gt-watch-top">' +
-              bandPillHTML(c, band) +
-              '<span class="gt-score-caption">Pulse ' + scoreOf(c.mood).toFixed(1) + ' / 10</span>' +
-            '</div>' +
-            '<div class="gt-score-bar" aria-hidden="true"><span style="width:' + (scoreOf(c.mood) * 10).toFixed(0) + '%"></span></div>' +
-            '<div class="gt-watch-meta">' +
-              '<span class="gt-mono-chip gt-clock-chip" data-live-clock="' + esc(c.timezone) + '"><span class="gt-live-dot" aria-hidden="true"></span>' + esc(lt.dayStr) + ' ' + esc(lt.timeStr) + ' · ' + esc(lt.phase) + '</span>' +
-              '<span class="gt-mono-chip gt-wx-slot" data-wx-slug="' + esc(c.slug) + '">Loading sky…</span>' +
-            '</div>' +
-            '</div>' +
-            '<div class="gt-watch-actions">' +
-              '<a href="/cities/' + esc(c.slug) + '.html" class="gt-mini-btn gt-mini-btn--primary">Open brief</a>' +
-              '<button type="button" class="gt-mini-btn" data-pin-city="' + esc(c.slug) + '">' + (isPin ? 'Pinned' : 'Pin home') + '</button>' +
-              '<button type="button" class="gt-mini-btn" data-compare-add="' + esc(c.slug) + '">Compare</button>' +
-              '<button type="button" class="gt-mini-btn gt-mini-btn--ghost" data-remove-city="' + esc(c.slug) + '" aria-label="Remove ' + esc(c.name) + '">×</button>' +
-            '</div>' +
+          '<article class="gt-watch-card" data-watch-slug="' + esc(c.slug) + '">' +
+            '<a class="gt-card-main" href="/cities/' + esc(c.slug) + '.html">' +
+              '<span class="gt-card-text">' +
+                '<span class="gt-watch-name">' + esc(c.name) + (isPin ? ' <small class="gt-home-tag">Home</small>' : '') + '</span>' +
+                statusHTML(c, band, lt, ' data-live-clock="' + esc(c.timezone) + '"') +
+              '</span>' +
+              scoreHTML(c, band) +
+            '</a>' +
+            moreHTML(
+              '<button type="button" data-pin-city="' + esc(c.slug) + '">' + (isPin ? 'Home city' : 'Make home city') + '</button>' +
+              '<button type="button" data-compare-add="' + esc(c.slug) + '">Compare</button>' +
+              '<button type="button" data-remove-city="' + esc(c.slug) + '">Remove</button>'
+            ) +
           '</article>'
         );
       }).join('');
@@ -514,7 +515,7 @@
         compareDrawer.innerHTML =
           '<div class="gt-compare-bar">' +
             '<span>Comparing <strong>' + esc(c1.name) + '</strong> — pick a second city below to compare side-by-side.</span>' +
-            '<button type="button" class="gt-mini-btn gt-mini-btn--ghost" data-compare-clear="1">Clear</button>' +
+            '<button type="button" class="gt-text-btn" data-compare-clear="1">Clear</button>' +
           '</div>';
         return;
       }
@@ -531,32 +532,15 @@
       function colHtml(c, band, lt) {
         var enc = encodeURIComponent(c.name);
         return (
-          '<div class="gt-compare-col gt-band-' + band.key + '" style="--band:' + band.color + ';--band2:' + band.color2 + '">' +
-            '<div class="gt-card-media gt-card-media--compare">' +
-              photoHTML(c) +
-              '<div class="gt-card-media-shade"></div>' +
-              '<div class="gt-card-media-text">' +
+          '<div class="gt-compare-col">' +
+            '<div class="gt-card-main">' +
+              '<span class="gt-card-text">' +
                 '<a href="/cities/' + esc(c.slug) + '.html" class="gt-watch-name">' + esc(c.name) + '</a>' +
-                '<span class="gt-watch-country">' + esc(c.country) + ' · ' + esc(c.region) + '</span>' +
-              '</div>' +
-              ringHTML(c, band, 'md') +
+                '<p class="gt-status"><span class="gt-dot" style="--band:' + band.color + '" aria-hidden="true"></span>' + esc(band.label) + ' <span class="gt-status-sep" aria-hidden="true">·</span> ' + esc(lt.timeStr) + ' local</p>' +
+              '</span>' +
+              scoreHTML(c, band) +
             '</div>' +
-            '<div class="gt-compare-head">' +
-              bandPillHTML(c, band) +
-              '<span class="gt-score-caption">Pulse ' + scoreOf(c.mood).toFixed(1) + ' / 10</span>' +
-            '</div>' +
-            '<div class="gt-score-bar" aria-hidden="true"><span style="width:' + (scoreOf(c.mood) * 10).toFixed(0) + '%"></span></div>' +
-            '<dl class="gt-compare-stats">' +
-              '<div><dt>Local clock</dt><dd>' + esc(lt.dayStr) + ' ' + esc(lt.timeStr) + ' (' + esc(lt.phase) + ')</dd></div>' +
-              '<div><dt>Live sky</dt><dd data-cmp-wx="' + esc(c.slug) + '">Loading…</dd></div>' +
-              '<div><dt>Metro scale</dt><dd>' + formatPop(c.metro_pop) + ' · #' + c.rank + ' global</dd></div>' +
-              '<div><dt>Pulse take</dt><dd>' + esc(band.guidance) + '</dd></div>' +
-            '</dl>' +
-            '<div class="gt-compare-links">' +
-              '<a href="/cities/' + esc(c.slug) + '.html" class="gt-mini-btn gt-mini-btn--primary">City brief</a>' +
-              '<a href="https://booking.com/searchresults?ss=' + enc + '" target="_blank" rel="noopener noreferrer" class="gt-mini-btn">Stays</a>' +
-              '<a href="https://www.skyscanner.com/transport/flights/" target="_blank" rel="noopener noreferrer" class="gt-mini-btn">Flights</a>' +
-            '</div>' +
+            '<p class="gt-compare-sky" data-cmp-wx="' + esc(c.slug) + '"></p>' +
           '</div>'
         );
       }
@@ -564,8 +548,8 @@
       compareDrawer.innerHTML =
         '<div class="gt-compare-panel">' +
           '<div class="gt-compare-header">' +
-            '<div><span class="eyebrow">Side-by-side comparison</span><h3>' + esc(a.name) + ' vs ' + esc(b.name) + '</h3><p class="gt-compare-delta">' + esc(higher) + '</p></div>' +
-            '<button type="button" class="gt-mini-btn gt-mini-btn--ghost" data-compare-clear="1">Close</button>' +
+            '<div><h3>' + esc(a.name) + ' vs ' + esc(b.name) + '</h3><p class="gt-compare-delta">' + esc(higher) + '</p></div>' +
+            '<button type="button" class="gt-text-btn" data-compare-clear="1">Close</button>' +
           '</div>' +
           '<div class="gt-compare-grid">' + colHtml(a, bandA, ltA) + colHtml(b, bandB, ltB) + '</div>' +
         '</div>';
@@ -574,8 +558,7 @@
         fetchCityWeather(c, false).then(function (wx) {
           var el = compareDrawer.querySelector('[data-cmp-wx="' + c.slug + '"]');
           if (!el) return;
-          if (wx && wx.temp != null) el.innerHTML = weatherIconHTML(wx.code, wx.isDay) + '<span>' + wx.temp + '°C · ' + esc(wx.label) + ' (feels ' + wx.feelsLike + '°C)</span>';
-          else el.textContent = 'Unavailable';
+          el.textContent = wx && wx.temp != null ? (wx.temp + '°C, ' + wx.label.toLowerCase()) : '';
         });
       });
     }
@@ -611,32 +594,18 @@
         var watched = isWatchedCity(c.slug);
         var inCmp = comparePair.indexOf(c.slug) !== -1;
         return (
-          '<article class="gt-finder-card gt-band-' + band.key + '" style="--band:' + band.color + ';--band2:' + band.color2 + '">' +
-            '<div class="gt-card-media gt-card-media--finder">' +
-              photoHTML(c) +
-              '<div class="gt-card-media-shade"></div>' +
-              '<div class="gt-card-media-text">' +
-                '<a href="/cities/' + esc(c.slug) + '.html" class="gt-watch-name">' + esc(c.name) + '</a>' +
-                '<span class="gt-watch-country">' + esc(c.country) + ' · ' + esc(c.region) + '</span>' +
-              '</div>' +
-              ringHTML(c, band, 'sm') +
-            '</div>' +
-            '<div class="gt-card-body">' +
-            '<div class="gt-watch-top">' +
-              bandPillHTML(c, band) +
-              '<span class="gt-score-caption">Pulse ' + scoreOf(c.mood).toFixed(1) + ' / 10</span>' +
-            '</div>' +
-            '<div class="gt-score-bar" aria-hidden="true"><span style="width:' + (scoreOf(c.mood) * 10).toFixed(0) + '%"></span></div>' +
-            '<div class="gt-watch-meta">' +
-              '<span class="gt-mono-chip gt-clock-chip"><span class="gt-live-dot" aria-hidden="true"></span>' + esc(lt.dayStr) + ' ' + esc(lt.timeStr) + ' · ' + esc(lt.phase) + '</span>' +
-              '<span class="gt-mono-chip">Metro ' + formatPop(c.metro_pop) + '</span>' +
-            '</div>' +
-            '</div>' +
-            '<div class="gt-watch-actions">' +
-              '<a href="/cities/' + esc(c.slug) + '.html" class="gt-mini-btn gt-mini-btn--primary">Open</a>' +
-              '<button type="button" class="gt-mini-btn' + (watched ? ' is-active' : '') + '" data-finder-watch="' + esc(c.slug) + '">' + (watched ? 'Saved' : '+ Watch') + '</button>' +
-              '<button type="button" class="gt-mini-btn' + (inCmp ? ' is-active' : '') + '" data-finder-compare="' + esc(c.slug) + '">' + (inCmp ? 'Comparing' : 'Compare') + '</button>' +
-            '</div>' +
+          '<article class="gt-finder-card' + (inCmp ? ' is-comparing' : '') + '">' +
+            '<a class="gt-card-main" href="/cities/' + esc(c.slug) + '.html">' +
+              '<span class="gt-card-text">' +
+                '<span class="gt-watch-name">' + esc(c.name) + '</span>' +
+                '<p class="gt-status"><span class="gt-dot" style="--band:' + band.color + '" aria-hidden="true"></span>' + esc(band.label) + ' <span class="gt-status-sep" aria-hidden="true">·</span> ' + esc(c.country) + '</p>' +
+              '</span>' +
+              scoreHTML(c, band) +
+            '</a>' +
+            moreHTML(
+              '<button type="button" class="' + (inCmp ? 'is-active' : '') + '" data-finder-compare="' + esc(c.slug) + '">' + (inCmp ? 'Comparing' : 'Compare') + '</button>' +
+              '<button type="button" class="' + (watched ? 'is-active' : '') + '" data-finder-watch="' + esc(c.slug) + '">' + (watched ? 'Saved' : 'Save to My Cities') + '</button>'
+            ) +
           '</article>'
         );
       }).join('');
@@ -794,131 +763,54 @@
     var canvas = modal.querySelector('#gt-pulse-canvas');
     var ctx = canvas.getContext('2d');
     if (ctx) {
-      var paint = function (photo) {
-        // Vivid backdrop: deep indigo into the band's own colour
-        var bg = ctx.createLinearGradient(0, 0, 1200, 630);
-        bg.addColorStop(0, '#160A3A');
-        bg.addColorStop(0.55, '#3B1170');
-        bg.addColorStop(1, '#0B3E63');
-        ctx.fillStyle = bg;
-        ctx.fillRect(0, 0, 1200, 630);
+      // Light, calm share card: warm paper background, dark text, one band-colour accent.
+      ctx.fillStyle = '#FBF8F3';
+      ctx.fillRect(0, 0, 1200, 630);
+      ctx.fillStyle = band.color;
+      ctx.fillRect(0, 0, 1200, 10);
 
-        if (photo) {
-          // Cover-fit the city's own licensed photo on the right half
-          var scale = Math.max(640 / photo.width, 630 / photo.height);
-          var dw = photo.width * scale, dh = photo.height * scale;
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(560, 0, 640, 630);
-          ctx.clip();
-          ctx.drawImage(photo, 560 + (640 - dw) / 2, (630 - dh) / 2, dw, dh);
-          ctx.restore();
-          var fade = ctx.createLinearGradient(540, 0, 900, 0);
-          fade.addColorStop(0, 'rgba(40, 14, 90, 1)');
-          fade.addColorStop(1, 'rgba(40, 14, 90, 0.15)');
-          ctx.fillStyle = fade;
-          ctx.fillRect(540, 0, 660, 630);
-        }
+      ctx.fillStyle = '#6B6258';
+      ctx.font = '500 24px "IBM Plex Mono", monospace';
+      ctx.fillText('GLOTEMP  ·  LIVE CITY PULSE', 80, 110);
 
-        // Band colour wash
-        var wash = ctx.createRadialGradient(980, 300, 40, 980, 300, 420);
-        wash.addColorStop(0, band.color + 'AA');
-        wash.addColorStop(1, band.color2 + '00');
-        ctx.fillStyle = wash;
-        ctx.fillRect(520, 0, 680, 630);
+      ctx.fillStyle = '#1F1B17';
+      ctx.font = '600 96px "Fraunces", Georgia, serif';
+      ctx.fillText(city.name, 80, 240);
 
-        // Bright band stripe along the top
-        var stripe = ctx.createLinearGradient(0, 0, 1200, 0);
-        stripe.addColorStop(0, '#1FE3F0');
-        stripe.addColorStop(0.35, '#8B3DFF');
-        stripe.addColorStop(0.7, '#FF3FD8');
-        stripe.addColorStop(1, '#FF9A2E');
-        ctx.fillStyle = stripe;
-        ctx.fillRect(0, 0, 1200, 14);
+      ctx.fillStyle = '#5E564D';
+      ctx.font = '400 32px "Manrope", sans-serif';
+      ctx.fillText(city.country, 80, 296);
 
-        // Eyebrow
-        ctx.fillStyle = '#7DF3FF';
-        ctx.font = '600 24px "IBM Plex Mono", monospace';
-        ctx.fillText('GLOTEMP  ·  LIVE CITY PULSE', 72, 96);
+      // One score, in the band colour
+      ctx.textAlign = 'right';
+      ctx.fillStyle = band.color;
+      ctx.font = '600 150px "Fraunces", Georgia, serif';
+      ctx.fillText(scoreOf(city.mood).toFixed(1), 1120, 250);
+      ctx.fillStyle = '#5E564D';
+      ctx.font = '500 28px "Manrope", sans-serif';
+      ctx.fillText(band.label + '  ·  out of 10', 1120, 300);
+      ctx.textAlign = 'left';
 
-        // City name & country
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 84px "Fraunces", Georgia, serif';
-        ctx.fillText(city.name, 72, 210);
-        ctx.fillStyle = '#E4D8FF';
-        ctx.font = '500 32px "Manrope", sans-serif';
-        ctx.fillText(city.country + '   ·   ' + city.region, 72, 262);
+      ctx.strokeStyle = '#E6DFD4';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(80, 360);
+      ctx.lineTo(1120, 360);
+      ctx.stroke();
 
-        // Score ring
-        var cx = 960, cy = 270, rr = 132;
-        ctx.lineWidth = 26;
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-        ctx.beginPath();
-        ctx.arc(cx, cy, rr, 0, Math.PI * 2);
-        ctx.stroke();
-        var arc = ctx.createLinearGradient(cx - rr, cy - rr, cx + rr, cy + rr);
-        arc.addColorStop(0, band.color);
-        arc.addColorStop(1, band.color2);
-        ctx.strokeStyle = arc;
-        ctx.beginPath();
-        ctx.arc(cx, cy, rr, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (scoreOf(city.mood) / 10));
-        ctx.stroke();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 92px "Fraunces", Georgia, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(scoreOf(city.mood).toFixed(1), cx, cy + 22);
-        ctx.font = '600 22px "IBM Plex Mono", monospace';
-        ctx.fillStyle = '#E4D8FF';
-        ctx.fillText('OUT OF 10', cx, cy + 60);
-        ctx.textAlign = 'left';
+      ctx.fillStyle = '#1F1B17';
+      ctx.font = '500 32px "Manrope", sans-serif';
+      var nowLine = lt.dayStr + ' ' + lt.timeStr + ' local';
+      if (wx && wx.temp != null) nowLine += '    ·    ' + wx.temp + '°C, ' + wx.label.toLowerCase();
+      ctx.fillText(nowLine, 80, 425);
 
-        // Band pill
-        var pillText = band.label.toUpperCase();
-        ctx.font = '700 26px "Manrope", sans-serif';
-        var pw = ctx.measureText(pillText).width + 56;
-        ctx.fillStyle = band.color;
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(72, 300, pw, 54, 27); else ctx.rect(72, 300, pw, 54);
-        ctx.fill();
-        ctx.fillStyle = band.ink;
-        ctx.fillText(pillText, 100, 336);
+      ctx.fillStyle = '#5E564D';
+      ctx.font = '400 28px "Manrope", sans-serif';
+      ctx.fillText(band.guidance, 80, 480);
 
-        // Live facts
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '600 28px "IBM Plex Mono", monospace';
-        ctx.fillText('LOCAL TIME   ' + lt.dayStr + ' ' + lt.timeStr + '  ·  ' + lt.phase, 72, 430);
-        if (wx && wx.temp != null) {
-          ctx.fillText('LIVE SKY     ' + wx.temp + '°C  ·  ' + wx.label, 72, 478);
-        }
-
-        // Guidance (kept clear of the footer URL on the right)
-        ctx.fillStyle = '#E4D8FF';
-        ctx.font = '400 25px "Manrope", sans-serif';
-        var words = band.guidance.split(' ');
-        var line = '', y = 522;
-        words.forEach(function (w) {
-          var test = line ? line + ' ' + w : w;
-          if (ctx.measureText(test).width > 640 && line) {
-            ctx.fillText(line, 72, y);
-            line = w;
-            y += 32;
-          } else line = test;
-        });
-        if (line) ctx.fillText(line, 72, y);
-
-        // Footer URL
-        ctx.fillStyle = '#7DF3FF';
-        ctx.font = '600 22px "IBM Plex Mono", monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText('glo-temp.com/cities/' + city.slug, 1128, 596);
-        ctx.textAlign = 'left';
-      };
-
-      paint(null);
-      var img = new Image();
-      img.onload = function () { try { paint(img); } catch (e) { /* keep gradient card */ } };
-      img.src = '/city-media/' + encodeURIComponent(city.slug) + '/1.jpg';
+      ctx.fillStyle = '#6B6258';
+      ctx.font = '500 24px "IBM Plex Mono", monospace';
+      ctx.fillText('glo-temp.com/cities/' + city.slug, 80, 560);
     }
 
     modal.querySelector('#gt-share-close').addEventListener('click', function () { modal.remove(); });
@@ -967,50 +859,24 @@
     section.setAttribute('aria-label', 'Right now and 3-day window');
 
     section.innerHTML =
-      '<div class="gt-brief-banner">' +
-        photoHTML(city) +
-        '<div class="gt-card-media-shade"></div>' +
-        '<div class="gt-brief-banner-copy">' +
-          '<p class="eyebrow">Right now &amp; 3-day window</p>' +
-          '<h2>Should you head out in ' + esc(city.name) + ' today?</h2>' +
-          bandPillHTML(city, band) +
-        '</div>' +
-        ringHTML(city, band, 'lg') +
+      '<div class="gt-brief-top">' +
+        '<p class="eyebrow">Right now in ' + esc(city.name) + '</p>' +
+        '<button type="button" class="gt-text-btn" id="gt-brief-share">Share</button>' +
       '</div>' +
-      '<div class="gt-brief-head">' +
-        '<div></div>' +
-        '<div class="gt-brief-actions">' +
-          '<button type="button" class="gt-mini-btn' + (watched ? ' is-active' : '') + '" id="gt-brief-watch">' + (watched ? 'Saved in My Cities' : '+ Add to My Cities') + '</button>' +
-          '<button type="button" class="gt-mini-btn gt-mini-btn--primary" id="gt-brief-share">Share Pulse Card</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="gt-brief-metrics">' +
-        '<div class="gt-metric-tile">' +
-          '<span class="gt-metric-label">Local clock</span>' +
-          '<strong class="gt-metric-val" id="gt-brief-clock">' + esc(lt.dayStr) + ' ' + esc(lt.timeStr) + '</strong>' +
-          '<span class="gt-metric-sub">' + esc(lt.phase) + ' · ' + esc(city.timezone.replace(/_/g, ' ')) + '</span>' +
-        '</div>' +
-        '<div class="gt-metric-tile gt-metric-tile--pulse">' +
-          '<span class="gt-metric-label">Pulse verdict</span>' +
-          '<strong class="gt-metric-val">' + esc(band.label) + ' · ' + city.mood.toFixed(1) + '/10</strong>' +
-          '<div class="gt-score-bar" aria-hidden="true"><span style="width:' + (scoreOf(city.mood) * 10).toFixed(0) + '%"></span></div>' +
-          '<span class="gt-metric-sub">' + esc(band.guidance) + '</span>' +
-        '</div>' +
-        '<div class="gt-metric-tile">' +
-          '<span class="gt-metric-label">Live sky &amp; air</span>' +
-          '<strong class="gt-metric-val" id="gt-brief-wx">Checking sky…</strong>' +
-          '<span class="gt-metric-sub" id="gt-brief-air">Open-Meteo live reading</span>' +
-        '</div>' +
-      '</div>' +
-      '<p class="gt-brief-guidance" id="gt-brief-guidance">' + esc(buildTimingSummary(band, lt, null)) + '</p>' +
-      '<div class="gt-forecast-strip" id="gt-forecast-strip" aria-label="3-day weather outlook"></div>' +
+      '<h2>Should you head out in ' + esc(city.name) + ' today?</h2>' +
+      '<p class="gt-brief-answer" id="gt-brief-guidance">' +
+        '<span class="gt-dot" style="--band:' + band.color + '" aria-hidden="true"></span>' +
+        '<strong style="color:' + band.color + '">' + esc(band.label) + ' ' + scoreOf(city.mood).toFixed(1) + '</strong>' +
+        '<span> — ' + esc(band.guidance) + '</span>' +
+      '</p>' +
+      '<p class="gt-brief-now" id="gt-brief-now"><span id="gt-brief-clock">' + esc(lt.dayStr) + ' ' + esc(lt.timeStr) + ' local</span><span id="gt-brief-wx"></span></p>' +
+      '<div class="gt-forecast-strip" id="gt-forecast-strip" aria-label="3-day outlook"></div>' +
       '<div class="gt-brief-footer">' +
-        '<span class="gt-metric-sub">Planning a visit?</span>' +
-        '<div class="gt-compare-links">' +
-          '<a href="https://booking.com/searchresults?ss=' + encName + '" target="_blank" rel="noopener noreferrer" class="gt-mini-btn">Check stays</a>' +
-          '<a href="https://www.skyscanner.com/transport/flights/" target="_blank" rel="noopener noreferrer" class="gt-mini-btn">Check flights</a>' +
-          '<a href="https://www.opentable.com/s?term=' + encName + '" target="_blank" rel="noopener noreferrer" class="gt-mini-btn">Book a table</a>' +
-        '</div>' +
+        '<span>Plan a visit</span>' +
+        '<a href="https://booking.com/searchresults?ss=' + encName + '" target="_blank" rel="noopener noreferrer">Stays</a>' +
+        '<a href="https://www.skyscanner.com/transport/flights/" target="_blank" rel="noopener noreferrer">Flights</a>' +
+        '<a href="https://www.opentable.com/s?term=' + encName + '" target="_blank" rel="noopener noreferrer">Tables</a>' +
+        '<button type="button" class="gt-text-btn gt-brief-save' + (watched ? ' is-active' : '') + '" id="gt-brief-watch">' + (watched ? 'Saved to My Cities' : 'Save to My Cities') + '</button>' +
       '</div>';
 
     headerSec.insertAdjacentElement('afterend', section);
@@ -1022,7 +888,7 @@
       watchBtn.addEventListener('click', function () {
         var nowWatched = toggleWatchCity(city.slug);
         watchBtn.classList.toggle('is-active', nowWatched);
-        watchBtn.textContent = nowWatched ? 'Saved in My Cities' : '+ Add to My Cities';
+        watchBtn.textContent = nowWatched ? 'Saved to My Cities' : 'Save to My Cities';
       });
     }
 
@@ -1044,8 +910,7 @@
       var strip = section.querySelector('#gt-forecast-strip');
 
       if (wxEl) {
-        if (wx && wx.temp != null) wxEl.innerHTML = weatherIconHTML(wx.code, wx.isDay) + '<span>' + wx.temp + '°C · ' + esc(wx.label) + '</span>';
-        else wxEl.textContent = 'Weather unavailable';
+        wxEl.textContent = wx && wx.temp != null ? (wx.temp + '°C, ' + wx.label.toLowerCase()) : '';
       }
       if (airEl) {
         var bits = [];
@@ -1054,24 +919,15 @@
         if (air) bits.push(air.word + ' (AQI ' + air.aqi + ')');
         airEl.textContent = bits.length ? bits.join(' · ') : 'Open-Meteo live reading';
       }
-      if (guideEl) {
-        guideEl.textContent = buildTimingSummary(band, getLocalTimeInfo(city.timezone), wx);
-      }
+      // The answer line stays to one sentence; weather is shown on the line below.
       if (strip && wx && Array.isArray(wx.daily)) {
         var labels = ['Today', 'Tomorrow', 'Day 3'];
         strip.innerHTML = wx.daily.map(function (d, i) {
-          var rain = d.rain != null ? Math.max(0, Math.min(100, d.rain)) : null;
           return (
-            '<div class="gt-forecast-day gt-wx-' + weatherKind(d.code) + '">' +
-              '<div class="gt-forecast-top">' +
-                '<span class="gt-forecast-label">' + esc(labels[i] || d.date) + '</span>' +
-                weatherIconHTML(d.code, true) +
-              '</div>' +
-              '<strong>' + d.max + '° <span class="gt-forecast-min">/ ' + d.min + '°C</span></strong>' +
-              '<span class="gt-forecast-cond">' + esc(d.label) + '</span>' +
-              (rain != null
-                ? '<div class="gt-rain-row"><span class="gt-rain-track" aria-hidden="true"><span style="width:' + rain + '%"></span></span><span class="gt-rain-pct">' + rain + '% rain</span></div>'
-                : '') +
+            '<div class="gt-forecast-day">' +
+              '<span class="gt-forecast-label">' + esc(labels[i] || d.date) + '</span>' +
+              '<strong>' + d.max + '°<span class="gt-forecast-min"> / ' + d.min + '°</span></strong>' +
+              '<span class="gt-forecast-cond">' + esc(d.label) + (d.rain != null && d.rain >= 30 ? ' · ' + d.rain + '% rain' : '') + '</span>' +
             '</div>'
           );
         }).join('');
