@@ -55,16 +55,20 @@ async function pace() {
   lastCall = Date.now();
 }
 
+const diag: string[] = [];
+
 async function resolveTeamId(teamName: string): Promise<string | null> {
   const url = `https://www.thesportsdb.com/api/v1/json/${SPORTSDB_KEY}/searchteams.php?t=${encodeURIComponent(teamName)}`;
   await pace();
   const response = await fetch(url, { headers: { "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)" } });
   if (!response.ok) {
-    console.warn(`[sportsdb-sport] search "${teamName}": HTTP ${response.status}`);
+    diag.push(`search ${teamName}: HTTP ${response.status} ${(await response.text().catch(() => "")).slice(0, 80)}`);
     return null;
   }
-  const data = await response.json();
-  return data.teams?.[0]?.idTeam ?? null;
+  const data = await response.json().catch(() => null);
+  const id = data?.teams?.[0]?.idTeam ?? null;
+  if (!id) diag.push(`search ${teamName}: no team`);
+  return id;
 }
 
 async function fetchSportData(city: string, teams: string[]) {
@@ -82,7 +86,7 @@ async function fetchSportData(city: string, teams: string[]) {
       await pace();
       const response = await fetch(url, { headers: { "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)" } });
       if (!response.ok) {
-        console.warn(`[sportsdb-sport] ${city}/${team}: HTTP ${response.status} on eventslast`);
+        diag.push(`${city}/${team}: eventslast HTTP ${response.status}`);
         continue;
       }
       const data = await response.json();
@@ -112,7 +116,7 @@ async function insertReading(citySlug: string, metric: string, value: number, la
     fetched_at: new Date().toISOString(),
   });
   if (error) {
-    console.error(`[sportsdb-sport] insert failed for ${citySlug}/${metric}: ${error.message}`);
+    diag.push(`insert ${citySlug}: ${error.message}`);
     return false;
   }
   return true;
@@ -139,7 +143,7 @@ Deno.serve(async (_req: Request) => {
     console.log(`[sportsdb-sport] wrote ${rowsWritten} row(s) across ${citiesProcessed} of ${Object.keys(cityTeams).length} cities`);
 
     return new Response(
-      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed }),
+      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed, diag }),
       { headers: { "Content-Type": "application/json" }, status: 200 }
     );
   } catch (error) {
