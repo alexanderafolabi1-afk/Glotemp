@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F3EC" />
+  <meta name="description" content="Compare any two of Glotemp's 300+ cities side by side: live pulse band, local time, live weather, and curated character across 12 verticals." />
+  <meta property="og:title" content="Compare Cities — Glotemp Editorial Studio" />
+  <meta property="og:description" content="Side-by-side curated city comparison across 300+ cities and 12 verticals." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://glo-temp.com/compare/" />
+  <meta property="og:image" content="https://glo-temp.com/og/wheel.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Glotempo" />
+  <link rel="canonical" href="https://glo-temp.com/compare/" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <title>Compare Cities — Glotemp</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css?v=61" />
+  <link rel="stylesheet" href="/glotemp-value-upgrades.css" />
+  <link rel="stylesheet" href="/glotemp-curator.css" />
+  <style>
+    body { background: #EFE9DF; color: #1A1714; }
+  </style>
+</head>
+<body>
+  <nav id="site-nav"></nav>
+  <script src="/nav-component.js"></script>
+
+  <main class="gt-compare-page-main">
+    <section class="gt-compare-studio" aria-label="Head-to-head city comparison studio">
+      <div class="gt-curator-header">
+        <div>
+          <p class="gt-curator-kicker">Glotemp Editorial · Head-to-Head Studio</p>
+          <h1>Compare any two cities</h1>
+        </div>
+        <span class="gt-curator-meta">300+ cities · 12 verticals</span>
+      </div>
+      <p class="gt-curator-lead">Put two cities side by side before you book or relocate. Every spread pairs real city photography, live band and score, local time, Open-Meteo conditions, and Glotemp Editorial notes across all twelve verticals.</p>
+
+      <div class="gt-compare-picker">
+        <div>
+          <label class="gt-field-label" for="cmp-select-a">First city</label>
+          <select id="cmp-select-a" class="gt-compare-select"></select>
+        </div>
+        <div>
+          <button type="button" id="cmp-swap" class="gt-editorial-btn" aria-label="Swap cities">Swap &harr;</button>
+        </div>
+        <div>
+          <label class="gt-field-label" for="cmp-select-b">Second city</label>
+          <select id="cmp-select-b" class="gt-compare-select"></select>
+        </div>
+      </div>
+
+      <div class="gt-compare-presets" aria-label="Curated matchups">
+        <span class="gt-compare-presets-label">Curated matchups:</span>
+        <button type="button" class="gt-vtab" data-pair="london,tokyo">London vs Tokyo</button>
+        <button type="button" class="gt-vtab" data-pair="paris,nyc">Paris vs New York</button>
+        <button type="button" class="gt-vtab" data-pair="lisbon,barcelona">Lisbon vs Barcelona</button>
+        <button type="button" class="gt-vtab" data-pair="lagos,nairobi">Lagos vs Nairobi</button>
+        <button type="button" class="gt-vtab" data-pair="singapore,dubai">Singapore vs Dubai</button>
+        <button type="button" class="gt-vtab" data-pair="seoul,osaka">Seoul vs Osaka</button>
+      </div>
+
+      <div id="cmp-spread" class="gt-compare-spread"></div>
+
+      <div style="margin-top: 1.75rem;">
+        <div class="gt-curator-header">
+          <div>
+            <p class="gt-curator-kicker">Glotemp Editorial · Vertical-by-Vertical</p>
+            <h2>Decide by vertical</h2>
+          </div>
+          <span class="gt-curator-meta">Editorial character comparison</span>
+        </div>
+        <div id="cmp-vtabs" class="gt-vtabs" role="tablist" aria-label="Compare by vertical"></div>
+        <div id="cmp-vtable" class="gt-compare-vertical-table"></div>
+      </div>
+
+      <div class="gt-compare-actions">
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap; align-items:center;">
+          <button type="button" id="cmp-download-card" class="gt-editorial-btn gt-editorial-btn--dark">Download Comparison Postcard (PNG)</button>
+          <button type="button" id="cmp-copy-link" class="gt-editorial-btn">Copy comparison link</button>
+        </div>
+        <div id="cmp-pair-link-wrap"></div>
+      </div>
+
+      <div class="gt-provenance-bar">
+        <p class="gt-provenance-copy"><strong>Curated Reading Provenance:</strong> Band and score come from Glotemp&rsquo;s 12-vertical register; weather is fetched live from Open-Meteo; character notes are labelled Glotemp Editorial.</p>
+        <div class="gt-provenance-links">
+          <a class="gt-editorial-link" href="/rankings/">All 12 rankings &rarr;</a>
+          <a class="gt-editorial-link" href="/methodology/">Methodology &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="gt-compare-studio" aria-label="Permanent matchup archive">
+      <div class="gt-curator-header">
+        <div>
+          <p class="gt-curator-kicker">Permanent Archive</p>
+          <h2>Popular curated matchups</h2>
+        </div>
+        <span class="gt-curator-meta">435 permanent matchup pages</span>
+      </div>
+      <div id="cmp-archive-links" class="gt-compare-presets" style="margin-bottom:0;"></div>
+    </section>
+  </main>
+
+  <footer class="footer glass">
+    <p>&copy; 2026 RenviaIT Ltd. All rights reserved.</p>
+    <p class="small-print">
+      <a href="/privacy">Privacy Policy</a> |
+      <a href="/terms">Terms of Service</a> |
+      <a href="/methodology">Methodology</a> |
+      <a href="/rankings/">Rankings</a>
+    </p>
+  </footer>
+
+  <script src="/cities-data.js"></script>
+  <script src="/city-trivia-data.js"></script>
+  <script src="/city-food-signature.js"></script>
+  <script src="/city-vertical-signature.js"></script>
+  <script src="/glotemp-core.js"></script>
+  <script src="/footer-social.js" defer></script>
+  <script src="/cookie-consent.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+      var VERTICALS = [
+        { key: 'pulse', label: 'Pulse' },
+        { key: 'food', label: 'Food' },
+        { key: 'tech', label: 'Tech' },
+        { key: 'finance', label: 'Finance' },
+        { key: 'work', label: 'Work' },
+        { key: 'property', label: 'Property' },
+        { key: 'education', label: 'Education' },
+        { key: 'sport', label: 'Sport' },
+        { key: 'entertainment', label: 'Entertainment' },
+        { key: 'fashion', label: 'Fashion' },
+        { key: 'health', label: 'Health' },
+        { key: 'transport', label: 'Transport' }
+      ];
+
+      var PREBUILT = new Set([
+        'ankara', 'bangkok', 'beijing', 'berlin', 'bogota', 'buenos-aires', 'cairo',
+        'delhi', 'dubai', 'hong-kong', 'istanbul', 'lagos', 'lima', 'london',
+        'medellin', 'mexico-city', 'moscow', 'mumbai', 'nairobi', 'nyc', 'osaka',
+        'paris', 'santiago', 'sao-paulo', 'seoul', 'shanghai', 'singapore', 'sydney',
+        'tokyo', 'toronto'
+      ]);
+
+      var FEATURED_ARCHIVE = [
+        ['london', 'tokyo'], ['london', 'nyc'], ['london', 'paris'], ['nyc', 'tokyo'],
+        ['paris', 'tokyo'], ['berlin', 'london'], ['dubai', 'singapore'], ['lagos', 'nairobi'],
+        ['bangkok', 'singapore'], ['seoul', 'tokyo'], ['istanbul', 'london'], ['mexico-city', 'sao-paulo'],
+        ['hong-kong', 'singapore'], ['osaka', 'tokyo'], ['sydney', 'toronto'], ['cairo', 'istanbul']
+      ];
+
+      var cities = (window.CITIES_DATA || []).slice().sort(function (a, b) {
+        return a.name.localeCompare(b.name);
+      });
+      var bySlug = {};
+      cities.forEach(function (c) { bySlug[c.slug] = c; });
+
+      var selA = document.getElementById('cmp-select-a');
+      var selB = document.getElementById('cmp-select-b');
+      var spreadEl = document.getElementById('cmp-spread');
+      var vtabsEl = document.getElementById('cmp-vtabs');
+      var vtableEl = document.getElementById('cmp-vtable');
+      var pairLinkWrap = document.getElementById('cmp-pair-link-wrap');
+      var weatherCache = {};
+      var activeVertical = 'food';
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function bandOf(mood) {
+        if (window.GlotempCore && typeof window.GlotempCore.moodToBand === 'function') {
+          var b = window.GlotempCore.moodToBand(mood);
+          var key = String(b.band || 'equilibrium').toLowerCase();
+          var label = key.charAt(0).toUpperCase() + key.slice(1);
+          var palette = { charged: '#B84A27', warm: '#B07228', equilibrium: '#4E6B58', restrained: '#5A6778', low: '#6E665E' };
+          return { key: key, label: label, color: palette[key] || '#4E6B58' };
+        }
+        var v = typeof mood === 'number' && !isNaN(mood) ? mood : 5.0;
+        if (v >= 8.5) return { key: 'charged', label: 'Charged', color: '#B84A27' };
+        if (v >= 7.0) return { key: 'warm', label: 'Warm', color: '#B07228' };
+        if (v >= 5.0) return { key: 'equilibrium', label: 'Equilibrium', color: '#4E6B58' };
+        if (v >= 3.0) return { key: 'restrained', label: 'Restrained', color: '#5A6778' };
+        return { key: 'low', label: 'Low', color: '#6E665E' };
+      }
+
+      function localTime(tz) {
+        try {
+          return new Intl.DateTimeFormat('en-GB', {
+            timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false
+          }).format(new Date());
+        } catch (e) { return '—'; }
+      }
+
+      function formatPop(n) {
+        if (!n) return '—';
+        if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (n >= 1000) return Math.round(n / 1000) + 'K';
+        return String(n);
+      }
+
+      function wmoText(code) {
+        if (code === 0) return 'Clear sky';
+        if (code <= 3) return 'Partly cloudy';
+        if (code <= 48) return 'Fog or mist';
+        if (code <= 67) return 'Rain';
+        if (code <= 77) return 'Snow';
+        if (code <= 82) return 'Showers';
+        if (code >= 95) return 'Thunderstorm';
+        return 'Variable';
+      }
+
+      async function getWeather(city) {
+        if (weatherCache[city.slug]) return weatherCache[city.slug];
+        try {
+          var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + city.lat + '&longitude=' + city.lon + '&current=temperature_2m,weather_code&timezone=auto';
+          var r = await fetch(url);
+          if (!r.ok) return null;
+          var d = await r.json();
+          if (d && d.current) {
+            var res = { temp: Math.round(d.current.temperature_2m) + '°C', desc: wmoText(d.current.weather_code) };
+            weatherCache[city.slug] = res;
+            return res;
+          }
+        } catch (e) {}
+        return null;
+      }
+
+      function verticalNote(vKey, city) {
+        if (vKey === 'food' && window.GlotempFoodSignature) {
+          var f = window.GlotempFoodSignature.text(city.slug);
+          if (f) return 'Known for ' + f.charAt(0).toLowerCase() + f.slice(1) + '.';
+        }
+        if (vKey === 'pulse') {
+          var tm = typeof CITY_TRIVIA !== 'undefined' ? CITY_TRIVIA : null;
+          if (tm && tm[city.slug] && tm[city.slug].length) return tm[city.slug].join(' ');
+        }
+        if (window.GlotempVerticalSignature) {
+          var s = window.GlotempVerticalSignature.signatureText(vKey, city);
+          if (s) return s;
+        }
+        return city.name + ' is tracked on Glotemp across all 12 verticals.';
+      }
+
+      function populateSelects() {
+        var opts = cities.map(function (c) {
+          return '<option value="' + esc(c.slug) + '">' + esc(c.name) + ' — ' + esc(c.country) + '</option>';
+        }).join('');
+        selA.innerHTML = opts;
+        selB.innerHTML = opts;
+
+        var params = new URLSearchParams(window.location.search);
+        var a = params.get('a');
+        var b = params.get('b');
+        selA.value = (a && bySlug[a]) ? a : 'london';
+        selB.value = (b && bySlug[b] && b !== selA.value) ? b : (selA.value === 'tokyo' ? 'london' : 'tokyo');
+      }
+
+      function cityCardHTML(city, weather) {
+        var band = bandOf(city.mood);
+        var food = window.GlotempFoodSignature ? window.GlotempFoodSignature.text(city.slug) : null;
+        var trivia = (typeof CITY_TRIVIA !== 'undefined' && CITY_TRIVIA[city.slug]) ? CITY_TRIVIA[city.slug][0] : null;
+        return (
+          '<article class="gt-compare-city-card">' +
+            '<div class="gt-compare-photo">' +
+              '<img src="/city-media/' + encodeURIComponent(city.slug) + '/1.jpg" alt="' + esc(city.name) + ', ' + esc(city.country) + '" decoding="async" onerror="if(window.__gtPhotoFallback)window.__gtPhotoFallback(this)">' +
+            '</div>' +
+            '<div class="gt-compare-card-body">' +
+              '<div class="gt-compare-card-top">' +
+                '<a class="gt-compare-city-name" href="/cities/' + esc(city.slug) + '.html">' + esc(city.name) + '</a>' +
+                '<span class="gt-compare-band-readout" style="--band:' + band.color + '">' + Number(city.mood || 5).toFixed(1) + ' · ' + esc(band.label) + '</span>' +
+              '</div>' +
+              '<p class="gt-vdesk-sub" style="margin:-0.35rem 0 0;">' + esc(city.country) + ' · ' + esc(city.region || '') + '</p>' +
+              '<div class="gt-compare-stats">' +
+                '<div><span class="gt-compare-stat-k">Local time</span><span class="gt-compare-stat-v">' + esc(localTime(city.timezone)) + '</span></div>' +
+                '<div><span class="gt-compare-stat-k">Live weather</span><span class="gt-compare-stat-v">' + (weather ? esc(weather.temp + ' · ' + weather.desc) : 'Loading…') + '</span></div>' +
+                '<div><span class="gt-compare-stat-k">Metro scale</span><span class="gt-compare-stat-v">' + esc(formatPop(city.metro_pop)) + '</span></div>' +
+                '<div><span class="gt-compare-stat-k">Known table</span><span class="gt-compare-stat-v">' + esc(food || '12 verticals tracked') + '</span></div>' +
+              '</div>' +
+              (trivia ? '<p class="gt-vdesk-note" style="margin-top:0.25rem;">' + esc(trivia) + '</p>' : '') +
+              '<div class="gt-vdesk-foot">' +
+                '<span class="gt-vdesk-label">Glotemp Editorial</span>' +
+                '<a class="gt-editorial-link" href="/cities/' + esc(city.slug) + '.html">Open ' + esc(city.name) + ' &rarr;</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function renderVerticalTabs(cityA, cityB) {
+        vtabsEl.innerHTML = VERTICALS.map(function (v) {
+          var cls = v.key === activeVertical ? 'gt-vtab is-active' : 'gt-vtab';
+          return '<button type="button" class="' + cls + '" data-cmp-v="' + esc(v.key) + '">' + esc(v.label) + '</button>';
+        }).join('');
+
+        vtabsEl.querySelectorAll('[data-cmp-v]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activeVertical = btn.getAttribute('data-cmp-v');
+            renderVerticalTabs(cityA, cityB);
+          });
+        });
+
+        var vObj = VERTICALS.find(function (v) { return v.key === activeVertical; }) || VERTICALS[0];
+        vtableEl.innerHTML =
+          '<div class="gt-compare-vcol">' +
+            '<h3>' + esc(cityA.name) + ' · ' + esc(vObj.label) + '</h3>' +
+            '<p>' + esc(verticalNote(activeVertical, cityA)) + '</p>' +
+            '<p style="margin-top:0.65rem;"><a class="gt-editorial-link" href="/cities/' + esc(cityA.slug) + '/' + esc(vObj.key) + '/">Open ' + esc(cityA.name) + ' ' + esc(vObj.label) + ' &rarr;</a></p>' +
+          '</div>' +
+          '<div class="gt-compare-vcol">' +
+            '<h3>' + esc(cityB.name) + ' · ' + esc(vObj.label) + '</h3>' +
+            '<p>' + esc(verticalNote(activeVertical, cityB)) + '</p>' +
+            '<p style="margin-top:0.65rem;"><a class="gt-editorial-link" href="/cities/' + esc(cityB.slug) + '/' + esc(vObj.key) + '/">Open ' + esc(cityB.name) + ' ' + esc(vObj.label) + ' &rarr;</a></p>' +
+          '</div>';
+      }
+
+      async function renderComparison() {
+        var cityA = bySlug[selA.value];
+        var cityB = bySlug[selB.value];
+        if (!cityA || !cityB) return;
+
+        var url = new URL(window.location.href);
+        url.searchParams.set('a', cityA.slug);
+        url.searchParams.set('b', cityB.slug);
+        window.history.replaceState({}, '', url.toString());
+
+        spreadEl.innerHTML = cityCardHTML(cityA, weatherCache[cityA.slug]) + cityCardHTML(cityB, weatherCache[cityB.slug]);
+        renderVerticalTabs(cityA, cityB);
+
+        if (PREBUILT.has(cityA.slug) && PREBUILT.has(cityB.slug) && cityA.slug !== cityB.slug) {
+          var pair = [cityA.slug, cityB.slug].sort();
+          pairLinkWrap.innerHTML = '<a class="gt-editorial-link" href="/compare/' + esc(pair[0] + '-vs-' + pair[1]) + '/">Open permanent ' + esc(cityA.name) + ' vs ' + esc(cityB.name) + ' page &rarr;</a>';
+        } else {
+          pairLinkWrap.innerHTML = '';
+        }
+
+        var res = await Promise.all([getWeather(cityA), getWeather(cityB)]);
+        if (selA.value === cityA.slug && selB.value === cityB.slug) {
+          spreadEl.innerHTML = cityCardHTML(cityA, res[0]) + cityCardHTML(cityB, res[1]);
+        }
+      }
+
+      function downloadPostcard() {
+        var cityA = bySlug[selA.value];
+        var cityB = bySlug[selB.value];
+        if (!cityA || !cityB) return;
+        var canvas = document.createElement('canvas');
+        canvas.width = 1200;
+        canvas.height = 630;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#F7F3EC';
+        ctx.fillRect(0, 0, 1200, 630);
+
+        function loadImg(src) {
+          return new Promise(function (resolve) {
+            var im = new Image();
+            im.crossOrigin = 'anonymous';
+            im.onload = function () { resolve(im); };
+            im.onerror = function () { resolve(null); };
+            im.src = src;
+          });
+        }
+
+        Promise.all([
+          loadImg('/city-media/' + encodeURIComponent(cityA.slug) + '/1.jpg'),
+          loadImg('/city-media/' + encodeURIComponent(cityB.slug) + '/1.jpg')
+        ]).then(function (imgs) {
+          function drawCover(img, x, y, w, h) {
+            if (!img) { ctx.fillStyle = '#E5DDD0'; ctx.fillRect(x, y, w, h); return; }
+            var ir = img.width / img.height, tr = w / h;
+            var sx = 0, sy = 0, sw = img.width, sh = img.height;
+            if (ir > tr) { sw = img.height * tr; sx = (img.width - sw) / 2; }
+            else { sh = img.width / tr; sy = (img.height - sh) / 2; }
+            ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+          }
+
+          drawCover(imgs[0], 48, 92, 540, 340);
+          drawCover(imgs[1], 612, 92, 540, 340);
+
+          ctx.fillStyle = '#74695D';
+          ctx.font = 'italic 22px Georgia, serif';
+          ctx.fillText('Glotemp Editorial · Live City Pulse Comparison', 48, 58);
+
+          var bA = bandOf(cityA.mood), bB = bandOf(cityB.mood);
+          ctx.fillStyle = '#1A1714';
+          ctx.font = '38px Georgia, serif';
+          ctx.fillText(cityA.name, 48, 488);
+          ctx.fillText(cityB.name, 612, 488);
+
+          ctx.fillStyle = bA.color;
+          ctx.font = '600 22px monospace';
+          ctx.fillText(Number(cityA.mood || 5).toFixed(1) + ' ' + bA.label + ' · ' + localTime(cityA.timezone), 48, 526);
+          ctx.fillStyle = bB.color;
+          ctx.fillText(Number(cityB.mood || 5).toFixed(1) + ' ' + bB.label + ' · ' + localTime(cityB.timezone), 612, 526);
+
+          ctx.strokeStyle = '#DFD6C7';
+          ctx.beginPath(); ctx.moveTo(48, 566); ctx.lineTo(1152, 566); ctx.stroke();
+          ctx.fillStyle = '#6B6156';
+          ctx.font = '18px sans-serif';
+          ctx.fillText('glo-temp.com/compare · 300+ cities · 12 verticals', 48, 598);
+
+          var a = document.createElement('a');
+          a.download = 'glotemp-' + cityA.slug + '-vs-' + cityB.slug + '.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+        });
+      }
+
+      var archiveEl = document.getElementById('cmp-archive-links');
+      if (archiveEl) {
+        archiveEl.innerHTML = FEATURED_ARCHIVE.map(function (pair) {
+          var a = bySlug[pair[0]], b = bySlug[pair[1]];
+          if (!a || !b) return '';
+          var sorted = [pair[0], pair[1]].sort();
+          return '<a class="gt-editorial-btn" href="/compare/' + esc(sorted[0] + '-vs-' + sorted[1]) + '/">' + esc(a.name) + ' vs ' + esc(b.name) + '</a>';
+        }).join('');
+      }
+
+      populateSelects();
+      renderComparison();
+
+      selA.addEventListener('change', renderComparison);
+      selB.addEventListener('change', renderComparison);
+      document.getElementById('cmp-swap').addEventListener('click', function () {
+        var tmp = selA.value;
+        selA.value = selB.value;
+        selB.value = tmp;
+        renderComparison();
+      });
+      document.querySelectorAll('[data-pair]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var parts = btn.getAttribute('data-pair').split(',');
+          if (bySlug[parts[0]] && bySlug[parts[1]]) {
+            selA.value = parts[0];
+            selB.value = parts[1];
+            renderComparison();
+          }
+        });
+      });
+      document.getElementById('cmp-download-card').addEventListener('click', downloadPostcard);
+      document.getElementById('cmp-copy-link').addEventListener('click', function () {
+        var btn = this;
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href).then(function () {
+            btn.textContent = 'Link copied';
+            setTimeout(function () { btn.textContent = 'Copy comparison link'; }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

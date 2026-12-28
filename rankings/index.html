@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F7F3EC" />
+  <meta name="description" content="Glotemp's 12-vertical city rankings across 300+ global cities: Pulse, Tech, Finance, Work, Property, Education, Sport, Entertainment, Fashion, Food, Health, and Transport." />
+  <meta property="og:title" content="12-Vertical City Rankings — Glotemp" />
+  <meta property="og:description" content="Live curated city rankings across 12 verticals and 300+ cities." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://glo-temp.com/rankings/" />
+  <meta property="og:image" content="https://glo-temp.com/og/wheel.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@Glotempo" />
+  <link rel="canonical" href="https://glo-temp.com/rankings/" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+  <title>City Rankings across 12 Verticals — Glotemp</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css?v=61" />
+  <link rel="stylesheet" href="/glotemp-value-upgrades.css" />
+  <link rel="stylesheet" href="/glotemp-curator.css" />
+  <style>
+    body { background: #EFE9DF; color: #1A1714; }
+  </style>
+</head>
+<body>
+  <nav id="site-nav"></nav>
+  <script src="/nav-component.js"></script>
+
+  <main class="gt-rankings-page-main">
+    <section class="gt-rankings-hub" aria-label="12-vertical rankings index">
+      <div class="gt-curator-header">
+        <div>
+          <p class="gt-curator-kicker">Glotemp Editorial · Global Register</p>
+          <h1>Rankings across twelve verticals</h1>
+        </div>
+        <span class="gt-curator-meta" id="rk-city-count">300+ cities tracked</span>
+      </div>
+      <p class="gt-curator-lead">Crowd-vote mood boards collapse a city into one fleeting emoji. Glotemp reads 300+ cities through twelve separate lenses so you can see where energy, work, food, finance, or culture is strongest right now.</p>
+
+      <div id="rk-band-strip" class="gt-band-strip" aria-label="Register band distribution"></div>
+
+      <div class="gt-rankings-vgrid" id="rk-vgrid"></div>
+    </section>
+
+    <section class="gt-rankings-hub" aria-label="Highest reading cities on the register">
+      <div class="gt-curator-header">
+        <div>
+          <p class="gt-curator-kicker">Register Snapshot</p>
+          <h2>Leading cities on the register</h2>
+        </div>
+        <div class="gt-vdesk-controls">
+          <label for="rk-region" class="gt-curator-meta">Region:</label>
+          <select id="rk-region" class="gt-compare-select" style="width:auto; padding:0.45rem 0.75rem; font-size:0.86rem;">
+            <option value="all">All regions</option>
+          </select>
+        </div>
+      </div>
+      <div id="rk-top-grid" class="gt-vdesk-grid"></div>
+      <div class="gt-provenance-bar">
+        <p class="gt-provenance-copy"><strong>Curated Reading Provenance:</strong> Counts and scores reflect Glotemp&rsquo;s live register of 300+ cities across 12 verticals.</p>
+        <div class="gt-provenance-links">
+          <a class="gt-editorial-link" href="/compare/">Compare any two cities &rarr;</a>
+          <a class="gt-editorial-link" href="/methodology/">Methodology &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer glass">
+    <p>&copy; 2026 RenviaIT Ltd. All rights reserved.</p>
+    <p class="small-print">
+      <a href="/privacy">Privacy Policy</a> |
+      <a href="/terms">Terms of Service</a> |
+      <a href="/methodology">Methodology</a> |
+      <a href="/compare/">Compare</a>
+    </p>
+  </footer>
+
+  <script src="/cities-data.js"></script>
+  <script src="/city-food-signature.js"></script>
+  <script src="/city-trivia-data.js"></script>
+  <script src="/glotemp-core.js"></script>
+  <script src="/footer-social.js" defer></script>
+  <script src="/cookie-consent.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+      var VERTICALS = [
+        { key: 'pulse', label: 'Pulse', desc: 'Overall city energy, band, and live mood across the global register.' },
+        { key: 'food', label: 'Food', desc: 'Dining energy, local culinary signatures, and table culture.' },
+        { key: 'tech', label: 'Tech', desc: 'Engineering hubs, research campuses, and startup ecosystems.' },
+        { key: 'finance', label: 'Finance', desc: 'Exchanges, capital centres, and commercial momentum.' },
+        { key: 'work', label: 'Work', desc: 'Hiring pace, office districts, and remote-work rhythm.' },
+        { key: 'property', label: 'Property', desc: 'Housing pressure, neighbourhoods, and urban development.' },
+        { key: 'education', label: 'Education', desc: 'Universities, academic calendars, and student cities.' },
+        { key: 'sport', label: 'Sport', desc: 'Match-day atmosphere, clubs, and tournament cities.' },
+        { key: 'entertainment', label: 'Entertainment', desc: 'Concerts, theatre, cinema, and late-night districts.' },
+        { key: 'fashion', label: 'Fashion', desc: 'Design capitals, ateliers, and street-style energy.' },
+        { key: 'health', label: 'Health', desc: 'Air quality, walkability, and daily urban pace.' },
+        { key: 'transport', label: 'Transport', desc: 'Metro networks, rail links, and city movement.' }
+      ];
+
+      var cities = Array.isArray(window.CITIES_DATA) ? window.CITIES_DATA : [];
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function bandOf(mood) {
+    if (window.GlotempCore && typeof window.GlotempCore.moodToBand === 'function') {
+      var b = window.GlotempCore.moodToBand(mood);
+      var key = String(b.band || 'equilibrium').toLowerCase();
+      var label = key.charAt(0).toUpperCase() + key.slice(1);
+      var palette = { charged: '#B84A27', warm: '#B07228', equilibrium: '#4E6B58', restrained: '#5A6778', low: '#6E665E' };
+      return { key: key, label: label, color: palette[key] || '#4E6B58' };
+    }
+    var v = typeof mood === 'number' && !isNaN(mood) ? mood : 5.0;
+    if (v >= 8.5) return { key: 'charged', label: 'Charged', color: '#B84A27' };
+    if (v >= 7.0) return { key: 'warm', label: 'Warm', color: '#B07228' };
+    if (v >= 5.0) return { key: 'equilibrium', label: 'Equilibrium', color: '#4E6B58' };
+    if (v >= 3.0) return { key: 'restrained', label: 'Restrained', color: '#5A6778' };
+    return { key: 'low', label: 'Low', color: '#6E665E' };
+  }
+
+      // Real band distribution from CITIES_DATA
+      var counts = { charged: 0, warm: 0, equilibrium: 0, restrained: 0, low: 0 };
+      cities.forEach(function (c) { counts[bandOf(c.mood).key] += 1; });
+      var bandsMeta = [
+        { key: 'charged', label: 'Charged', color: '#B84A27' },
+        { key: 'warm', label: 'Warm', color: '#B07228' },
+        { key: 'equilibrium', label: 'Equilibrium', color: '#4E6B58' },
+        { key: 'restrained', label: 'Restrained', color: '#5A6778' },
+        { key: 'low', label: 'Low', color: '#6E665E' }
+      ];
+      document.getElementById('rk-band-strip').innerHTML = bandsMeta.map(function (b) {
+        return '<div class="gt-band-tile" style="--band:' + b.color + '"><span class="gt-band-tile-num">' + counts[b.key] + '</span><span class="gt-band-tile-name">' + esc(b.label) + '</span></div>';
+      }).join('');
+
+      // 12 vertical cards
+      document.getElementById('rk-vgrid').innerHTML = VERTICALS.map(function (v) {
+        return (
+          '<a class="gt-rankings-vcard" href="/rankings/' + esc(v.key) + '/">' +
+            '<span class="gt-rankings-vname">' + esc(v.label) + '</span>' +
+            '<p class="gt-rankings-vdesc">' + esc(v.desc) + '</p>' +
+            '<span class="gt-rankings-vcta">Open ' + esc(v.label) + ' league table &rarr;</span>' +
+          '</a>'
+        );
+      }).join('');
+
+      // Region selector + photographic top 8
+      var regions = Array.from(new Set(cities.map(function (c) { return c.region; }).filter(Boolean))).sort();
+      var regSel = document.getElementById('rk-region');
+      regions.forEach(function (r) {
+        var opt = document.createElement('option');
+        opt.value = r;
+        opt.textContent = r;
+        regSel.appendChild(opt);
+      });
+
+      function renderTop() {
+        var reg = regSel.value;
+        var filtered = (reg === 'all' ? cities : cities.filter(function (c) { return c.region === reg; }))
+          .slice()
+          .sort(function (a, b) { return (b.mood || 0) - (a.mood || 0) || (a.rank || 999) - (b.rank || 999); })
+          .slice(0, 8);
+
+        document.getElementById('rk-top-grid').innerHTML = filtered.map(function (c) {
+          var b = bandOf(c.mood);
+          var trivia = (typeof CITY_TRIVIA !== 'undefined' && CITY_TRIVIA[c.slug]) ? CITY_TRIVIA[c.slug][0] : (c.name + ', ' + c.country);
+          return (
+            '<article class="gt-vdesk-card">' +
+              '<a class="gt-vdesk-photo-link" href="/cities/' + esc(c.slug) + '.html">' +
+                '<img src="/city-media/' + encodeURIComponent(c.slug) + '/1.jpg" alt="' + esc(c.name) + ', ' + esc(c.country) + '" loading="lazy" decoding="async">' +
+              '</a>' +
+              '<div class="gt-vdesk-body">' +
+                '<div class="gt-vdesk-card-head">' +
+                  '<a class="gt-vdesk-city" href="/cities/' + esc(c.slug) + '.html">' + esc(c.name) + '</a>' +
+                  '<span class="gt-vdesk-score" style="--band:' + b.color + '">' + Number(c.mood || 5).toFixed(1) + ' ' + esc(b.label) + '</span>' +
+                '</div>' +
+                '<p class="gt-vdesk-sub">' + esc(c.country) + ' · ' + esc(c.region || '') + '</p>' +
+                '<p class="gt-vdesk-note">' + esc(trivia) + '</p>' +
+                '<div class="gt-vdesk-foot">' +
+                  '<span class="gt-vdesk-label">Glotemp Editorial</span>' +
+                  '<a class="gt-editorial-link" href="/compare/?a=' + esc(c.slug) + '">Compare &rarr;</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      regSel.addEventListener('change', renderTop);
+      renderTop();
+    })();
+  </script>
+</body>
+</html>

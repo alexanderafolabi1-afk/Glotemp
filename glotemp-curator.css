@@ -1,0 +1,677 @@
+/* =========================================================================
+   Glotemp Curator Layer — Editorial Niche & Provenance Upgrades
+   Warm archival paper, real city photography, Fraunces + Manrope typography.
+   Zero status dots, zero coloured squares, zero generic SaaS chrome.
+   Scoped strictly to .gt-curator-*, .gt-compare-*, .gt-rankings-*.
+   ========================================================================= */
+
+.gt-curator-desk,
+.gt-curator-dossier,
+.gt-compare-studio,
+.gt-rankings-hub {
+  position: relative;
+  padding: clamp(1.6rem, 3vw, 2.75rem);
+  box-sizing: border-box;
+  max-width: 100%;
+  border-radius: 4px;
+  border: 1px solid #E5DDD0 !important;
+  background: #F7F3EC !important;
+  box-shadow: none !important;
+  color: #1A1714;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+}
+
+.gt-curator-desk h2,
+.gt-curator-dossier h2,
+.gt-compare-studio h1,
+.gt-compare-studio h2,
+.gt-rankings-hub h1,
+.gt-rankings-hub h2 {
+  margin: 0;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-weight: 400;
+  color: #1A1714 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.gt-compare-studio h1,
+.gt-rankings-hub h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.gt-curator-desk h2,
+.gt-curator-dossier h2,
+.gt-compare-studio h2,
+.gt-rankings-hub h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+}
+
+.gt-curator-kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.96rem;
+  color: #74695D !important;
+}
+
+.gt-curator-lead {
+  color: #554D44 !important;
+  font-size: 0.98rem;
+  line-height: 1.62;
+  margin: 0 0 1.45rem;
+  max-width: 64ch;
+}
+
+.gt-curator-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid #DFD6C7;
+  margin-bottom: 1.1rem;
+}
+
+.gt-curator-meta {
+  font-size: 0.84rem;
+  color: #6B6156 !important;
+  font-weight: 500;
+}
+
+/* Vertical selector strip — clean editorial tabs, zero dots */
+.gt-vtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  margin: 0 0 1.5rem;
+}
+
+.gt-vtab {
+  appearance: none;
+  background: #FFFEFC;
+  border: 1px solid #DDD3C4;
+  border-radius: 3px;
+  padding: 0.48rem 0.85rem;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #463E36;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.gt-vtab:hover {
+  border-color: #9A7B4F;
+  color: #1A1714;
+}
+
+.gt-vtab.is-active {
+  background: #1A1714;
+  border-color: #1A1714;
+  color: #F7F3EC;
+}
+
+.gt-vdesk-intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.gt-vdesk-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #554D44 !important;
+  line-height: 1.55;
+  max-width: 60ch;
+}
+
+.gt-vdesk-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.gt-editorial-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #FFFEFC;
+  border: 1px solid #CFC3B1;
+  border-radius: 3px;
+  padding: 0.5rem 0.95rem;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1A1714 !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.gt-editorial-btn:hover {
+  border-color: #1A1714;
+  background: #F1EAE0;
+}
+
+.gt-editorial-btn--dark {
+  background: #1A1714;
+  border-color: #1A1714;
+  color: #F7F3EC !important;
+}
+
+.gt-editorial-btn--dark:hover {
+  background: #312B25;
+  border-color: #312B25;
+  color: #F7F3EC !important;
+}
+
+.gt-editorial-link {
+  color: #6B5335 !important;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #CBB99F;
+  padding-bottom: 1px;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.gt-editorial-link:hover {
+  color: #1A1714 !important;
+  border-color: #1A1714;
+}
+
+/* Photographic 4-card editorial grid */
+.gt-vdesk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 1024px) {
+  .gt-vdesk-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+  .gt-vdesk-grid { grid-template-columns: 1fr; }
+}
+
+.gt-vdesk-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFEFC;
+  border: 1px solid #E5DDD0;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.gt-vdesk-card:hover { border-color: #B8A68E; }
+
+.gt-vdesk-photo-link {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #E8E0D4;
+}
+
+.gt-vdesk-photo-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.gt-vdesk-card:hover .gt-vdesk-photo-link img { transform: scale(1.03); }
+
+.gt-vdesk-body {
+  padding: 1rem 1.05rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.55rem;
+}
+
+.gt-vdesk-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gt-vdesk-city {
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: 1.22rem;
+  font-weight: 500;
+  color: #1A1714 !important;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.gt-vdesk-city:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.gt-vdesk-score {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--band, #6B5335) !important;
+  white-space: nowrap;
+}
+
+.gt-vdesk-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #74695D !important;
+}
+
+.gt-vdesk-note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.54;
+  color: #3C352E !important;
+  flex: 1;
+}
+
+.gt-vdesk-foot {
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #EFE8DC;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.gt-vdesk-label {
+  font-style: italic;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  color: #7B6F62 !important;
+}
+
+/* Provenance signature bar */
+.gt-provenance-bar {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #DFD6C7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: #463E36;
+}
+
+.gt-provenance-copy {
+  margin: 0;
+  line-height: 1.5;
+  color: #463E36 !important;
+}
+
+.gt-provenance-copy strong { color: #1A1714; font-weight: 600; }
+
+.gt-provenance-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* City Page Editorial Dossier */
+.gt-curator-dossier { margin: 1.5rem 0; }
+
+.gt-dossier-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .gt-dossier-grid { grid-template-columns: 1fr; }
+}
+
+.gt-dossier-block {
+  background: #FFFEFC;
+  border: 1px solid #E5DDD0;
+  border-radius: 3px;
+  padding: 1.1rem 1.2rem;
+}
+
+.gt-dossier-subhead {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #1A1714 !important;
+}
+
+.gt-dossier-facts {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #3C352E;
+  font-size: 0.92rem;
+  line-height: 1.58;
+}
+
+.gt-dossier-facts li + li { margin-top: 0.45rem; }
+
+.gt-dossier-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.45rem 0.9rem;
+  margin: 0;
+  font-size: 0.89rem;
+}
+
+.gt-dossier-kv dt { color: #74695D; font-weight: 500; }
+.gt-dossier-kv dd { margin: 0; color: #1A1714; font-weight: 500; }
+
+.gt-dossier-compare-row {
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid #E5DDD0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.gt-dossier-compare-label { font-size: 0.86rem; color: #554D44; font-weight: 500; }
+.gt-dossier-compare-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+/* =========================================================================
+   Comparison Studio (/compare/)
+   ========================================================================= */
+.gt-compare-page-main,
+.gt-rankings-page-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 3vw, 1.5rem) 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.gt-compare-picker {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.85rem;
+  align-items: end;
+  margin-bottom: 1.15rem;
+}
+
+@media (max-width: 720px) {
+  .gt-compare-picker { grid-template-columns: 1fr; }
+}
+
+.gt-field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6B6156;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.gt-compare-select {
+  width: 100%;
+  box-sizing: border-box;
+  background: #FFFEFC;
+  color: #1A1714;
+  border: 1px solid #D5C9B8;
+  border-radius: 3px;
+  padding: 0.72rem 0.9rem;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.gt-compare-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.gt-compare-presets-label {
+  font-size: 0.82rem;
+  color: #74695D;
+  margin-right: 0.25rem;
+}
+
+.gt-compare-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .gt-compare-spread { grid-template-columns: 1fr; }
+}
+
+.gt-compare-city-card {
+  background: #FFFEFC;
+  border: 1px solid #E5DDD0;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.gt-compare-photo {
+  aspect-ratio: 16 / 9;
+  background: #E8E0D4;
+  overflow: hidden;
+}
+
+.gt-compare-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gt-compare-card-body {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.gt-compare-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gt-compare-city-name {
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: 1.6rem;
+  color: #1A1714 !important;
+  text-decoration: none;
+}
+
+.gt-compare-city-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.gt-compare-band-readout {
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--band, #6B5335) !important;
+}
+
+.gt-compare-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #EFE8DC;
+}
+
+.gt-compare-stat-k {
+  display: block;
+  font-size: 0.75rem;
+  color: #74695D;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.gt-compare-stat-v {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1A1714;
+  margin-top: 0.14rem;
+}
+
+.gt-compare-vertical-table {
+  margin-top: 1.25rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+@media (max-width: 760px) {
+  .gt-compare-vertical-table { grid-template-columns: 1fr; }
+}
+
+.gt-compare-vcol {
+  background: #FFFEFC;
+  border: 1px solid #E5DDD0;
+  border-radius: 3px;
+  padding: 1.1rem 1.2rem;
+}
+
+.gt-compare-vcol h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: #1A1714 !important;
+}
+
+.gt-compare-vcol p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #3C352E !important;
+}
+
+.gt-compare-actions {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* =========================================================================
+   Rankings Hub (/rankings/)
+   ========================================================================= */
+.gt-band-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+@media (max-width: 780px) {
+  .gt-band-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.gt-band-tile {
+  background: #FFFEFC;
+  border: 1px solid #E5DDD0;
+  border-left: 3px solid var(--band, #9A7B4F);
+  border-radius: 3px;
+  padding: 0.8rem 0.95rem;
+}
+
+.gt-band-tile-num {
+  display: block;
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: 1.65rem;
+  line-height: 1.1;
+  color: #1A1714;
+}
+
+.gt-band-tile-name {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6B6156;
+  margin-top: 0.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.gt-rankings-vgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .gt-rankings-vgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .gt-rankings-vgrid { grid-template-columns: 1fr; }
+}
+
+.gt-rankings-vcard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  background: #FFFEFC;
+  border: 1px solid #E5DDD0;
+  border-radius: 3px;
+  padding: 1.1rem 1.15rem;
+  text-decoration: none;
+  color: #1A1714;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gt-rankings-vcard:hover {
+  border-color: #9A7B4F;
+  background: #FDFBF7;
+}
+
+.gt-rankings-vname {
+  font-family: var(--font-display, 'Fraunces', Georgia, serif);
+  font-size: 1.25rem;
+  color: #1A1714 !important;
+}
+
+.gt-rankings-vdesc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #554D44 !important;
+  margin: 0;
+  flex: 1;
+}
+
+.gt-rankings-vcta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #6B5335 !important;
+  margin-top: 0.25rem;
+}
