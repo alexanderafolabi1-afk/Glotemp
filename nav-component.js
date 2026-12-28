@@ -12,6 +12,8 @@
     { key: 'pulse', label: 'Pulse', href: '/' },
     { key: 'feed', label: 'Feed', href: '/feed' },
     { key: 'cities', label: 'Cities', href: '/explore' },
+    { key: 'verticals', label: 'Verticals', href: '/verticals/' },
+    { key: 'compare', label: 'Compare', href: '/compare/' },
     { key: 'about', label: 'About', href: '/about' },
     { key: 'gem', label: 'Hidden gem', href: '/gem', extraClass: 'nav-gem', icon: '/assets/lost-cities-icon.png' },
   ];
@@ -20,9 +22,9 @@
     var path = window.location.pathname;
     if (path === '/' || path === '/index.html') return 'pulse';
     if (path.indexOf('/feed') === 0) return 'feed';
-    if (path.indexOf('/explore') === 0 || path.indexOf('/cities') === 0 ||
-        path.indexOf('/compare') === 0 || path.indexOf('/rankings') === 0 ||
-        path.indexOf('/verticals') === 0) return 'cities';
+    if (path.indexOf('/compare') === 0) return 'compare';
+    if (path.indexOf('/verticals') === 0 || path.indexOf('/rankings') === 0) return 'verticals';
+    if (path.indexOf('/explore') === 0 || path.indexOf('/cities') === 0) return 'cities';
     if (path.indexOf('/about') === 0) return 'about';
     if (path.indexOf('/gem') === 0) return 'gem';
     return '';

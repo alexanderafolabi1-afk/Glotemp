@@ -99,9 +99,73 @@
     document.documentElement.lang = 'en';
   }
 
+
+  // Partner / sponsorship pathway on every vertical, city, rankings and
+  // compare surface, so a brand or local venue browsing any city or
+  // vertical can see how to sponsor it. One quiet editorial strip placed
+  // just before the footer; links to /partners/.
+  function partnerContext() {
+    var path = window.location.pathname;
+    var names = { pulse: 'Pulse', tech: 'Tech', finance: 'Finance', work: 'Work', property: 'Property', education: 'Education', sport: 'Sport', entertainment: 'Entertainment', fashion: 'Fashion', food: 'Food', health: 'Health', transport: 'Transport' };
+    var m;
+    if ((m = path.match(/^\/cities\/([^\/]+)\/([a-z]+)\/?$/)) && names[m[2]]) {
+      return { kicker: names[m[2]] + ' vertical', text: 'Run a venue, brand or local business that belongs in this city\u2019s ' + names[m[2]] + ' reading? Sponsor this vertical or this city and be seen by people deciding what to do here.' };
+    }
+    if (/^\/cities\/[^\/]+(\.html)?\/?$/.test(path)) {
+      return { kicker: 'City partner', text: 'Represent a venue, brand, hotel or tourism board in this city? Sponsor this city\u2019s reading across its twelve verticals.' };
+    }
+    if ((m = path.match(/^\/verticals\/([a-z]+)(\.html)?\/?$/)) && names[m[1]]) {
+      return { kicker: names[m[1]] + ' vertical', text: 'Brands and local venues can sponsor the ' + names[m[1]] + ' vertical and appear alongside the cities people compare here.' };
+    }
+    if (/^\/verticals\/?$/.test(path)) {
+      return { kicker: 'Twelve verticals', text: 'Each of the twelve verticals is open to partners. Sponsor the vertical that fits your business, or a city you care about.' };
+    }
+    if (/^\/rankings(\/|$)/.test(path)) {
+      return { kicker: 'Rankings partner', text: 'Brands and local venues can sponsor a vertical ranking or a city on the register and be seen by people comparing where to go.' };
+    }
+    if (/^\/compare(\/|$)/.test(path)) {
+      return { kicker: 'Comparison partner', text: 'Reach people weighing one city against another. Sponsor a city or a vertical and appear where the decision is made.' };
+    }
+    return null;
+  }
+
+  function mountPartnerPathway() {
+    var ctx = partnerContext();
+    if (!ctx || document.getElementById('gt-partner-pathway')) return;
+    var footer = document.querySelector('footer.footer');
+    if (!footer || !footer.parentNode) return;
+    var box = document.createElement('aside');
+    box.id = 'gt-partner-pathway';
+    box.className = 'gt-partner-pathway';
+    box.setAttribute('aria-label', 'Partner with Glo-Temp');
+    var kicker = document.createElement('p');
+    kicker.className = 'gt-partner-pathway-kicker';
+    kicker.textContent = 'Glo-Temp Partners \u00b7 ' + ctx.kicker;
+    var text = document.createElement('p');
+    text.className = 'gt-partner-pathway-text';
+    text.textContent = ctx.text;
+    var links = document.createElement('p');
+    links.className = 'gt-partner-pathway-links';
+    var a = document.createElement('a');
+    a.href = '/partners/';
+    a.className = 'gt-partner-pathway-btn';
+    a.textContent = 'Partner or sponsor \u2192';
+    var b = document.createElement('a');
+    b.href = '/suggest-city/';
+    b.className = 'gt-partner-pathway-link';
+    b.textContent = 'Add your city \u2192';
+    links.appendChild(a);
+    links.appendChild(b);
+    box.appendChild(kicker);
+    box.appendChild(text);
+    box.appendChild(links);
+    footer.parentNode.insertBefore(box, footer);
+  }
+
   function mountAll() {
     mount();
     mountPartnerLink();
+    mountPartnerPathway();
     mountLegalLinks();
     tidyLanguageSwitch();
   }

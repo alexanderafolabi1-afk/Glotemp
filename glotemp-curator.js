@@ -1,6 +1,6 @@
-// Glotemp Curator Layer — Editorial Niche & Provenance Upgrades
+// Glo-Temp Curator Layer — Editorial Niche & Provenance Upgrades
 // 1. Homepage 12-Vertical Curator's Desk (#curator-vertical-desk)
-// 2. City Page Glotemp Editorial · City Character & Provenance Dossier
+// 2. City Page Glo-Temp Editorial · City Character & Provenance Dossier
 // Strictly grounded in real CITIES_DATA, GlotempVerticalSignature,
 // GlotempFoodSignature, and CITY_TRIVIA. Zero fabricated readings.
 (function () {
@@ -183,7 +183,7 @@
               '<p class="gt-vdesk-sub">' + esc(c.country) + (lt ? ' · ' + esc(lt) + ' local' : '') + '</p>' +
               '<p class="gt-vdesk-note">' + esc(note) + '</p>' +
               '<div class="gt-vdesk-foot">' +
-                '<span class="gt-vdesk-label">Glotemp Editorial</span>' +
+                '<span class="gt-vdesk-label">Glo-Temp Editorial</span>' +
                 '<a class="gt-editorial-link" href="' + vertUrl + '">' + esc(vObj.label) + ' lens &rarr;</a>' +
               '</div>' +
             '</div>' +
@@ -194,12 +194,12 @@
       root.innerHTML =
         '<div class="gt-curator-header">' +
           '<div>' +
-            '<p class="gt-curator-kicker">Glotemp Editorial · Twelve Lenses</p>' +
+            '<p class="gt-curator-kicker">Glo-Temp Editorial · Twelve Lenses</p>' +
             '<h2>Decide by what matters to you</h2>' +
           '</div>' +
           '<span class="gt-curator-meta">300+ cities · 12 verticals</span>' +
         '</div>' +
-        '<p class="gt-curator-lead">A single mood score never tells you whether a city fits a work sprint, a food trip, or a move. Pick one of Glotemp&rsquo;s twelve curated lenses to inspect real cities side by side.</p>' +
+        '<p class="gt-curator-lead">A single mood score never tells you whether a city fits a work sprint, a food trip, or a move. Pick one of Glo-Temp&rsquo;s twelve curated lenses to inspect real cities side by side.</p>' +
         '<div class="gt-vtabs" role="tablist" aria-label="Choose a vertical lens">' + tabsHtml + '</div>' +
         '<div class="gt-vdesk-intro">' +
           '<p class="gt-vdesk-desc"><strong>' + esc(vObj.label) + ':</strong> ' + esc(vObj.desc) + '</p>' +
@@ -210,7 +210,7 @@
         '</div>' +
         '<div class="gt-vdesk-grid">' + cardsHtml + '</div>' +
         '<div class="gt-provenance-bar">' +
-          '<p class="gt-provenance-copy"><strong>Curated Reading Provenance:</strong> Glotemp combines a versioned 12-vertical method, live Open-Meteo conditions, and curated city notes &mdash; never an empty crowd-vote average.</p>' +
+          '<p class="gt-provenance-copy"><strong>Curated Reading Provenance:</strong> Glo-Temp combines a versioned 12-vertical method, live Open-Meteo conditions, and curated city notes.</p>' +
           '<div class="gt-provenance-links">' +
             '<a class="gt-editorial-link" href="/compare/">Compare any two cities &rarr;</a>' +
             '<a class="gt-editorial-link" href="/rankings/">All 12 rankings &rarr;</a>' +
@@ -279,7 +279,7 @@
     var band = getBandInfo(city.mood);
     var factsHtml = facts.length
       ? '<ul class="gt-dossier-facts">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'
-      : '<p class="gt-vdesk-note">' + esc(city.name) + ' is read on Glotemp&rsquo;s 12-vertical register alongside 300+ global cities.</p>';
+      : '<p class="gt-vdesk-note">' + esc(city.name) + ' is read on Glo-Temp&rsquo;s 12-vertical register alongside 300+ global cities.</p>';
 
     var comparePills = peers.map(function (p) {
       return '<a class="gt-editorial-btn" href="' + compareHref(city.slug, p.slug) + '">' + esc(city.name) + ' vs ' + esc(p.name) + ' &rarr;</a>';
@@ -288,14 +288,14 @@
     var section = document.createElement('section');
     section.id = 'gt-curator-dossier';
     section.className = 'glass-card gt-curator-dossier';
-    section.setAttribute('aria-label', 'Glotemp Editorial character and provenance');
+    section.setAttribute('aria-label', 'Glo-Temp Editorial character and provenance');
     section.innerHTML =
       '<div class="gt-curator-header">' +
         '<div>' +
-          '<p class="gt-curator-kicker">Glotemp Editorial · Curated Character</p>' +
+          '<p class="gt-curator-kicker">Glo-Temp Editorial · Curated Character</p>' +
           '<h2>What gives ' + esc(city.name) + ' its pulse</h2>' +
         '</div>' +
-        '<span class="gt-curator-meta">Editorial note · not a crowd poll</span>' +
+        '<span class="gt-curator-meta">Editorial note · curated reading</span>' +
       '</div>' +
       '<div class="gt-dossier-grid">' +
         '<div class="gt-dossier-block">' +
@@ -318,7 +318,7 @@
         '<div class="gt-dossier-compare-pills">' + comparePills + '<a class="gt-editorial-link" href="/compare/?a=' + esc(city.slug) + '">Pick any city &rarr;</a></div>' +
       '</div>' +
       '<div class="gt-provenance-bar">' +
-        '<p class="gt-provenance-copy"><strong>Reading Provenance:</strong> Curated by Glotemp across 12 verticals with live Open-Meteo conditions and public signals.</p>' +
+        '<p class="gt-provenance-copy"><strong>Reading Provenance:</strong> Curated by Glo-Temp across 12 verticals with live Open-Meteo conditions and public signals.</p>' +
         '<div class="gt-provenance-links">' +
           '<a class="gt-editorial-link" href="/methodology/">How a reading is made &rarr;</a>' +
           '<a class="gt-editorial-link" href="/rankings/">All 12 rankings &rarr;</a>' +

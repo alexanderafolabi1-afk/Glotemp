@@ -12007,3 +12007,206 @@ a:active:not(.btn-neon):not(.nav-logo):not([class*="chip"]) {
   .city-header-grid { position: static; }
 }
 .city-live-badge { margin-right: 0.5rem; }
+
+/* ===== LIGHT EDITORIAL GROUND (sitewide) =====
+   Warm paper ground instead of the dark obsidian room. Text that sits
+   directly on the ground turns to dark ink; photographic heroes and
+   dark panels keep their own light text below. */
+:root {
+  --paper: #F6F1E8;
+  --paper-ink: #1E1A16;
+  --paper-ink-soft: #5B5147;
+  --paper-line: rgba(120, 96, 60, 0.28);
+}
+body {
+  background-color: var(--paper) !important;
+  color: var(--paper-ink);
+}
+body::before {
+  background-color: var(--paper) !important;
+  background-image: none !important;
+  filter: none !important;
+  animation: none !important;
+}
+body::after {
+  background: transparent !important;
+}
+body { animation: none; }
+
+/* Light ground: the ivory/sand text palette was tuned for a dark room.
+   Re-point it to dark ink so text on the paper ground is readable.
+   Surfaces that stay dark (hero photo, menus, banners, dark buttons)
+   restore the original light palette below. */
+:root {
+  --bone: #1E1A16;
+  --ivory: #1E1A16;
+  --ash: #5A5046;
+  --sand: #5A5046;
+  --band-equilibrium: #6B5A3E;
+}
+.navbar {
+  background: rgba(246, 241, 232, 0.94) !important;
+  border-bottom: 1px solid rgba(120, 96, 60, 0.28);
+}
+.nav-links a, .nav-links button, .nav-account-btn, .nav-tagline, .logo-text {
+  color: #2A241E !important;
+}
+
+/* Dark surfaces keep light text */
+.hero-instrument-section,
+.nav-panel,
+.nav-account-menu,
+.lang-modal,
+.welcome-intro-overlay,
+#cookie-consent-banner,
+.gt-modal-backdrop,
+.gt-mini-btn--primary,
+.gt-vtab.is-active,
+.gt-editorial-btn--dark,
+.card-placeholder,
+.img-slot {
+  --bone: #F0E0C8;
+  --ivory: #F0E0C8;
+  --ash: #C9B79C;
+  --sand: #C9B79C;
+  --band-equilibrium: #F0E0C8;
+  color: #F0E0C8;
+}
+.nav-panel, .nav-account-menu { background: #1E1A16 !important; }
+.nav-panel a, .nav-panel button, .nav-account-menu a, .nav-account-menu button { color: #F0E0C8; }
+
+/* Partner / sponsorship pathway strip (mounted by footer-social.js) */
+.gt-partner-pathway {
+  max-width: 1100px;
+  margin: 2.5rem auto 0;
+  padding: 1.4rem 1.6rem;
+  background: #FBF8F2;
+  border: 1px solid #E3DACA;
+  border-radius: 4px;
+  color: #1E1A16;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 1.5rem;
+  align-items: center;
+}
+.gt-partner-pathway-kicker {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: #6B5A3E;
+}
+.gt-partner-pathway-text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #2A241E;
+  max-width: 70ch;
+}
+.gt-partner-pathway-links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+.gt-partner-pathway-btn {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  background: #1E1A16;
+  color: #F7F3EC !important;
+  text-decoration: none;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.gt-partner-pathway-link {
+  color: #5A4630 !important;
+  text-decoration: underline;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .gt-partner-pathway { grid-template-columns: 1fr; margin-left: 0.75rem; margin-right: 0.75rem; }
+  .gt-partner-pathway-links { justify-content: flex-start; }
+}
+
+/* Add your city section */
+.gt-add-city-steps { margin: 1rem 0 1.25rem; padding-left: 1.3rem; color: #2A241E; }
+.gt-add-city-steps li { margin: 0.45rem 0; line-height: 1.55; }
+.gt-add-city-perks { margin: 0.5rem 0 1.25rem; padding: 1rem 1.2rem; background: #FBF8F2; border: 1px solid #E3DACA; border-radius: 4px; }
+.gt-add-city-perks ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.gt-add-city-perks li { margin: 0.4rem 0; line-height: 1.55; color: #2A241E; }
+.gt-add-city-explainer h2 { margin: 0.4rem 0 0.6rem; }
+.gt-add-city-explainer a { color: #5A4630; }
+
+/* Accent colours that were tuned for the dark room: deepen them on paper */
+[style*="#F5A25A"], [style*="#f5a25a"] { color: #8A4B12 !important; }
+.city-header-photo-credit { color: rgba(255, 255, 255, 0.92) !important; }
+
+/* Photo scrims that used to fade into the dark ground now fade into
+   light paper, so the dark ink text over them stays readable. */
+@media (max-width: 899px) {
+  .city-header-photo::after {
+    background:
+      linear-gradient(180deg, rgba(246, 241, 232, 0.78) 0%, rgba(246, 241, 232, 0.88) 50%, rgba(246, 241, 232, 0.97) 100%) !important;
+  }
+  .city-header .city-header-photo-credit { color: #3A322A !important; }
+}
+.showcase-photo::after {
+  background: linear-gradient(180deg, rgba(246, 241, 232, 0.80) 0%, rgba(246, 241, 232, 0.88) 50%, rgba(246, 241, 232, 0.96) 100%) !important;
+}
+.showcase-photo-credit { color: rgba(40, 34, 28, 0.8) !important; }
+.showcase-act, .showcase-draw-btn {
+  background: rgba(30, 26, 22, 0.9) !important;
+  --ivory: #F0E0C8;
+  --sand: #E6D8C2;
+  --bone: #F0E0C8;
+  color: #F0E0C8 !important;
+}
+.showcase-act .showcase-act-label, .showcase-draw-btn kbd { color: #E6D8C2 !important; }
+
+/* Pale band colours are set inline from JS (equilibrium ivory, low cyan,
+   restrained blue). Deepen them so scores stay legible on paper. */
+[style*="#F0E0C8" i], [style*="rgb(240, 224, 200)"] { color: #5A4630 !important; }
+[style*="#4FD8E8" i] { color: #0E6E7C !important; }
+[style*="#6BA8F5" i] { color: #2456A0 !important; }
+[style*="#C86BE0" i] { color: #7A2E92 !important; }
+
+/* Dark instrument panels keep their light text. */
+.live-blog-home-card, .elsewhere-panel, .vertical-body, .instrument-panel {
+  --bone: #F0E0C8;
+  --ivory: #F0E0C8;
+  --ash: #D8C8B0;
+  --sand: #D8C8B0;
+  --band-equilibrium: #F0E0C8;
+  color: #F0E0C8;
+}
+.live-blog-home-card [style*="#F0E0C8" i] { color: #F0E0C8 !important; }
+
+/* Cards and panels whose own background is a dark photograph or dark
+   wash keep the light text palette, whatever the page ground is. */
+.city-sell-card,
+.pulse-gravity-item,
+.ranking-item,
+.live-blog-home-card,
+.elsewhere-panel-photo,
+.vertical-section[open] > .vertical-body,
+.checkin-journey,
+.spotlight-card {
+  --bone: #F0E0C8;
+  --ivory: #F0E0C8;
+  --ash: #D8C8B0;
+  --sand: #D8C8B0;
+  --band-equilibrium: #F0E0C8;
+  color: #F0E0C8;
+}
+.city-sell-card *, .pulse-gravity-item *, .ranking-item *, .live-blog-home-card *, .elsewhere-panel-photo *, .vertical-section[open] > .vertical-body * {
+  --bone: #F0E0C8;
+  --ivory: #F0E0C8;
+  --sand: #D8C8B0;
+  --ash: #D8C8B0;
+}
+.city-sell-card [style*="#F0E0C8" i], .pulse-gravity-item [style*="#F0E0C8" i], .ranking-item [style*="#F0E0C8" i], .elsewhere-panel-photo [style*="#F0E0C8" i], .vertical-body [style*="#F0E0C8" i] { color: #F0E0C8 !important; }
