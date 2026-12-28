@@ -24,51 +24,22 @@ jobs:
         run: |
           set -euo pipefail
           echo "=== CRON JOBS ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
-            select jobid, jobname, schedule, active, left(command, 120) as cmd
-            from cron.job
-            order by jobname;
-          " || true
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select jobid, jobname, schedule, active, left(command, 120) as cmd from cron.job order by jobname;" || true
 
           echo "=== RECENT CRON RUN FAILURES (last 30) ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
-            select j.jobname, d.status, d.start_time, left(d.return_message, 180) as msg
-            from cron.job_run_details d
-            left join cron.job j on j.jobid = d.jobid
-            where d.status <> 'succeeded'
-            order by d.start_time desc
-            limit 30;
-          " || true
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select j.jobname, d.status, d.start_time, left(d.return_message, 180) as msg from cron.job_run_details d left join cron.job j on j.jobid = d.jobid where d.status <> 'succeeded' order by d.start_time desc limit 30;" || true
 
           echo "=== RECENT CRON RUNS (last 20 overall) ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
-            select j.jobname, d.status, d.start_time, left(d.return_message, 120) as msg
-            from cron.job_run_details d
-            left join cron.job j on j.jobid = d.jobid
-            order by d.start_time desc
-            limit 20;
-          " || true
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select j.jobname, d.status, d.start_time, left(d.return_message, 120) as msg from cron.job_run_details d left join cron.job j on j.jobid = d.jobid order by d.start_time desc limit 20;" || true
 
           echo "=== RECENT PG_NET HTTP RESPONSES (last 30) ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
-            select id, status_code, timed_out, left(error_msg, 120) as err, left(content, 160) as body, created
-            from net._http_response
-            order by created desc
-            limit 30;
-          " || true
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select id, status_code, timed_out, left(error_msg, 120) as err, left(content, 160) as body, created from net._http_response order by created desc limit 30;" || true
 
           echo "=== VAULT SECRET NAMES (names only, no values) ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
-            select name, created_at, updated_at from vault.secrets order by name;
-          " || true
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select name, created_at, updated_at from vault.secrets order by name;" || true
 
           echo "=== LATEST READINGS BY VERTICAL AND SOURCE ==="
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
-            select vertical, source, count(*) as rows, max(fetched_at) as latest
-            from readings
-            group by vertical, source
-            order by latest desc nulls last;
-          " || true
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "select vertical, source, count(*) as rows, max(fetched_at) as latest from readings group by vertical, source order by latest desc nulls last;" || true
 
       - name: Apply missing tables, columns, policies, and RPCs idempotently
         env:
@@ -82,10 +53,7 @@ jobs:
 
           echo "--- 2. partner offers, offer_unlocks, partner_leads & RPCs ---"
           supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f supabase/migrations/20260825000000_partner_offers.sql
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
-            grant insert on partner_leads to anon, authenticated;
-            grant select, update on partner_leads to authenticated;
-          "
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "grant insert on partner_leads to anon, authenticated; grant select, update on partner_leads to authenticated;"
 
           echo "--- 3. admin_push_subscriptions & admin_notification_log ---"
           supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f supabase/migrations/20260823120100_admin_push_notifications_schema.sql
@@ -94,54 +62,55 @@ jobs:
           supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f supabase/migrations/20260829170000_city_news_scope_and_72h.sql
 
           echo "--- 5. city_pulse_cache, reporters, city_comments (read-only for public; service_role writes) ---"
-          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
-            create table if not exists reporters (
-              id uuid primary key default gen_random_uuid(),
-              email text unique,
-              name text,
-              total_stars int default 0,
-              current_rank text default 'Observer',
-              created_at timestamptz default now(),
-              updated_at timestamptz default now()
-            );
-            alter table reporters enable row level security;
-            drop policy if exists "reporters_select" on reporters;
-            create policy "reporters_select" on reporters for select using (true);
-            grant select on reporters to anon, authenticated;
+          cat <<'SQL' > /tmp/legacy_tables.sql
+          create table if not exists reporters (
+            id uuid primary key default gen_random_uuid(),
+            email text unique,
+            name text,
+            total_stars int default 0,
+            current_rank text default 'Observer',
+            created_at timestamptz default now(),
+            updated_at timestamptz default now()
+          );
+          alter table reporters enable row level security;
+          drop policy if exists "reporters_select" on reporters;
+          create policy "reporters_select" on reporters for select using (true);
+          grant select on reporters to anon, authenticated;
 
-            create table if not exists city_comments (
-              id uuid primary key default gen_random_uuid(),
-              city text not null,
-              city_slug text,
-              reporter_id uuid references reporters(id) on delete set null,
-              comment text not null,
-              sentiment text,
-              scene text,
-              created_at timestamptz default now()
-            );
-            create index if not exists idx_city_comments_city_created_at on city_comments(city, created_at desc);
-            alter table city_comments enable row level security;
-            drop policy if exists "city_comments_select" on city_comments;
-            create policy "city_comments_select" on city_comments for select using (true);
-            grant select on city_comments to anon, authenticated;
+          create table if not exists city_comments (
+            id uuid primary key default gen_random_uuid(),
+            city text not null,
+            city_slug text,
+            reporter_id uuid references reporters(id) on delete set null,
+            comment text not null,
+            sentiment text,
+            scene text,
+            created_at timestamptz default now()
+          );
+          create index if not exists idx_city_comments_city_created_at on city_comments(city, created_at desc);
+          alter table city_comments enable row level security;
+          drop policy if exists "city_comments_select" on city_comments;
+          create policy "city_comments_select" on city_comments for select using (true);
+          grant select on city_comments to anon, authenticated;
 
-            create table if not exists city_pulse_cache (
-              city text primary key,
-              mood_score float default 7.0,
-              comment_count int default 0,
-              sentiment_distribution jsonb default '{"positive":0,"neutral":0,"negative":0}',
-              top_scenes jsonb default '{}',
-              last_aggregated timestamptz default now(),
-              updated_at timestamptz default now()
-            );
-            create index if not exists idx_city_pulse_cache_updated_at on city_pulse_cache(updated_at);
-            alter table city_pulse_cache enable row level security;
-            drop policy if exists "city_pulse_cache_select" on city_pulse_cache;
-            create policy "city_pulse_cache_select" on city_pulse_cache for select using (true);
-            grant select on city_pulse_cache to anon, authenticated;
+          create table if not exists city_pulse_cache (
+            city text primary key,
+            mood_score float default 7.0,
+            comment_count int default 0,
+            sentiment_distribution jsonb default '{"positive":0,"neutral":0,"negative":0}',
+            top_scenes jsonb default '{}',
+            last_aggregated timestamptz default now(),
+            updated_at timestamptz default now()
+          );
+          create index if not exists idx_city_pulse_cache_updated_at on city_pulse_cache(updated_at);
+          alter table city_pulse_cache enable row level security;
+          drop policy if exists "city_pulse_cache_select" on city_pulse_cache;
+          create policy "city_pulse_cache_select" on city_pulse_cache for select using (true);
+          grant select on city_pulse_cache to anon, authenticated;
 
-            notify pgrst, 'reload schema';
-          "
+          notify pgrst, 'reload schema';
+          SQL
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f /tmp/legacy_tables.sql
 
       - name: Verify restored REST endpoints
         run: |
@@ -151,8 +120,8 @@ jobs:
           URL="https://hnysztednzqfzbmiqqgl.supabase.co"
           for ep in "tonight_readings?limit=1" "offers?limit=1" "offer_unlocks?limit=1" "partner_leads?limit=1" "admin_push_subscriptions?limit=1" "admin_notification_log?limit=1" "city_pulse_cache?limit=1" "reporters?limit=1" "city_comments?limit=1" "city_news?select=scope&limit=1"; do
             code="$(curl -sS -o /tmp/v.txt -w '%{http_code}' "$URL/rest/v1/$ep" -H "apikey: $KEY")"
-            echo "$ep -> $code ($(head -c 100 /tmp/v.txt | tr '
-' ' '))"
+            body="$(head -c 100 /tmp/v.txt | tr '\n' ' ')"
+            echo "$ep -> $code ($body)"
             if [ "$code" = "404" ] || [ "$code" = "400" ]; then
               exit 1
             fi
