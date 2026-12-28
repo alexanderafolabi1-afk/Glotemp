@@ -101,6 +101,7 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 25_000);
     let resp: Response | null = null;
+    let usedMirror = "";
     const failures: string[] = [];
     try {
       for (const mirror of OVERPASS_MIRRORS) {
@@ -114,7 +115,7 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
             body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
             signal: ctl.signal,
           });
-          if (r.ok) { resp = r; break; }
+          if (r.ok) { resp = r; usedMirror = mirror; break; }
           failures.push(mirror + " http " + r.status);
           await r.body?.cancel();
         } catch (e) {
@@ -143,8 +144,8 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
     MODES.forEach((mode, i) => {
       counts[mode] = parseInt(countEls[i].tags?.total ?? "0", 10) || 0;
     });
-    if (MODES.every((m) => counts[m] === 0)) { lastVenueError = "all zero"; return null; }
-    lastVenueError = "ok " + JSON.stringify(counts);
+    if (MODES.every((m) => counts[m] === 0)) { lastVenueError = "all zero from " + usedMirror; return null; }
+    lastVenueError = "ok from " + usedMirror + " " + JSON.stringify(counts);
     return counts;
   } catch (e) {
     lastVenueError = "exception: " + String(e).slice(0, 200);
