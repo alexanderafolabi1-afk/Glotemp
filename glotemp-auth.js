@@ -531,13 +531,13 @@
     modalEl.id = 'gt-auth-overlay';
     modalEl.setAttribute('role', 'dialog');
     modalEl.setAttribute('aria-modal', 'true');
-    modalEl.setAttribute('aria-label', 'Sign in to Glotemp');
+    modalEl.setAttribute('aria-label', 'Sign in to Glo-Temp');
     modalEl.hidden = true;
     modalEl.innerHTML = `
       <div class="gt-auth-modal" role="document">
         <button class="gt-auth-close" type="button" aria-label="Close sign in">&#10005;</button>
         <div data-step="signin">
-          <p class="eyebrow">Glotemp</p>
+          <p class="eyebrow">Glo-Temp</p>
           <h2 class="gt-auth-title">Sign in to add your signal</h2>
           <p class="gt-auth-copy" id="gt-auth-reason">Browsing stays anonymous. Signing in is only needed to add a reading, comment, or follow a city.</p>
           <form class="gt-auth-email-form" id="gt-auth-email-form">

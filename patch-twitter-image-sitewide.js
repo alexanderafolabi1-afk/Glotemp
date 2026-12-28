@@ -110,7 +110,7 @@ for (const full of files) {
     if (NEEDS_FULL_BLOCK.has(rel)) {
       const titleMatch = html.match(/<title>([^<]*)<\/title>/);
       const descMatch = html.match(/<meta name="description" content="([^"]*)"\s*\/?>/);
-      const title = titleMatch ? titleMatch[1] : 'Glotemp';
+      const title = titleMatch ? titleMatch[1] : 'Glo-Temp';
       const desc = descMatch ? descMatch[1] : '';
       const url = `https://glo-temp.com/${rel.replace(/index\.html$/, '').replace(/\/$/, '')}`;
       const block =

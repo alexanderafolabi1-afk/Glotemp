@@ -231,8 +231,8 @@
   // ---------- examples panel ----------
   function examplesHTML() {
     return `
-      <div class="checkin-examples" aria-label="Example notes, Glotemp editorial">
-        <p class="checkin-examples-eyebrow">Example notes <span class="gt-editorial-label">Glotemp editorial</span></p>
+      <div class="checkin-examples" aria-label="Example notes, Glo-Temp editorial">
+        <p class="checkin-examples-eyebrow">Example notes <span class="gt-editorial-label">Glo-Temp editorial</span></p>
         <div class="checkin-examples-grid">
           ${EXAMPLES.map(ex => `
             <div class="checkin-example">
@@ -457,7 +457,7 @@
       </div>
       <div class="checkin-list-wrap" id="checkin-list-wrap" hidden>
         <h3 class="checkin-heading">Recent check-ins</h3>
-        <p class="gt-editorial-legend" id="checkin-editorial-legend" hidden>Notes marked <span class="gt-editorial-label">Glotemp editorial</span> are written by Glotemp, not by visitors.</p>
+        <p class="gt-editorial-legend" id="checkin-editorial-legend" hidden>Notes marked <span class="gt-editorial-label">Glo-Temp editorial</span> are written by Glo-Temp, not by visitors.</p>
         <div class="checkin-list" id="checkin-list"></div>
         <div class="checkin-more-row"><button class="pagination-btn" type="button" id="checkin-more" hidden>Load more</button></div>
       </div>`;
@@ -803,7 +803,7 @@
   // ---------- check-ins list ----------
   function checkinHTML(row) {
     const editorial = row.is_synthetic === true;
-    const name = editorial ? 'Glotemp editorial' : (row.is_anonymous ? 'Anonymous' : ((row.profiles && row.profiles.display_name) || 'Anonymous'));
+    const name = editorial ? 'Glo-Temp editorial' : (row.is_anonymous ? 'Anonymous' : ((row.profiles && row.profiles.display_name) || 'Anonymous'));
     const mood = MOOD_BY_KEY[row.mood];
     // No reporter badge on an anonymous post -- the whole point of posting
     // anonymously is that nothing here identifies the account, and a tier

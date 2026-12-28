@@ -23,7 +23,7 @@ values
 
   (32, 1, '09:00', 'instagram', 'Single image', 'City pride', 'Osaka''s nicknamed "Japan''s Kitchen" — and Osaka Castle''s current structure is a 1931 rebuild with elevators quietly tucked inside. Old bones, new conveniences. If this is home, you already knew both. #glotemp #Osaka', 'Osaka Castle skyline'),
   (32, 2, '14:00', 'instagram', 'Carousel', 'Vertical: Food', 'Street food is a live signal, not a guidebook page — takoyaki stalls tell you more about a neighbourhood''s mood tonight than any review ever could. Swipe to see how our Food read captures that. →', null),
-  (32, 3, '19:00', 'instagram', 'Single image', 'Collab-open', 'Glo-temp.com is open for the right partnerships — tourism boards, hospitality brands, anyone who wants their city read honestly. Partner with this instrument: marketing@glo-temp.com. 🤝', null),
+  (32, 3, '19:00', 'instagram', 'Single image', 'Collab-open', 'Glo-Temp.com is open for the right partnerships — tourism boards, hospitality brands, anyone who wants their city read honestly. Partner with this instrument: marketing@glo-temp.com. 🤝', null),
 
   (33, 1, '09:00', 'instagram', 'Single image', 'City pride', 'Lisbon is often said to be older than Rome — a history that may stretch back over 3,000 years. Its yellow trams still climb some of Europe''s steepest streets like it''s nothing. If this is home, uphill is just Tuesday. #glotemp #Lisbon', 'Lisbon skyline trams'),
   (33, 2, '14:00', 'instagram', 'Single image', 'Tier/Stars', 'Referral stars aren''t a leaderboard flex — they''re a quiet record of who actually showed up. Invite someone, check in consistently, watch your own total grow. glo-temp.com ⭐', null),

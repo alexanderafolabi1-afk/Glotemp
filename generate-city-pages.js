@@ -141,13 +141,13 @@ const MOOD_BANDS = [
 const moodBand = (mood) => MOOD_BANDS.find((b) => mood >= b.min).band;
 
 function generateCityPage(city) {
-  const title = `${city.name} | Glotemp`;
+  const title = `${city.name} | Glo-Temp`;
   const desc = `Live profile of ${city.name} across all 12 dimensions. Real-time data on mood, opportunities, economy, and city vitality.`;
   const ogDesc = `How this city feels right now.`;
   const canonical = `https://glo-temp.com/cities/${city.slug}`;
   // The share card's own title -- city, band and score, the same three
   // values the card image itself carries. Kept separate from <title>,
-  // which stays "<City> | Glotemp" for search results and browser tabs.
+  // which stays "<City> | Glo-Temp" for search results and browser tabs.
   const cardTitle = `${city.name} · ${moodBand(city.mood)} — ${city.mood} / 10`;
   // Share image: this city's own photograph when one is stored under
   // /city-media/<slug>/ (266 of them are), since a real photo of the
@@ -569,11 +569,11 @@ function generateCityPage(city) {
         const cityRec = window.CITIES_DATA.find(c => c.slug === '${city.slug}');
         const band = cityRec ? GlotempCore.moodToBand(cityRec.mood) : null;
         const text = cityRec && band
-          ? \`\${cityRec.name} is reading \${band.band} right now (\${cityRec.mood.toFixed(1)}/10) on Glotemp.\`
-          : 'Check out this city on Glotemp.';
+          ? \`\${cityRec.name} is reading \${band.band} right now (\${cityRec.mood.toFixed(1)}/10) on Glo-Temp.\`
+          : 'Check out this city on Glo-Temp.';
         const url = window.location.href;
         if (navigator.share) {
-          try { await navigator.share({ title: 'Glotemp', text, url }); } catch (e) { /* user cancelled */ }
+          try { await navigator.share({ title: 'Glo-Temp', text, url }); } catch (e) { /* user cancelled */ }
         } else if (navigator.clipboard) {
           await navigator.clipboard.writeText(\`\${text} \${url}\`);
           const original = btn.textContent;

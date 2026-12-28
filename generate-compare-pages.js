@@ -41,7 +41,7 @@ function pageHTML(a, b) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06060A" />
   <meta name="description" content="${title}, head to head: live mood, coverage and per-vertical readings compared side by side.">
-  <meta property="og:title" content="${title} - Glotemp" />
+  <meta property="og:title" content="${title} - Glo-Temp" />
   <meta property="og:description" content="${title}, head to head: live mood, coverage and per-vertical readings compared side by side." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glo-temp.com/compare/${slug}/" />
@@ -59,7 +59,7 @@ function pageHTML(a, b) {
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-  <title>${title} - Glotemp</title>
+  <title>${title} - Glo-Temp</title>
 
   <script type="application/ld+json">
   {

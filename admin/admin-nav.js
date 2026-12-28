@@ -53,12 +53,12 @@
         '<button id="adm-nav-toggle" class="adm-nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="adm-nav-panel">' +
           '<span></span><span></span><span></span>' +
         '</button>' +
-        '<a href="/admin/" class="adm-nav-brand" aria-label="Glotemp Admin, overview">' +
+        '<a href="/admin/" class="adm-nav-brand" aria-label="Glo-Temp Admin, overview">' +
           '<img src="/assets/logo.png" alt="" class="adm-nav-logo">' +
           '<span class="adm-nav-wordmark">Admin</span>' +
         '</a>' +
       '</div>' +
-      '<a class="adm-back" href="/">Glotemp &#8599;</a>';
+      '<a class="adm-back" href="/">Glo-Temp &#8599;</a>';
 
     buildPanel(active);
     wireToggle();
@@ -79,13 +79,13 @@
       '<div class="adm-nav-panel-inner">' +
         '<div class="adm-nav-panel-head">' +
           '<img src="/assets/logo.png" alt="" class="adm-nav-logo">' +
-          '<span class="adm-nav-wordmark">Glotemp Admin</span>' +
+          '<span class="adm-nav-wordmark">Glo-Temp Admin</span>' +
           '<button id="adm-nav-close" class="adm-nav-close" aria-label="Close navigation">&#10005;</button>' +
         '</div>' +
         '<nav class="adm-nav-panel-links" aria-label="Admin pages">\n        ' +
           linksHTML(active) +
         '\n      </nav>' +
-        '<a class="adm-nav-panel-exit" href="/">Back to Glotemp &#8599;</a>' +
+        '<a class="adm-nav-panel-exit" href="/">Back to Glo-Temp &#8599;</a>' +
       '</div>';
   }
 

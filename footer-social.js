@@ -43,7 +43,7 @@
     var row = document.createElement('p');
     row.className = 'footer-social';
     row.innerHTML = LINKS.map(function (l) {
-      return '<a class="footer-social-link" href="' + esc(l.url) + '" target="_blank" rel="noopener" aria-label="Glotemp on ' + esc(l.name) + '">' + l.svg + '</a>';
+      return '<a class="footer-social-link" href="' + esc(l.url) + '" target="_blank" rel="noopener" aria-label="Glo-Temp on ' + esc(l.name) + '">' + l.svg + '</a>';
     }).join('');
 
     // Both footer patterns end in a .footer-lang-row paragraph -- placing
@@ -65,7 +65,7 @@
 
     var p = document.createElement('p');
     p.className = 'small-print footer-partner-row';
-    p.innerHTML = '<a href="mailto:marketing@glo-temp.com?subject=Partnering%20with%20Glotemp" class="contact-link footer-partner-link">Partner with this instrument</a>';
+    p.innerHTML = '<a href="mailto:marketing@glo-temp.com?subject=Partnering%20with%20Glo-Temp" class="contact-link footer-partner-link">Partner with this instrument</a>';
 
     var langRow = footer.querySelector('.footer-lang-row');
     if (langRow) footer.insertBefore(p, langRow);

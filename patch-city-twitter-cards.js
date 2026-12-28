@@ -35,7 +35,7 @@ for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith('.html') && !f.s
 
   const titleMatch = html.match(/<meta property="og:title" content="([^"]*)">/);
   const descMatch = html.match(/<meta property="og:description" content="([^"]*)">/);
-  const title = titleMatch ? titleMatch[1] : `${slug} | Glotemp`;
+  const title = titleMatch ? titleMatch[1] : `${slug} | Glo-Temp`;
   const desc = descMatch ? descMatch[1] : '';
 
   // 1. og:image -> the rasterized PNG, not the SVG

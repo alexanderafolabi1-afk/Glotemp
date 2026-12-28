@@ -90,7 +90,7 @@
       (state === 'error' ? ' glotemp-badge--error' : '');
 
     if (state === 'error') {
-      el.innerHTML = '<span class="glotemp-badge__text"><span class="glotemp-badge__city">Glotemp</span>' +
+      el.innerHTML = '<span class="glotemp-badge__text"><span class="glotemp-badge__city">Glo-Temp</span>' +
         '<span class="glotemp-badge__reading">reading unavailable</span></span>';
       return;
     }
@@ -107,7 +107,7 @@
       '<span class="glotemp-badge__text">' +
         '<span class="glotemp-badge__city">' + esc(data.name) + '</span>' +
         '<span class="glotemp-badge__reading" style="color:' + color + ';">' + esc(label) + ' &middot; ' + data.mood.toFixed(1) + '/10</span>' +
-        '<span class="glotemp-badge__mark">Glotemp &middot; live</span>' +
+        '<span class="glotemp-badge__mark">Glo-Temp &middot; live</span>' +
       '</span>';
   }
 

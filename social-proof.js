@@ -107,7 +107,7 @@
     return (
       '<div class="social-proof-reading">' +
         '<p class="social-proof-reading-text">' + esc(o.context) + '</p>' +
-        '<p class="social-proof-reading-city">' + esc(o.cityName) + ' <span class="gt-editorial-label">Glotemp editorial</span></p>' +
+        '<p class="social-proof-reading-city">' + esc(o.cityName) + ' <span class="gt-editorial-label">Glo-Temp editorial</span></p>' +
       '</div>'
     );
   }
@@ -115,7 +115,7 @@
   async function mount() {
     var host = document.getElementById('social-proof-mount');
     if (!host) return;
-    host.setAttribute('aria-label', 'Across the Glotemp register');
+    host.setAttribute('aria-label', 'Across the Glo-Temp register');
 
     var countries = countryCount();
     var readingsList = strongestReadings(3);
@@ -141,7 +141,7 @@
     if (!statsHTML && !readingsHTML) { host.hidden = true; return; }
 
     host.innerHTML =
-      '<p class="eyebrow">Across the Glotemp register</p>' +
+      '<p class="eyebrow">Across the Glo-Temp register</p>' +
       statsHTML +
       readingsHTML;
     host.hidden = false;

@@ -143,7 +143,7 @@ self.addEventListener('push', (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch (e) { /* malformed payload, fall through to defaults */ }
 
-  const title = data.title || 'Glotemp';
+  const title = data.title || 'Glo-Temp';
   const options = {
     body: data.body || '',
     icon: '/assets/icon-192.png',

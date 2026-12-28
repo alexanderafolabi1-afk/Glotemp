@@ -30,8 +30,8 @@ function pageHTML(v) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06060A" />
-  <meta name="description" content="${v.desc} Live league table across every city Glotemp tracks, ranked by ${v.metric.replace(/_/g, ' ')}.">
-  <meta property="og:title" content="${v.label} Rankings - Glotemp" />
+  <meta name="description" content="${v.desc} Live league table across every city Glo-Temp tracks, ranked by ${v.metric.replace(/_/g, ' ')}.">
+  <meta property="og:title" content="${v.label} Rankings - Glo-Temp" />
   <meta property="og:description" content="${v.desc}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glo-temp.com/rankings/${v.slug}/" />
@@ -49,7 +49,7 @@ function pageHTML(v) {
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-  <title>${v.label} Rankings - Glotemp</title>
+  <title>${v.label} Rankings - Glo-Temp</title>
 
   <script type="application/ld+json">
   {

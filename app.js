@@ -43,8 +43,8 @@ const translations = {
     stars: "Stars",
     stars_share: "Those who contribute most share in the city's reward.",
     footer_tagline: "Measuring the world's heartbeat.",
-    about_title: "About Glotemp",
-    about_text: "We measure what cannot be seen on a map - the collective feeling of a city. Glotemp is the world's first real-time mood infrastructure. It turns the silent emotional current of urban life into clear, living intelligence for travellers, businesses and communities. Every reading adds a heartbeat. Every city gains a voice.",
+    about_title: "About Glo-Temp",
+    about_text: "We measure what cannot be seen on a map - the collective feeling of a city. Glo-Temp is the world's first real-time mood infrastructure. It turns the silent emotional current of urban life into clear, living intelligence for travellers, businesses and communities. Every reading adds a heartbeat. Every city gains a voice.",
     invest_title: "Seed Round Open",
     invest_text: "We are building the emotional layer of the internet of cities. A new category of location intelligence is forming - one based on collective human energy rather than static data. Early partners will help define it. Deck available on request.",
     privacy_policy: "Privacy Policy",
@@ -130,7 +130,7 @@ const translations = {
     observatory_moment_title: "A new constellation has formed.",
     observatory_moment_subtitle: "We have reached {milestone} observers. The sky has changed.",
     observatory_moment_claimed: "Badge claimed. Welcome to the wall.",
-    social_caption_prefix: "I claimed the {title} badge on @Glotemp - a quiet record of how cities feel in motion.",
+    social_caption_prefix: "I claimed the {title} badge on Glo-Temp - a quiet record of how cities feel in motion.",
     share_copied: "Caption copied for sharing.",
     automated_traffic_excluded: "Automated traffic excluded",
     select_mood_first: "Select a mood first.",
@@ -239,7 +239,7 @@ const translations = {
     observatory_moment_title: "Se ha formado una nueva constelación.",
     observatory_moment_subtitle: "Hemos alcanzado {milestone} observadores. El cielo ha cambiado.",
     observatory_moment_claimed: "Insignia reclamada. Bienvenido al muro.",
-    social_caption_prefix: "Reclamé la insignia {title} en @Glotemp: un registro sereno de cómo se sienten las ciudades en movimiento.",
+    social_caption_prefix: "Reclamé la insignia {title} en Glo-Temp: un registro sereno de cómo se sienten las ciudades en movimiento.",
     share_copied: "Texto copiado para compartir.",
     automated_traffic_excluded: "Tráfico automatizado excluido",
     select_mood_first: "Selecciona un estado de ánimo primero.",
@@ -346,7 +346,7 @@ const translations = {
     observatory_moment_title: "Une nouvelle constellation s'est formée.",
     observatory_moment_subtitle: "Nous avons atteint {milestone} observateurs. Le ciel a changé.",
     observatory_moment_claimed: "Insigne réclamé. Bienvenue sur le mur.",
-    social_caption_prefix: "J'ai réclamé l'insigne {title} sur @Glotemp - un relevé discret de la manière dont les villes se sentent en mouvement.",
+    social_caption_prefix: "J'ai réclamé l'insigne {title} sur Glo-Temp - un relevé discret de la manière dont les villes se sentent en mouvement.",
     share_copied: "Texte copié pour le partage.",
     automated_traffic_excluded: "Trafic automatisé exclu",
     select_mood_first: "Sélectionnez d'abord une humeur.",
@@ -453,7 +453,7 @@ const translations = {
     observatory_moment_title: "Eine neue Konstellation hat sich gebildet.",
     observatory_moment_subtitle: "Wir haben {milestone} Beobachter erreicht. Der Himmel hat sich verändert.",
     observatory_moment_claimed: "Abzeichen beansprucht. Willkommen an der Wand.",
-    social_caption_prefix: "Ich habe das Abzeichen {title} auf @Glotemp beansprucht - ein leiser Nachweis dafür, wie sich Städte in Bewegung anfühlen.",
+    social_caption_prefix: "Ich habe das Abzeichen {title} auf Glo-Temp beansprucht - ein leiser Nachweis dafür, wie sich Städte in Bewegung anfühlen.",
     share_copied: "Text zum Teilen kopiert.",
     automated_traffic_excluded: "Automatisierter Traffic ausgeschlossen",
     select_mood_first: "Bitte zuerst eine Stimmung wählen.",
@@ -560,7 +560,7 @@ const translations = {
     observatory_moment_title: "Uma nova constelação se formou.",
     observatory_moment_subtitle: "Alcançámos {milestone} observadores. O céu mudou.",
     observatory_moment_claimed: "Insígnia reivindicada. Bem-vindo ao mural.",
-    social_caption_prefix: "Reivindiquei a insígnia {title} no @Glotemp - um registo sereno de como as cidades se sentem em movimento.",
+    social_caption_prefix: "Reivindiquei a insígnia {title} no Glo-Temp - um registo sereno de como as cidades se sentem em movimento.",
     share_copied: "Texto copiado para partilha.",
     automated_traffic_excluded: "Tráfego automatizado excluído",
     select_mood_first: "Selecione primeiro um humor.",
@@ -667,7 +667,7 @@ const translations = {
     observatory_moment_title: "新しい星座が生まれました。",
     observatory_moment_subtitle: "{milestone}人の観測者に到達しました。空の形が変わりました。",
     observatory_moment_claimed: "バッジを受け取りました。ウォールへようこそ。",
-    social_caption_prefix: "@Glotempで{title}バッジを受け取りました。都市が動きの中でどう感じられるかを静かに記録するしるしです。",
+    social_caption_prefix: "Glo-Tempで{title}バッジを受け取りました。都市が動きの中でどう感じられるかを静かに記録するしるしです。",
     share_copied: "共有用の文面をコピーしました。",
     automated_traffic_excluded: "自動トラフィックを除外しました",
     select_mood_first: "先にムードを選んでください。",
@@ -1138,7 +1138,7 @@ function drawBadge(data) {
   context.strokeRect(120, 120, canvas.width - 240, canvas.height - 240);
   context.fillStyle = 'rgba(255,255,255,0.7)';
   context.font = '42px Georgia, serif';
-  context.fillText('Glotemp Observatory', 150, 220);
+  context.fillText('Glo-Temp Observatory', 150, 220);
   context.fillStyle = glow;
   context.font = '88px Georgia, serif';
   context.fillText(data.title, 150, 360, canvas.width - 300);
@@ -1225,11 +1225,11 @@ async function shareBadge() {
   const form = document.getElementById('badge-claim-form');
   const milestone = Number(form?.dataset.milestone || 0);
   const meta = MILESTONE_META[milestone];
-  const title = meta ? t(meta.titleKey) : 'Glotemp observer';
+  const title = meta ? t(meta.titleKey) : 'Glo-Temp observer';
   const text = t('social_caption_prefix').replace('{title}', title);
   if (navigator.share) {
     try {
-      await navigator.share({ title: 'Glotemp Observatory', text, url: window.location.href + '#constellation-wall' });
+      await navigator.share({ title: 'Glo-Temp Observatory', text, url: window.location.href + '#constellation-wall' });
       return;
     } catch (error) {
       if (error?.name && error.name !== 'AbortError') {
@@ -1682,7 +1682,7 @@ function renderObsSnippet() {
   const bandInfo = moodToBand((obs.sentiment || 0.5) * 10);
   const text = (obs.context || obs.text || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   el.style.setProperty('--obs-band', bandInfo.color);
-  el.innerHTML = `<span class="obs-snippet-pin" aria-hidden="true">${OBS_PIN_SVG}</span><span class="obs-snippet-body"><span class="obs-snippet-city">${cityName}</span><span class="obs-snippet-text">&ldquo;${text}&rdquo;</span>${obs.editorial ? '<span class="gt-editorial-label">Glotemp editorial</span>' : ''}</span>`;
+  el.innerHTML = `<span class="obs-snippet-pin" aria-hidden="true">${OBS_PIN_SVG}</span><span class="obs-snippet-body"><span class="obs-snippet-city">${cityName}</span><span class="obs-snippet-text">&ldquo;${text}&rdquo;</span>${obs.editorial ? '<span class="gt-editorial-label">Glo-Temp editorial</span>' : ''}</span>`;
   el.dataset.citySlug = obs.city;
   el.classList.toggle('is-editorial', !!obs.editorial);
 
