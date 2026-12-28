@@ -67,12 +67,30 @@ const TAXONOMY: Record<Mode, Array<[string, string]>> = {
 
 async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
   try {
-    const resp = await fetch(OVERPASS_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
-    });
-    if (!resp.ok) return null;
+    // Overpass rejects requests without an identifying User-Agent with
+    // HTTP 406, which silently dropped every venue count (only the
+    // weather-based "move" mode was ever written). Bound the wait too, so
+    // one slow Overpass answer cannot use up the whole invocation.
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 25_000);
+    let resp: Response;
+    try {
+      resp = await fetch(OVERPASS_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)",
+        },
+        body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
+        signal: ctl.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!resp.ok) {
+      console.warn("[tonight-layer] " + city.slug + ": Overpass HTTP " + resp.status);
+      return null;
+    }
     const data = await resp.json();
     const elements: Array<{ tags?: Record<string, string> }> = data.elements || [];
     if (!elements.length) return null;
@@ -362,8 +380,8 @@ async function computeCity(city: City) {
 // spent, and then calls itself again for the rest. Cities attempted in
 // this chain are passed along so a city that yields no data is not
 // retried forever within the same run.
-const DEFAULT_BATCH_LIMIT = 40;
-const DEFAULT_TIME_BUDGET_MS = 100_000;
+const DEFAULT_BATCH_LIMIT = 12;
+const DEFAULT_TIME_BUDGET_MS = 60_000;
 const MAX_CHAIN_DEPTH = 60;
 
 async function loadDefaultCities(done: Set<string>): Promise<{ batch: City[]; remaining: number }> {

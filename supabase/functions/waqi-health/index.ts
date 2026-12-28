@@ -108,7 +108,7 @@ Deno.serve(async (req: Request) => {
     console.log(`[waqi-health] wrote ${rowsWritten} row(s) across ${citiesProcessed} of ${cities.length} cities checked`);
 
     return new Response(
-      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed, checked: cities.length, key_configured: Boolean(WAQI_API_TOKEN) }),
+      JSON.stringify({ success: true, rows: rowsWritten, cities: citiesProcessed, checked: cities.length }),
       { headers: { "Content-Type": "application/json" }, status: 200 }
     );
   } catch (error) {

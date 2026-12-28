@@ -27,7 +27,7 @@ const cityTeams: Record<string, string[]> = {
   "tokyo": ["Tokyo Verdy", "Tokyo Metropolitan Police"],
   "nyc": ["New York Yankees", "New York Knicks"],
   "london": ["Arsenal", "Chelsea"],
-  "paris": ["Paris Saint-Germain"],
+  "paris": ["Paris Saint Germain"],
   "berlin": ["Hertha Berlin"],
   "singapore": ["Young Lions"],
   "toronto": ["Toronto FC"],
@@ -45,10 +45,24 @@ const cityTeams: Record<string, string[]> = {
   "buenos-aires": ["Boca Juniors"],
 };
 
+// The free test key allows about 30 requests a minute. This collector
+// makes two requests per team, so unpaced calls were refused after the
+// first three cities and only Tokyo, New York and London were written.
+let lastCall = 0;
+async function pace() {
+  const wait = lastCall + 2100 - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  lastCall = Date.now();
+}
+
 async function resolveTeamId(teamName: string): Promise<string | null> {
   const url = `https://www.thesportsdb.com/api/v1/json/${SPORTSDB_KEY}/searchteams.php?t=${encodeURIComponent(teamName)}`;
+  await pace();
   const response = await fetch(url, { headers: { "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)" } });
-  if (!response.ok) return null;
+  if (!response.ok) {
+    console.warn(`[sportsdb-sport] search "${teamName}": HTTP ${response.status}`);
+    return null;
+  }
   const data = await response.json();
   return data.teams?.[0]?.idTeam ?? null;
 }
@@ -65,6 +79,7 @@ async function fetchSportData(city: string, teams: string[]) {
         continue;
       }
       const url = `https://www.thesportsdb.com/api/v1/json/${SPORTSDB_KEY}/eventslast.php?id=${teamId}`;
+      await pace();
       const response = await fetch(url, { headers: { "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)" } });
       if (!response.ok) {
         console.warn(`[sportsdb-sport] ${city}/${team}: HTTP ${response.status} on eventslast`);
