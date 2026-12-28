@@ -47,7 +47,6 @@ const OVERPASS_MIRRORS = [
   OVERPASS_URL,
   "https://overpass.private.coffee/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
-  "https://overpass.osm.ch/api/interpreter",
   "https://lz4.overpass-api.de/api/interpreter",
 ];
 
@@ -98,13 +97,10 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
     // HTTP 406, which silently dropped every venue count (only the
     // weather-based "move" mode was ever written). Bound the wait too, so
     // one slow Overpass answer cannot use up the whole invocation.
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 25_000);
     let resp: Response | null = null;
     let usedMirror = "";
     const failures: string[] = [];
-    try {
-      for (const mirror of OVERPASS_MIRRORS) {
+    for (const mirror of OVERPASS_MIRRORS) {
         try {
           const r = await fetch(mirror, {
             method: "POST",
@@ -113,7 +109,7 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
               "User-Agent": "glo-temp.com/1.0 (+https://glo-temp.com)",
             },
             body: "data=" + encodeURIComponent(overpassQuery(city.lat, city.lon)),
-            signal: ctl.signal,
+            signal: AbortSignal.timeout(20_000),
           });
           if (r.ok) { resp = r; usedMirror = mirror; break; }
           failures.push(mirror + " http " + r.status);
@@ -121,9 +117,6 @@ async function fetchVenues(city: City): Promise<Record<Mode, number> | null> {
         } catch (e) {
           failures.push(mirror + " " + String(e).slice(0, 120));
         }
-      }
-    } finally {
-      clearTimeout(timer);
     }
     if (!resp) {
       lastVenueError = "all mirrors failed: " + failures.join(" | ").slice(0, 400);
