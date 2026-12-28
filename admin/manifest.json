@@ -1,7 +1,7 @@
 {
-  "name": "Glotemp Admin",
+  "name": "Glo-Temp Admin",
   "short_name": "GT Admin",
-  "description": "Check-ins, installs and reach for Glotemp.",
+  "description": "Check-ins, installs and reach for Glo-Temp.",
   "start_url": "/admin/",
   "scope": "/admin/",
   "display": "standalone",

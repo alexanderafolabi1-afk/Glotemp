@@ -127,19 +127,19 @@ enable_confirmations = true
 # brass hairlines, Fraunces headings, Manrope body, no boxes, and a text
 # link rather than a filled button.
 [auth.email.template.confirmation]
-subject = "Confirm your email - Glotemp"
+subject = "Confirm your email - Glo-Temp"
 content_path = "./supabase/email-templates/confirmation.html"
 
 [auth.email.template.magic_link]
-subject = "Your sign-in link - Glotemp"
+subject = "Your sign-in link - Glo-Temp"
 content_path = "./supabase/email-templates/magic-link.html"
 
 [auth.email.template.recovery]
-subject = "Reset your password - Glotemp"
+subject = "Reset your password - Glo-Temp"
 content_path = "./supabase/email-templates/recovery.html"
 
 [auth.email.template.email_change]
-subject = "Confirm your new email - Glotemp"
+subject = "Confirm your new email - Glo-Temp"
 content_path = "./supabase/email-templates/email-change.html"
 
 # Custom SMTP, so mail comes from glo-temp.com rather than Supabase's
@@ -156,7 +156,7 @@ port = 587
 user = "env(SMTP_USER)"
 pass = "env(SMTP_PASS)"
 admin_email = "info@glo-temp.com"
-sender_name = "Glotemp"
+sender_name = "Glo-Temp"
 
 # The page-view collector is called from every visitor's browser, which has
 # no end-user JWT, so the platform's default JWT check would reject every

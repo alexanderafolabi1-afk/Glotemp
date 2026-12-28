@@ -249,7 +249,7 @@ Deno.serve(async (_req: Request) => {
       if (logErr) { skippedCap++; continue; }
 
       const payload = JSON.stringify({
-        title: "Glotemp",
+        title: "Glo-Temp",
         body: `${watcher.city_slug} moved ${Math.round(move.pct * 100)}% on ${move.metric.replace(/_/g, " ")}.`,
         citySlug: watcher.city_slug,
       });

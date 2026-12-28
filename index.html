@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06060A" />
-  <meta name="description" content="Glotemp is the live city pulse: a band and a number for how a city feels right now, across 12 verticals and cities already on the register." />
+  <meta name="description" content="Glo-Temp is the live city pulse: a band and a number for how a city feels right now, across 12 verticals and cities already on the register." />
   <meta name="keywords" content="city mood, travel intelligence, urban energy, real-time city data, location intelligence, collective mood" />
   <!-- Share card: the homepage instrument (og/wheel.jpg, generated from
        /assets/instrument-base.png by generate-og-wheel-card.js), not the
@@ -13,8 +13,8 @@
        read the live value, because the pulse is computed client-side and
        X/Facebook crawlers do not run the page's JS -- so this is the
        agreed fallback rather than a stale reading presented as current. -->
-  <meta property="og:title" content="Glotemp · Live City Pulse" />
-  <meta property="og:description" content="Glotemp is the live city pulse: a band and a number for how a city feels right now, across 12 verticals and cities already on the register." />
+  <meta property="og:title" content="Glo-Temp · Live City Pulse" />
+  <meta property="og:description" content="Glo-Temp is the live city pulse: a band and a number for how a city feels right now, across 12 verticals and cities already on the register." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glo-temp.com/" />
   <meta property="og:image" content="https://glo-temp.com/og/wheel.jpg" />
@@ -22,8 +22,8 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@Glotempo" />
-  <meta name="twitter:title" content="Glotemp · Live City Pulse" />
-  <meta name="twitter:description" content="Glotemp is the live city pulse: a band and a number for how a city feels right now, across 12 verticals and cities already on the register." />
+  <meta name="twitter:title" content="Glo-Temp · Live City Pulse" />
+  <meta name="twitter:description" content="Glo-Temp is the live city pulse: a band and a number for how a city feels right now, across 12 verticals and cities already on the register." />
   <meta name="twitter:image" content="https://glo-temp.com/og/wheel.jpg" />
   <link rel="canonical" href="https://glo-temp.com/" />
   <link rel="manifest" href="/manifest.json" />
@@ -37,7 +37,8 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "Glotemp",
+    "name": "Glo-Temp",
+    "alternateName": ["Glotemp", "glo-temp.com"],
     "url": "https://glo-temp.com/",
     "logo": "https://glo-temp.com/assets/logo.png",
     "sameAs": []
@@ -47,9 +48,9 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "Glotemp",
+    "name": "Glo-Temp",
     "url": "https://glo-temp.com/",
-    "description": "Glotemp is the live city pulse: a band and a number for how a city feels right now, across 12 verticals and cities already on the register.",
+    "description": "Glo-Temp is the live city pulse: a band and a number for how a city feels right now, across 12 verticals and cities already on the register.",
     "potentialAction": {
       "@type": "SearchAction",
       "target": {
@@ -63,7 +64,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-  <title>Glotemp: Live City Pulse</title>
+  <title>Glo-Temp: Live City Pulse</title>
 
   <link rel="alternate" hreflang="en" href="https://glo-temp.com/" />
   <link rel="alternate" hreflang="es" href="https://glo-temp.com/" />
@@ -392,7 +393,7 @@
 
       <!-- Live Ticker -->
       <div class="live-ticker glass-card">
-        <span class="gt-editorial-label live-ticker-source" title="These notes are written by Glotemp, not by visitors.">Glotemp editorial</span>
+        <span class="gt-editorial-label live-ticker-source" title="These notes are written by Glo-Temp, not by visitors.">Glo-Temp editorial</span>
         <div class="ticker-content" id="ticker-content"></div>
       </div>
     </section>
@@ -402,7 +403,7 @@
          social-proof.js. Hidden until real data actually resolves.
          Placed right after Instrument Room so the scale claim just
          shown visually is immediately backed by real figures. -->
-    <section class="glass-card social-proof-section" id="social-proof-mount" aria-label="Across the Glotemp register" hidden></section>
+    <section class="glass-card social-proof-section" id="social-proof-mount" aria-label="Across the Glo-Temp register" hidden></section>
 
     
     <!-- Interactive city finder & side-by-side compare (reads the full live city list) -->
@@ -674,7 +675,7 @@
     <!-- Live observations: one rotating snippet, not a wall of cards. -->
     <section id="observations-section" class="glass-card">
       <p class="eyebrow" data-i18n="obs_eyebrow">Live observations</p>
-      <p class="gt-editorial-legend">Visitor notes appear alongside Glotemp editorial notes, which are marked <span class="gt-editorial-label">Glotemp editorial</span>.</p>
+      <p class="gt-editorial-legend">Visitor notes appear alongside Glo-Temp editorial notes, which are marked <span class="gt-editorial-label">Glo-Temp editorial</span>.</p>
       <button type="button" class="obs-snippet" id="obs-snippet" aria-live="polite"></button>
       <!-- Reactions sit outside the snippet button: a button cannot
            contain buttons, and #obs-snippet is one (tapping it pins the
@@ -703,7 +704,7 @@
         <a href="/terms" data-i18n="terms_of_service">Terms of Service</a> |
         <a href="#" id="cookie-settings" data-i18n="cookie_settings">Cookie Settings</a>
       </p>
-      <p class="small-print">Glotemp is a product of RenviaIT Ltd, registered in England.</p>
+      <p class="small-print">Glo-Temp is a product of RenviaIT Ltd, registered in England.</p>
       <p class="small-print"><a href="mailto:info@glo-temp.com" class="contact-link">info@glo-temp.com</a></p>
       <p class="small-print footer-lang-row">
       <button type="button" id="lang-switch" class="footer-lang">Language</button>

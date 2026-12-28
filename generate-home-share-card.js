@@ -18,7 +18,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   <rect x="0" y="0" width="14" height="${H}" fill="${BRASS}"/>
   <circle cx="${W - 150}" cy="150" r="220" fill="${BRASS}" opacity="0.10"/>
   <circle cx="${W - 300}" cy="480" r="140" fill="${BRASS}" opacity="0.08"/>
-  <text x="90" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="6" fill="${BRASS}">GLOTEMP</text>
+  <text x="90" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="6" fill="${BRASS}">GLO-TEMP</text>
   <text x="90" y="290" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="600" fill="#F5EFE3">Live City Pulse</text>
   <text x="90" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#C9B79C">The world&#8217;s real-time mood infrastructure for cities.</text>
   <text x="90" y="540" font-family="'Courier New', monospace" font-size="24" letter-spacing="4" fill="${BRASS}">300+ CITIES &#183; UPDATED CONTINUOUSLY</text>

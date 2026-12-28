@@ -41,7 +41,7 @@ function pageHTML(city, v) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06060A" />
   <meta name="description" content="${v.label} in ${city.name}: ${v.desc} Live readings, updated as new signal arrives.">
-  <meta property="og:title" content="${v.label} in ${city.name} - Glotemp" />
+  <meta property="og:title" content="${v.label} in ${city.name} - Glo-Temp" />
   <meta property="og:description" content="${v.desc}" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glo-temp.com/cities/${city.slug}/${v.slug}/" />
@@ -59,7 +59,7 @@ function pageHTML(city, v) {
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-  <title>${v.label} in ${city.name} - Glotemp</title>
+  <title>${v.label} in ${city.name} - Glo-Temp</title>
 
   <script type="application/ld+json">
   {

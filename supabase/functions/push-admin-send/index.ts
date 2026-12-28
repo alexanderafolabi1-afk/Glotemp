@@ -400,7 +400,7 @@ Deno.serve(async (_req: Request) => {
     if (body.length > MAX_BODY) body = body.slice(0, MAX_BODY - 1) + "…";
 
     const payload = JSON.stringify({
-      title: "Glotemp Admin",
+      title: "Glo-Temp Admin",
       body,
       target: "/admin",
       tag: "admin-digest",

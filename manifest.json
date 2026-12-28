@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Glotemp: The Living City Atlas",
-  "short_name": "Glotemp",
+  "name": "Glo-Temp: The Living City Atlas",
+  "short_name": "Glo-Temp",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

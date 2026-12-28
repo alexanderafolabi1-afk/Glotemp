@@ -16,7 +16,7 @@ if (typeof translations !== 'undefined') {
       finance_description: "Should I invest or trade here?",
       verticals_title: "Verticals",
       verticals_subtitle: "Twelve named lenses on every city: pulse, tech, finance, work, property, education, sport, entertainment, fashion, food, health, transport. Each one carries its own rankings.",
-      glotemp_logo: "Glotemp",
+      glotemp_logo: "Glo-Temp",
       ranking_note: "Rankings require a minimum sample size to publish.",
       show_details: "Show Details",
       what_is_pulse: "What is Pulse?",
@@ -33,7 +33,7 @@ if (typeof translations !== 'undefined') {
       ranking_data_building: "This vertical is reading quietly right now.",
       error_loading: "Error loading rankings. Please try again later.",
       loading: "Loading rankings...",
-      footer_copyright: "© 2026 Glotemp. Live city intelligence.",
+      footer_copyright: "© 2026 Glo-Temp. Live city intelligence.",
       compare_title: "Compare with Another City"
     },
     es: {
@@ -50,7 +50,7 @@ if (typeof translations !== 'undefined') {
       finance_description: "¿Debería invertir o comerciar aquí?",
       verticals_title: "Verticales",
       verticals_subtitle: "Rankings en vivo en cada dimensión.",
-      glotemp_logo: "Glotemp",
+      glotemp_logo: "Glo-Temp",
       ranking_note: "Los rankings requieren volumen mínimo de señal para publicar.",
       show_details: "Mostrar detalles",
       what_is_pulse: "¿Qué es el Pulso?",
@@ -58,7 +58,7 @@ if (typeof translations !== 'undefined') {
       ranking_data_building: "Esta vertical está en calma ahora mismo.",
       error_loading: "Error al cargar los rankings.",
       loading: "Cargando rankings...",
-      footer_copyright: "© 2026 Glotemp. Inteligencia de ciudades en vivo."
+      footer_copyright: "© 2026 Glo-Temp. Inteligencia de ciudades en vivo."
     },
     fr: {
       nav_cities: "Villes",
@@ -71,7 +71,7 @@ if (typeof translations !== 'undefined') {
       pulse_description: "Comment se sent cette ville maintenant?",
       tech_description: "Devrais-je construire ou travailler ici?",
       finance_description: "Devrais-je investir ou commercer ici?",
-      footer_copyright: "© 2026 Glotemp. Intelligence des villes en direct."
+      footer_copyright: "© 2026 Glo-Temp. Intelligence des villes en direct."
     },
     de: {
       nav_cities: "Städte",
@@ -84,7 +84,7 @@ if (typeof translations !== 'undefined') {
       pulse_description: "Wie fühlt sich diese Stadt gerade an?",
       tech_description: "Sollte ich hier bauen oder arbeiten?",
       finance_description: "Sollte ich hier investieren oder handeln?",
-      footer_copyright: "© 2026 Glotemp. Live-Stadtnachrichten."
+      footer_copyright: "© 2026 Glo-Temp. Live-Stadtnachrichten."
     },
     pt: {
       nav_cities: "Cidades",
@@ -97,7 +97,7 @@ if (typeof translations !== 'undefined') {
       pulse_description: "Como esta cidade se sente agora?",
       tech_description: "Devo construir ou trabalhar aqui?",
       finance_description: "Devo investir ou negociar aqui?",
-      footer_copyright: "© 2026 Glotemp. Inteligência de cidades ao vivo."
+      footer_copyright: "© 2026 Glo-Temp. Inteligência de cidades ao vivo."
     },
     ja: {
       nav_cities: "都市",
@@ -110,7 +110,7 @@ if (typeof translations !== 'undefined') {
       pulse_description: "この都市は今どう感じていますか?",
       tech_description: "ここで構築または仕事をすべきですか?",
       finance_description: "ここで投資または取引をすべきですか?",
-      footer_copyright: "© 2026 Glotemp。ライブシティインテリジェンス。"
+      footer_copyright: "© 2026 Glo-Temp。ライブシティインテリジェンス。"
     }
   };
 

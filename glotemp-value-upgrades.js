@@ -703,7 +703,7 @@
     // Top masthead
     ctx.fillStyle = 'rgba(250, 246, 240, 0.92)';
     ctx.font = '600 22px "Manrope", sans-serif';
-    ctx.fillText('GLOTEMP', 68, 74);
+    ctx.fillText('GLO-TEMP', 68, 74);
     ctx.textAlign = 'right';
     ctx.fillText('LIVE CITY PULSE', W - 68, 74);
     ctx.textAlign = 'left';
@@ -762,7 +762,7 @@
     var nowSummary = city.country + ' — ' + lt.dayStr + ' ' + lt.timeStr + ' local' +
       (wx && wx.temp != null ? (', ' + wx.temp + '°C ' + wx.label.toLowerCase()) : '');
 
-    var shareText = city.name + ' (' + city.country + ') on Glotemp right now: ' +
+    var shareText = city.name + ' (' + city.country + ') on Glo-Temp right now: ' +
       band.label + ' ' + scoreOf(city.mood).toFixed(1) + '/10, ' + lt.dayStr + ' ' + lt.timeStr +
       (wx && wx.temp != null ? (', ' + wx.temp + '°C ' + wx.label.toLowerCase()) : '') +
       ' — https://glo-temp.com/cities/' + city.slug + '.html';
@@ -782,7 +782,7 @@
             ' onerror="window.__gtPhotoFallback && window.__gtPhotoFallback(this)">' +
           '<div class="gt-share-postcard-scrim" aria-hidden="true"></div>' +
           '<div class="gt-sp-top">' +
-            '<span>Glotemp</span>' +
+            '<span>Glo-Temp</span>' +
             '<span>Live City Pulse</span>' +
           '</div>' +
           '<div class="gt-sp-bottom">' +

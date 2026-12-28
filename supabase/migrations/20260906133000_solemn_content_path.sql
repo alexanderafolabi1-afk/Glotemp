@@ -92,7 +92,7 @@ on conflict (situation_key) do nothing;
 -- exists on this table.
 insert into solemn_content_queue (situation_key, sequence_number, message, next_due_at) values
   ('nepal-flooding-2026', 1,
-   'Rasuwa, Nuwakot, and the communities along the Bhote Koshi River are living through something none of us can fully imagine right now. Search and rescue is still underway. Glo-temp exists because we believe every place, and every person in it, matters enough to pay attention to. Right now, that means looking toward Nepal, not away from it.
+   'Rasuwa, Nuwakot, and the communities along the Bhote Koshi River are living through something none of us can fully imagine right now. Search and rescue is still underway. Glo-Temp exists because we believe every place, and every person in it, matters enough to pay attention to. Right now, that means looking toward Nepal, not away from it.
 
 If you''re able, the Nepal Red Cross Society and UNICEF are both on the ground providing real, immediate relief. Links in bio.',
    now()),
@@ -112,7 +112,7 @@ The Nepal Red Cross Society and UNICEF remain on the ground providing real relie
 If you''re able to support the response, the Nepal Red Cross Society and UNICEF are both doing real work on the ground. Links in bio.',
    now() + interval '21 days'),
   ('nepal-flooding-2026', 5,
-   'A month on from the flooding along the Bhote Koshi River, the work of rebuilding continues, even as the news cycle moves elsewhere. Glo-temp exists because every place matters enough to keep paying attention to, not just at the start.
+   'A month on from the flooding along the Bhote Koshi River, the work of rebuilding continues, even as the news cycle moves elsewhere. Glo-Temp exists because every place matters enough to keep paying attention to, not just at the start.
 
 The Nepal Red Cross Society and UNICEF are still providing real relief on the ground. Links in bio.',
    now() + interval '28 days'),

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rhodes | Glotemp</title>
+  <title>Rhodes | Glo-Temp</title>
   <meta name="description" content="Live profile of Rhodes across all 12 dimensions. Real-time data on mood, opportunities, economy, and city vitality.">
   <link rel="canonical" href="https://glo-temp.com/cities/rhodes">
   <link rel="alternate" hreflang="en" href="https://glo-temp.com/cities/rhodes">
@@ -108,7 +108,7 @@
     <!-- Social proof: same honestly-scoped numbers and strongest
          readings as the homepage, see social-proof.js. Hidden until
          data actually resolves. -->
-    <section class="glass-card social-proof-section" id="social-proof-mount" aria-label="Real activity across Glotemp" hidden></section>
+    <section class="glass-card social-proof-section" id="social-proof-mount" aria-label="Real activity across Glo-Temp" hidden></section>
 
     <!-- City reading: given the first, most prominent placement on the
          page, right after the hero, before anything else.
@@ -428,7 +428,7 @@
 
   <footer class="footer glass-card">
     <div class="footer-content">
-      <p class="small-print" data-i18n="footer_copyright">&copy; 2026 Glotemp. Live city intelligence.</p>
+      <p class="small-print" data-i18n="footer_copyright">&copy; 2026 Glo-Temp. Live city intelligence.</p>
       <p class="small-print"><a href="mailto:info@glo-temp.com" class="contact-link">info@glo-temp.com</a></p>
       <p class="small-print"><a href="mailto:marketing@glo-temp.com?subject=Sponsoring%20a%20city" class="contact-link">Sponsor a city's reading</a></p>
       <p class="small-print"><a href="/creators" class="contact-link">Attach your real work to this city</a></p>
@@ -855,11 +855,11 @@
         const cityRec = window.CITIES_DATA.find(c => c.slug === 'rhodes');
         const band = cityRec ? GlotempCore.moodToBand(cityRec.mood) : null;
         const text = cityRec && band
-          ? `${cityRec.name} is reading ${band.band} right now (${cityRec.mood.toFixed(1)}/10) on Glotemp.`
-          : 'Check out this city on Glotemp.';
+          ? `${cityRec.name} is reading ${band.band} right now (${cityRec.mood.toFixed(1)}/10) on Glo-Temp.`
+          : 'Check out this city on Glo-Temp.';
         const url = window.location.href;
         if (navigator.share) {
-          try { await navigator.share({ title: 'Glotemp', text, url }); } catch (e) { /* user cancelled */ }
+          try { await navigator.share({ title: 'Glo-Temp', text, url }); } catch (e) { /* user cancelled */ }
         } else if (navigator.clipboard) {
           await navigator.clipboard.writeText(`${text} ${url}`);
           const original = btn.textContent;

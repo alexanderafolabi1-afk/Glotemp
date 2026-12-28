@@ -530,7 +530,7 @@
               top.map(function (id, i) {
                 var row = byId[id];
                 var editorial = row.is_synthetic === true;
-                var name = editorial ? 'Glotemp editorial' : (row.is_anonymous ? 'Anonymous'
+                var name = editorial ? 'Glo-Temp editorial' : (row.is_anonymous ? 'Anonymous'
                   : ((row.profiles && row.profiles.display_name) || 'Anonymous'));
                 return '<li class="gt-intent-item">' +
                   '<span class="gt-intent-rank">' + (i + 1) + '</span>' +

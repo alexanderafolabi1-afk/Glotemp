@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#06060A" />
-  <meta name="description" content="The live feed: every signal Glotemp records across all 12 verticals - Pulse, Tech, Finance, Work, Property, Education, Sport, Entertainment, Fashion, Food, Health and Transport - as it arrives." />
+  <meta name="description" content="The live feed: every signal Glo-Temp records across all 12 verticals - Pulse, Tech, Finance, Work, Property, Education, Sport, Entertainment, Fashion, Food, Health and Transport - as it arrives." />
   <meta name="keywords" content="live city feed, city signals, real-time data feed, city intelligence feed" />
-  <meta property="og:title" content="The Feed - Glotemp" />
-  <meta property="og:description" content="Every signal Glotemp records across all 12 verticals, as it arrives." />
+  <meta property="og:title" content="The Feed - Glo-Temp" />
+  <meta property="og:description" content="Every signal Glo-Temp records across all 12 verticals, as it arrives." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glo-temp.com/blog" />
   <meta property="og:image" content="https://glo-temp.com/assets/logo.png" />
   <meta name="twitter:image" content="https://glo-temp.com/assets/logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="The Feed - Glotemp" />
-  <meta name="twitter:description" content="Every signal Glotemp records across all 12 verticals, as it arrives." />
+  <meta name="twitter:title" content="The Feed - Glo-Temp" />
+  <meta name="twitter:description" content="Every signal Glo-Temp records across all 12 verticals, as it arrives." />
   <link rel="canonical" href="https://glo-temp.com/blog" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
-  <title>Stories - Glotemp</title>
+  <title>Stories - Glo-Temp</title>
 
   <link rel="alternate" hreflang="en" href="https://glo-temp.com/blog" />
   <link rel="alternate" hreflang="es" href="https://glo-temp.com/blog" />
@@ -33,8 +33,8 @@
   {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    "name": "Glotemp Live Feed",
-    "description": "Every signal Glotemp records across all 12 verticals, as it arrives.",
+    "name": "Glo-Temp Live Feed",
+    "description": "Every signal Glo-Temp records across all 12 verticals, as it arrives.",
     "url": "https://glo-temp.com/blog"
   }
   </script>
@@ -244,7 +244,7 @@
       <a href="/terms">Terms of Service</a> |
       <a href="#" id="cookie-settings">Cookie Settings</a>
     </p>
-    <p class="small-print">Glotemp is a product of RenviaIT Ltd, registered in England.</p>
+    <p class="small-print">Glo-Temp is a product of RenviaIT Ltd, registered in England.</p>
     <p class="small-print"><a href="mailto:info@glo-temp.com" class="contact-link">info@glo-temp.com</a></p>
     <p class="small-print footer-lang-row">
       <button type="button" id="lang-switch" class="footer-lang">Language</button>
@@ -353,7 +353,7 @@
           headline: story.title,
           context: story.excerpt || (story.content || '').slice(0, 140),
           timestamp: story.date,
-          source: 'Glotemp editorial',
+          source: 'Glo-Temp editorial',
           kind: 'story',
         };
       });
@@ -373,7 +373,7 @@
         headline: `A reading from ${obs.cityName}`,
         context: obs.context,
         timestamp: obs.created_at,
-        source: 'Glotemp editorial',
+        source: 'Glo-Temp editorial',
         kind: 'checkin',
       }));
     }
@@ -400,7 +400,7 @@
       sportsdb: 'TheSportsDB',
       transitland: 'Transitland',
       waqi: 'World Air Quality Index',
-      seed: 'Glotemp',
+      seed: 'Glo-Temp',
     };
     function humanizeSource(source) {
       return SOURCE_LABELS[source] || String(source || '').replace(/_/g, ' ');

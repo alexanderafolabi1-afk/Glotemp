@@ -96,7 +96,7 @@
     hipolabs_universities: 'Hipolabs', ticketmaster: 'Ticketmaster', gdelt_sentiment: 'GDELT',
     gdelt_fashion: 'GDELT', overpass_osm: 'OpenStreetMap', sportsdb: 'TheSportsDB',
     transitland: 'Transitland', waqi: 'World Air Quality Index', open_meteo: 'Open-Meteo',
-    seed: 'Glotemp',
+    seed: 'Glo-Temp',
   };
 
   function renderSnapshot(row) {

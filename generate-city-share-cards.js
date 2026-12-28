@@ -56,7 +56,7 @@ function cardSVG(city) {
   <rect width="${W}" height="${H}" fill="#0F0C08"/>
   <rect x="0" y="0" width="14" height="${H}" fill="${band.color}"/>
   <circle cx="${W - 150}" cy="150" r="220" fill="${band.color}" opacity="0.10"/>
-  <text x="90" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="6" fill="${band.color}">GLOTEMP</text>
+  <text x="90" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="6" fill="${band.color}">GLO-TEMP</text>
   <text x="90" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="108" font-weight="600" fill="#F5EFE3">${name}</text>
   <text x="90" y="390" font-family="'Courier New', monospace" font-size="34" letter-spacing="2" fill="#C9B79C">${country}</text>
   <text x="90" y="500" font-family="'Courier New', monospace" font-size="64" font-weight="700" fill="${band.color}">${mood}<tspan font-size="28" fill="#C9B79C"> / 10</tspan></text>

@@ -196,7 +196,7 @@
     btn.addEventListener('click', function () {
       var signedIn = window.GlotempAuth && window.GlotempAuth.isSignedIn();
       if (!signedIn) {
-        if (window.GlotempAuth) window.GlotempAuth.openModal('Sign in to Glotemp', 'signin');
+        if (window.GlotempAuth) window.GlotempAuth.openModal('Sign in to Glo-Temp', 'signin');
         return;
       }
       var open = !menu.hidden;
@@ -260,8 +260,8 @@
     mount.className = 'navbar glass';
     mount.innerHTML =
       '<div class="nav-left">' +
-        '<a href="/" class="nav-brand" aria-label="Glotemp home">' +
-          '<img src="/assets/logo.png" alt="Glotemp" class="nav-logo">' +
+        '<a href="/" class="nav-brand" aria-label="Glo-Temp home">' +
+          '<img src="/assets/logo.png" alt="Glo-Temp" class="nav-logo">' +
         '</a>' +
         // The mantra. One line, every page, at every width -- it sits
         // between the mark and the hamburger on a phone, and between the

@@ -206,7 +206,7 @@
 
   function renderNotAdmin(root, onSignedOut) {
     root.innerHTML = stateHTML('Admin', 'This account is not an admin.',
-      '<p style="margin-top:1.5rem"><a class="adm-action" href="/">Back to Glotemp</a>' +
+      '<p style="margin-top:1.5rem"><a class="adm-action" href="/">Back to Glo-Temp</a>' +
       '<a class="adm-secondary" href="#" id="adm-signout">Sign out</a></p>'
     );
     wireSignOut(root, onSignedOut);
