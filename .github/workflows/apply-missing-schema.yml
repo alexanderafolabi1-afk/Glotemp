@@ -8,142 +8,38 @@ on:
       - '.github/workflows/apply-missing-schema.yml'
 
 jobs:
-  apply:
+  finish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
       - uses: supabase/setup-cli@v1
         with:
           version: latest
 
-      - name: Apply missing schema and fix broken collector crons
+      - name: Unschedule old broken world-bank-daily and inspect recent edge-function HTTP responses
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
         run: |
           set -euo pipefail
-
-          run_file() {
-            local file="$1"
-            for i in 1 2 3; do
-              if supabase db query --remote="$SUPABASE_PROJECT_REF" --yes -f "$file"; then
-                return 0
-              fi
-              echo "Attempt $i failed for $file, retrying in 5s..."
-              sleep 5
-            done
-            return 1
-          }
-
-          run_sql() {
-            local sql="$1"
-            for i in 1 2 3; do
-              if supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "$sql"; then
-                return 0
-              fi
-              echo "Attempt $i failed, retrying in 5s..."
-              sleep 5
-            done
-            return 1
-          }
-
-          echo "--- 1. tonight_readings ---"
-          run_file supabase/migrations/20260808120000_create_tonight_layer.sql
-
-          echo "--- 2. partner offers, offer_unlocks, partner_leads & RPCs ---"
-          run_file supabase/migrations/20260825000000_partner_offers.sql
-          run_sql "grant insert on partner_leads to anon, authenticated; grant select, update on partner_leads to authenticated;"
-
-          echo "--- 3. admin_push_subscriptions & admin_notification_log ---"
-          run_file supabase/migrations/20260823120100_admin_push_notifications_schema.sql
-
-          echo "--- 4. city_news.scope & purge job ---"
-          run_file supabase/migrations/20260829170000_city_news_scope_and_72h.sql
-
-          echo "--- 5. city_pulse_cache, reporters, city_comments ---"
-          cat <<'SQL' > /tmp/legacy_tables.sql
-          create table if not exists reporters (
-            id uuid primary key default gen_random_uuid(),
-            email text unique,
-            name text,
-            total_stars int default 0,
-            current_rank text default 'Observer',
-            created_at timestamptz default now(),
-            updated_at timestamptz default now()
-          );
-          alter table reporters enable row level security;
-          drop policy if exists "reporters_select" on reporters;
-          create policy "reporters_select" on reporters for select using (true);
-          grant select on reporters to anon, authenticated;
-
-          create table if not exists city_comments (
-            id uuid primary key default gen_random_uuid(),
-            city text not null,
-            city_slug text,
-            reporter_id uuid references reporters(id) on delete set null,
-            comment text not null,
-            sentiment text,
-            scene text,
-            created_at timestamptz default now()
-          );
-          create index if not exists idx_city_comments_city_created_at on city_comments(city, created_at desc);
-          alter table city_comments enable row level security;
-          drop policy if exists "city_comments_select" on city_comments;
-          create policy "city_comments_select" on city_comments for select using (true);
-          grant select on city_comments to anon, authenticated;
-
-          create table if not exists city_pulse_cache (
-            city text primary key,
-            mood_score float default 7.0,
-            comment_count int default 0,
-            sentiment_distribution jsonb default '{"positive":0,"neutral":0,"negative":0}',
-            top_scenes jsonb default '{}',
-            last_aggregated timestamptz default now(),
-            updated_at timestamptz default now()
-          );
-          create index if not exists idx_city_pulse_cache_updated_at on city_pulse_cache(updated_at);
-          alter table city_pulse_cache enable row level security;
-          drop policy if exists "city_pulse_cache_select" on city_pulse_cache;
-          create policy "city_pulse_cache_select" on city_pulse_cache for select using (true);
-          grant select on city_pulse_cache to anon, authenticated;
-          SQL
-          run_file /tmp/legacy_tables.sql
-
-          echo "--- 6. Fix broken collector pg_cron schedules ---"
-          run_file supabase/migrations/20261228000000_fix_collector_cron_jobs.sql
-
-          echo "--- 7. Reload PostgREST schema cache & kick off immediate collector refresh ---"
-          run_sql "
-            notify pgrst, 'reload schema';
-            select invoke_edge_function('gdelt-sentiment');
-            select invoke_edge_function('city-news');
-            select invoke_edge_function('overpass-food');
-            select invoke_edge_function('overpass-property');
-            select invoke_edge_function('sportsdb-sport');
-            select invoke_edge_function('world-bank-finance');
-            select invoke_edge_function('gdelt-fashion');
-            select invoke_edge_function('waqi-health');
-            select invoke_edge_function('ticketmaster-entertainment');
-            select invoke_edge_function('transitland-transport');
-            select invoke_edge_function('tonight-layer');
-            select invoke_edge_function('aggregate-city-mood');
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
+            do $$
+            begin
+              perform cron.unschedule('world-bank-daily');
+            exception when others then null;
+            end $$;
           "
-
-          echo "--- 8. Confirm updated cron.job table ---"
-          run_sql "select jobid, jobname, schedule, active, left(command, 90) as cmd from cron.job order by jobname;"
-
-      - name: Verify restored REST endpoints
-        run: |
-          set -euo pipefail
-          sleep 8
-          KEY="sb_publishable_AV3IDw0gfEnwf4ZSTYQPRQ_tzDogHi_"
-          URL="https://hnysztednzqfzbmiqqgl.supabase.co"
-          for ep in "tonight_readings?limit=1" "offers?limit=1" "offer_unlocks?limit=1" "partner_leads?limit=1" "admin_push_subscriptions?limit=1" "admin_notification_log?limit=1" "city_pulse_cache?limit=1" "reporters?limit=1" "city_comments?limit=1" "city_news?select=scope&limit=1"; do
-            code="$(curl -sS -o /tmp/v.txt -w '%{http_code}' "$URL/rest/v1/$ep" -H "apikey: $KEY")"
-            body="$(head -c 100 /tmp/v.txt | tr '\n' ' ')"
-            echo "$ep -> $code ($body)"
-            if [ "$code" = "404" ] || [ "$code" = "400" ]; then
-              exit 1
-            fi
-          done
+          echo "=== RECENT PG_NET HTTP RESPONSES (last 20m) ==="
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
+            select id, status_code, timed_out, left(error_msg, 100) as err, left(content, 200) as body, created
+            from net._http_response
+            where created > now() - interval '20 minutes'
+            order by created desc
+            limit 30;
+          "
+          echo "=== LATEST READINGS BY VERTICAL ==="
+          supabase db query --remote="$SUPABASE_PROJECT_REF" --yes "
+            select vertical, source, count(*) as rows, max(fetched_at) as latest
+            from readings
+            group by vertical, source
+            order by latest desc nulls last;
+          "
