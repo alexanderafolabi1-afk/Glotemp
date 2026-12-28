@@ -43,7 +43,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://hnysztednzqfzbmiqqgl.supabase.co" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1&family=Manrope:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=58" />
+  <link rel="stylesheet" href="/styles.css?v=62" />
 
   <style>
     /* Page-scoped styles for the Cities index. Kept inline so this page
@@ -188,6 +188,82 @@
     .now-showing-strip .dial-face-outer { width: 64px; }
     .now-showing-strip .dial-name { font-size: 0.72rem; max-width: 72px; }
     .now-showing-strip .dial-reading { font-size: 0.62rem; }
+
+
+    .city-photo-card {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      text-align: left;
+      padding: 0;
+      overflow: hidden;
+      background: #FFFEFC;
+      border: 1px solid #E3DACA;
+      border-radius: 6px;
+      box-shadow: 0 12px 26px -22px rgba(30, 26, 22, 0.45);
+    }
+    .city-photo-card:hover,
+    .city-photo-card:focus-visible { transform: translateY(-3px); }
+    .city-photo-card-media {
+      display: block;
+      aspect-ratio: 4 / 3;
+      background: #EFE8DC;
+      overflow: hidden;
+    }
+    .city-photo-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .city-photo-card-media.is-empty { min-height: 88px; }
+    .city-photo-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.7rem 0.75rem 0.85rem;
+    }
+    .city-photo-card .dial-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: #1E1A16;
+      max-width: none;
+    }
+    .city-photo-card .dial-reading {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: #5A4630;
+    }
+    .city-photo-card .dial-country {
+      font-size: 0.72rem;
+      color: #5B5147;
+    }
+    .city-photo-card-meter {
+      display: block;
+      height: 3px;
+      margin: 0.25rem 0 0.15rem;
+      background: #E8E0D4;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .city-photo-card-meter span { display: block; height: 100%; background: #6B5A3E; }
+    .now-showing-strip .city-photo-card { width: 168px; flex: 0 0 168px; }
+    .now-showing-strip { min-height: 210px; align-items: stretch; }
+    .dials-grid { justify-items: stretch; gap: 1.15rem; }
+    .dials-grid .city-photo-card { width: 100%; }
+    .dial-wrap.city-photo-card {
+      padding: 0;
+      text-align: left;
+      background: #FFFEFC !important;
+      border: 1px solid #E3DACA !important;
+      border-radius: 6px;
+      box-shadow: 0 12px 26px -22px rgba(30, 26, 22, 0.45) !important;
+      overflow: hidden;
+    }
+    .dial-wrap.city-photo-card .city-photo-card-media,
+    .dial-wrap.city-photo-card .city-photo-card-media img {
+      width: 100%;
+    }
+    .dial-wrap.city-photo-card .dial-name,
+    .dial-wrap.city-photo-card .dial-reading,
+    .dial-wrap.city-photo-card .dial-country { text-align: left; }
+
 
     /* ===== Dial grid ===== */
     .dials-grid {
@@ -584,19 +660,20 @@
 
     function dialWrapHTML(city) {
       const reading = state.reading.has(city.slug) ? state.reading.get(city.slug) : city.mood;
-      const coveragePercent = state.coverage.has(city.slug) ? state.coverage.get(city.slug) : null;
-      const dialCity = Object.assign({}, city, { reading, coveragePercent });
-      const { band, color } = GlotempCore.moodToBand(reading);
-      // Breathe faster (2.5s) for a high reading, slower (6s) for a low one.
-      const breatheDuration = (6 - (reading / 10) * 3.5).toFixed(2);
-      return `<a class="dial-wrap hover-lift" href="/cities/${city.slug}.html"
-          data-city-link="${city.slug}" data-city-nav="false" style="--dial-glow:${color};">
-        <div class="dial-face-outer" style="--dial-breathe-duration:${breatheDuration}s;">
-          ${dialSVG(dialCity)}
-        </div>
-        <div class="dial-name">${typeof GlotempLandmarks !== 'undefined' ? GlotempLandmarks.cityIconHTML(city.slug, { size: 14, className: 'city-landmark-icon' }) : ''}<span>${city.name}</span></div>
-        <div class="dial-reading">${reading.toFixed(1)} &middot; ${band}</div>
-        <div class="dial-country">${city.country} &middot; <span class="dial-time" data-timezone="${city.timezone}">${formatCityTime(city.timezone)}</span></div>
+      const { band } = GlotempCore.moodToBand(reading);
+      const score = Number(reading);
+      const width = Math.max(6, Math.min(100, score * 10));
+      return `<a class="dial-wrap city-photo-card hover-lift" href="/cities/${city.slug}.html"
+          data-city-link="${city.slug}" data-city-nav="false">
+        <span class="city-photo-card-media">
+          <img src="/city-media/${city.slug}/1.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty')">
+        </span>
+        <span class="city-photo-card-body">
+          <span class="dial-name"><span>${city.name}</span></span>
+          <span class="dial-reading">${score.toFixed(1)} &middot; ${band}</span>
+          <span class="city-photo-card-meter" aria-hidden="true"><span style="width:${width}%"></span></span>
+          <span class="dial-country">${city.country} &middot; <span class="dial-time" data-timezone="${city.timezone}">${formatCityTime(city.timezone)}</span></span>
+        </span>
       </a>`;
     }
 

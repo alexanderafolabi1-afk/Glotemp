@@ -96,6 +96,7 @@
     return (
       '<a class="city-sell-card" href="/cities/' + esc(city.slug) + '/' + vertical + '/" ' +
         'style="--card-color:' + COLOR[vertical] + '; --card-wave:' + wave + 'px" role="listitem">' +
+        '<span class="city-sell-photo"><img src="/city-media/' + esc(city.slug) + '/1.jpg" alt="" loading="lazy" decoding="async"></span>' +
         '<span class="city-sell-icon">' + ICON[vertical] + '</span>' +
         '<span class="city-sell-label">' + LABEL[vertical] + '</span>' +
         (fact ? '<p class="city-sell-fact">' + esc(fact) + '</p>' : '') +
@@ -155,6 +156,31 @@
     var html = VERTICALS.map(function (v, i) { return cardHTML(v, city, i); }).join('');
     html += ctaCardHTML(city, VERTICALS.length);
     shelf.innerHTML = html;
+    shelf.querySelectorAll('.city-sell-photo img').forEach(function (img) {
+      img.addEventListener('error', function () { img.parentNode.hidden = true; });
+    });
+    if (!section.querySelector('.city-sell-credit')) {
+      var credit = document.createElement('p');
+      credit.className = 'city-sell-credit';
+      section.appendChild(credit);
+      fetch('/city-media/credits.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+        var entry = data && data.cities && data.cities[city.slug];
+        if (!entry) { credit.hidden = true; return; }
+        var bits = [];
+        if (entry.creator) bits.push(entry.creator);
+        if (entry.licence) bits.push(entry.licence);
+        credit.textContent = 'Photograph: ' + bits.join(', ');
+        if (entry.sourceUrl) {
+          var a = document.createElement('a');
+          a.href = entry.sourceUrl;
+          a.rel = 'noopener noreferrer';
+          a.target = '_blank';
+          a.textContent = 'Wikimedia Commons';
+          credit.appendChild(document.createTextNode(' · '));
+          credit.appendChild(a);
+        }
+      }).catch(function () { credit.hidden = true; });
+    }
 
     section.hidden = false;
     fillScores(city);

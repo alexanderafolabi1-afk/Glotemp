@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://hnysztednzqfzbmiqqgl.supabase.co" />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1&family=Manrope:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=58" />
+  <link rel="stylesheet" href="/styles.css?v=62" />
 
   <style>
     .feed-meta-row {
@@ -66,6 +66,27 @@
     }
     .feed-item:first-child { border-top: none; }
     .feed-item:hover { border-color: var(--brass-dim); }
+
+    .feed-item {
+      display: grid;
+      grid-template-columns: 148px 1fr;
+      gap: 1.1rem;
+      align-items: start;
+      padding: 1.15rem 0;
+    }
+    .feed-photo {
+      display: block;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 4px;
+      background: #EFE8DC;
+      border: 1px solid #E3DACA;
+    }
+    .feed-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .feed-copy { min-width: 0; }
+    @media (max-width: 640px) {
+      .feed-item { grid-template-columns: 96px 1fr; gap: 0.8rem; }
+    }
     .feed-item-head {
       display: flex;
       align-items: baseline;
@@ -245,12 +266,63 @@
       }));
     }
 
+    function dominantMood(counts) {
+      if (!counts || typeof counts !== 'object') return '';
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      return entries.length ? entries[0][0] : '';
+    }
+
+    function snapshotNote(row) {
+      const mood = dominantMood(row.mood_counts);
+      const intensity = Number(row.avg_intensity);
+      const reading = Number.isFinite(intensity) ? intensity.toFixed(1) : '';
+      const count = Number(row.observation_count) || 0;
+      const moodBit = mood ? ` Mostly ${mood}.` : '';
+      const countBit = count ? ` Drawn from ${count} readings.` : '';
+      return `Today's reading ${reading}.${moodBit}${countBit}`.replace('  ', ' ');
+    }
+
+    async function snapshotRows() {
+      try {
+        const resp = await fetch(
+          `${SUPABASE_URL}/rest/v1/city_signal_snapshots?select=city_slug,snapshot_date,observation_count,avg_intensity,mood_counts,fetched_at&order=fetched_at.desc&limit=60`,
+          { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, Accept: 'application/json' } }
+        );
+        if (!resp.ok) return [];
+        const data = await resp.json();
+        if (!Array.isArray(data)) return [];
+        return data.map((row, i) => ({
+          id: `snapshot-${row.city_slug}-${row.snapshot_date || i}`,
+          city_slug: row.city_slug,
+          mode: 'watch',
+          intensity: Number(row.avg_intensity) || 0,
+          note: snapshotNote(row),
+          created_at: row.fetched_at || row.snapshot_date,
+          profiles: null,
+          is_synthetic: true,
+        }));
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function isStale(rows) {
+      if (!rows.length) return true;
+      const newest = Math.max.apply(null, rows.map(r => new Date(r.created_at).getTime()).filter(n => Number.isFinite(n)));
+      if (!Number.isFinite(newest)) return true;
+      return (Date.now() - newest) > 48 * 3600000;
+    }
+
     function itemHTML(row) {
       const editorial = row.is_synthetic === true || String(row.id || '').indexOf('seed-') === 0;
       const name = editorial ? 'Glo-Temp editorial' : ((!row.is_anonymous && row.profiles && row.profiles.display_name) ? row.profiles.display_name : 'Anonymous');
       const slug = row.city_slug;
       return `
         <article class="feed-item">
+          <a class="feed-photo" href="/cities/${esc(slug)}.html" data-city-link="${esc(slug)}" data-city-nav="false" tabindex="-1" aria-hidden="true">
+            <img src="/city-media/${esc(slug)}/1.jpg" alt="" loading="lazy" decoding="async" onerror="this.parentNode.hidden=true">
+          </a>
+          <div class="feed-copy">
           <div class="feed-item-head">
             <a class="feed-city" href="/cities/${esc(slug)}.html" data-city-link="${esc(slug)}" data-city-nav="false">${esc(cityName(slug))}</a>
             <span class="feed-name${editorial ? ' gt-editorial-label' : ''}">${esc(name)}</span>
@@ -260,6 +332,7 @@
           ${row.note ? `<p class="feed-note">${esc(row.note)}</p>` : ''}
           <time class="feed-time" datetime="${esc(row.created_at)}">${esc(GlotempCore.getTimeAgo(new Date(row.created_at)))}</time>
           ${window.GlotempReactions ? GlotempReactions.barHTML(row.id) : ''}
+          </div>
         </article>`;
     }
 
@@ -278,6 +351,12 @@
         );
         if (resp.ok) rows = await resp.json();
       } catch (e) { /* falls through to the seed set below */ }
+      if (isStale(rows)) {
+        const snaps = await snapshotRows();
+        if (snaps.length) rows = snaps;
+        else if (!rows.length) rows = seedRows();
+        else rows = seedRows().concat(rows);
+      }
       if (!rows.length) rows = seedRows();
       if (!rows.length) {
         stream.innerHTML = '<p class="feed-empty">The feed is unavailable right now. It will retry shortly.</p>';
@@ -289,7 +368,8 @@
         if (!byCity.has(r.city_slug)) byCity.set(r.city_slug, []);
         byCity.get(r.city_slug).push(r);
       });
-      const sampled = weightedSample(byCity, Math.min(STREAM_SIZE, rows.length));
+      const newestFirst = rows.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      const sampled = newestFirst.slice(0, STREAM_SIZE);
       stream.innerHTML = sampled.map(itemHTML).join('');
       countEl.textContent = `${sampled.length} shown from ${byCity.size} ${byCity.size === 1 ? 'city' : 'cities'}`;
       wirePins();
