@@ -750,6 +750,16 @@
           '<button type="button" class="gt-mini-btn gt-mini-btn--ghost" id="gt-share-close" aria-label="Close">×</button>' +
         '</div>' +
         '<div class="gt-canvas-wrap"><canvas id="gt-pulse-canvas" width="1200" height="630"></canvas></div>' +
+        '<div class="gt-share-preview" id="gt-share-preview" style="--band:' + band.color + '" role="img" aria-label="' + esc(city.name) + ' pulse card preview">' +
+          '<p class="gt-sp-kicker">GLOTEMP &middot; LIVE CITY PULSE</p>' +
+          '<div class="gt-sp-main">' +
+            '<div class="gt-sp-city"><p class="gt-sp-name">' + esc(city.name) + '</p><p class="gt-sp-country">' + esc(city.country) + '</p></div>' +
+            '<div class="gt-sp-score"><p class="gt-sp-num">' + scoreOf(city.mood).toFixed(1) + '</p><p class="gt-sp-band">' + esc(band.label) + ' &middot; out of 10</p></div>' +
+          '</div>' +
+          '<p class="gt-sp-now">' + esc(lt.dayStr + ' ' + lt.timeStr) + ' local' + (wx && wx.temp != null ? (' &middot; ' + esc(String(wx.temp)) + '&deg;C, ' + esc(wx.label.toLowerCase())) : '') + '</p>' +
+          '<p class="gt-sp-guide">' + esc(band.guidance) + '</p>' +
+          '<p class="gt-sp-url">glo-temp.com/cities/' + esc(city.slug) + '</p>' +
+        '</div>' +
         '<div class="gt-modal-actions">' +
           '<button type="button" class="gt-mini-btn gt-mini-btn--primary" id="gt-download-card">Download PNG card</button>' +
           '<button type="button" class="gt-mini-btn" id="gt-copy-summary">Copy for WhatsApp / X</button>' +

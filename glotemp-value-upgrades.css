@@ -455,3 +455,75 @@ a.gt-card-main:hover .gt-watch-name { text-decoration: underline; text-underline
   .gt-compare-col + .gt-compare-col { border-left: none; padding-left: 0; border-top: 1px solid #ECE5DA; padding-top: 1rem; }
   .gt-brief-save { margin-left: 0; }
 }
+
+/* Mobile share-card preview: the 1200x630 PNG stays the download, but at
+   phone width it shrinks until its lines are ~7px and blur together, so
+   phones show this readable HTML version of the same card instead. */
+.gt-share-preview { display: none; }
+@media (max-width: 600px) {
+  .gt-canvas-wrap { display: none; }
+  .gt-share-preview {
+    display: block;
+    background: #FBF8F3;
+    border: 1px solid #ECE5DA;
+    border-top: 4px solid var(--band, #B8860B);
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem 1.15rem;
+    margin-bottom: 1rem;
+    color: #1F1B17;
+  }
+  .gt-share-preview p { margin: 0; color: #1F1B17; }
+  .gt-share-preview .gt-sp-kicker,
+  .gt-share-preview .gt-sp-url { color: #6B6258; }
+  .gt-share-preview .gt-sp-country,
+  .gt-share-preview .gt-sp-band,
+  .gt-share-preview .gt-sp-guide { color: #5E564D; }
+  .gt-share-preview .gt-sp-num { color: var(--band, #B8860B); }
+  .gt-sp-kicker,
+  .gt-sp-url {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    color: #6B6258;
+  }
+  .gt-sp-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+  }
+  .gt-sp-city { min-width: 0; }
+  .gt-sp-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+  .gt-sp-country { margin-top: 0.2rem !important; font-size: 0.9rem; color: #5E564D; }
+  .gt-sp-score { text-align: right; flex-shrink: 0; }
+  .gt-sp-num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--band, #B8860B);
+  }
+  .gt-sp-band { margin-top: 0.25rem !important; font-size: 0.78rem; font-weight: 500; color: #5E564D; white-space: nowrap; }
+  .gt-sp-now {
+    margin-top: 0.95rem !important;
+    padding-top: 0.85rem;
+    border-top: 1px solid #E6DFD4;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .gt-sp-guide {
+    margin-top: 0.45rem !important;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #5E564D;
+  }
+  .gt-sp-url { margin-top: 0.95rem !important; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+}
