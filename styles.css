@@ -12509,3 +12509,34 @@ footer.footer {
   font-size: 1.55rem;
   color: #2A241E;
 }
+
+/* Mobile city pages: show the landmark photograph as its own bright panel
+   above the reading, instead of a washed-out backdrop behind the text. */
+@media (max-width: 899px) {
+  .city-header-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .city-header-photo {
+    position: relative;
+    inset: auto;
+    order: -1;
+    width: 100%;
+    height: 210px;
+    margin: 0 0 1.1rem;
+    border-radius: 10px;
+  }
+  .city-header-photo::after {
+    background: linear-gradient(180deg, rgba(246, 241, 232, 0) 72%, rgba(246, 241, 232, 0.18) 100%) !important;
+  }
+  .city-header .city-header-photo-credit {
+    color: #fff !important;
+    text-shadow: 0 1px 2px rgba(20, 16, 12, 0.65);
+  }
+}
+
+/* Tier plate was a dark chip left over from the dark theme. */
+.tier-plate-outline { fill: #F3EBDD; stroke: #A6844A; }
+.city-tier-badge-anchor { color: #3A322A; }
+.city-tier-badge-anchor .tier-plate-outline { stroke: #A6844A; filter: none; }
+.tier-plate-code, .tier-plate-code::after, .tier-plate-num { color: #4E453C; }
