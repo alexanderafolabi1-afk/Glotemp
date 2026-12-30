@@ -42,18 +42,13 @@
   function renderSVG(value, opts) {
     opts = opts || {};
     const v = typeof value === 'number' && !Number.isNaN(value) ? value : 0;
-    const deg = angleFor(v);
-    const id = opts.id ? ` id="${opts.id}"` : '';
-    const label = opts.ariaLabel || `Reading ${v.toFixed(1)} out of 10`;
-    return `<svg${id} class="gt-gauge" viewBox="0 0 100 88" role="img" aria-label="${label.replace(/"/g, '&quot;')}" data-gauge-value="${v}">
-      <circle cx="${CX}" cy="${CY}" r="${R_FACE}" class="gt-gauge-face" />
-      <circle cx="${CX}" cy="${CY}" r="${R_FACE}" class="gt-gauge-ring" />
-      <g class="gt-gauge-ticks">${ticksSVG()}</g>
-      <g class="gt-gauge-needle" style="transform-origin: ${CX}px ${CY}px; --gauge-deg: ${deg.toFixed(2)}deg;">
-        <line x1="${CX}" y1="${CY}" x2="${CX}" y2="${(CY - NEEDLE_LEN).toFixed(2)}" />
-      </g>
-      <circle cx="${CX}" cy="${CY}" r="3.2" class="gt-gauge-pivot" />
-    </svg>`;
+    const pct = Math.max(0, Math.min(100, (v / 10) * 100));
+    const id = opts.id ? ' id="' + opts.id + '"' : '';
+    const label = opts.ariaLabel || ('Reading ' + v.toFixed(1) + ' out of 10');
+    return '<div' + id + ' class="gt-gauge gt-reading-scale" role="img" aria-label="' + label.replace(/"/g, '&quot;') + '" data-gauge-value="' + v + '">' +
+      '<span class="gt-reading-scale-track"><span class="gt-reading-scale-fill" style="width:' + pct.toFixed(1) + '%"></span></span>' +
+      '<span class="gt-reading-scale-caption">' + v.toFixed(1) + ' of 10</span>' +
+    '</div>';
   }
 
   // Animates an already-rendered gauge (from renderSVG, found by id or a

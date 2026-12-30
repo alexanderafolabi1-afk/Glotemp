@@ -12394,3 +12394,54 @@ footer.footer {
     margin-right: auto !important;
   }
 }
+
+
+/* Light first-visit welcome, and a reading scale instead of a clock dial. */
+.welcome-intro-overlay {
+  background: rgba(247, 243, 236, 0.78) !important;
+  color: #1E1A16 !important;
+  --bone: #1E1A16;
+  --ivory: #1E1A16;
+  --ash: #5A5046;
+  --sand: #5A5046;
+}
+.welcome-intro-modal,
+.welcome-intro-modal h1,
+.welcome-intro-modal h2,
+.welcome-intro-modal p,
+.welcome-intro-modal button {
+  color: #1E1A16 !important;
+}
+.welcome-intro-modal::before {
+  background: #FBF8F2 !important;
+  box-shadow: 0 18px 50px rgba(70, 52, 30, 0.16) !important;
+  filter: none !important;
+}
+.welcome-intro-radio-btn,
+.welcome-intro-next,
+.welcome-intro-back {
+  background: #F3EBDD !important;
+  color: #1E1A16 !important;
+  border-color: #D9CBB4 !important;
+}
+.city-gauge-mount { width: min(220px, 100%); }
+.gt-reading-scale { display: grid; gap: 0.45rem; width: 100%; }
+.gt-reading-scale-track {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+  background: #E7DCCB;
+  overflow: hidden;
+}
+.gt-reading-scale-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: #B08D57;
+}
+.gt-reading-scale-caption {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: #5A5046;
+  font-size: 0.92rem;
+}
