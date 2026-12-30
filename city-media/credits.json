@@ -38,9 +38,9 @@
     },
     "mumbai": {
       "src": "/city-media/mumbai/1.jpg",
-      "creator": "https://reddit.com/u/AffectionateMind26",
-      "licence": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mumbai_Skyline_Sunrise.jpg"
+      "creator": "Vidur Malhotra",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mumbai_Skyline_Wide.jpg"
     },
     "beijing": {
       "src": "/city-media/beijing/1.jpg",
@@ -50,9 +50,9 @@
     },
     "osaka": {
       "src": "/city-media/osaka/1.jpg",
-      "creator": "excl-zoo",
-      "licence": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minato-Great-Bridge_Osaka.jpg"
+      "creator": "Dick Thomas Johnson from Tokyo, Japan",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Osaka_Castle_and_surrounding_areas.jpg"
     },
     "nyc": {
       "src": "/city-media/nyc/1.jpg",
@@ -74,15 +74,15 @@
     },
     "toronto": {
       "src": "/city-media/toronto/1.jpg",
-      "creator": "Chester from Toronto, Canada",
+      "creator": "kyle tsui from Washington, DC, USA",
       "licence": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toronto_skyline_near_St_James_Cathedral_(33326362208).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toronto_Skyline_(55247716).jpg"
     },
     "sydney": {
       "src": "/city-media/sydney/1.jpg",
-      "creator": "Robert Montgomery",
+      "creator": "Jorge Láscar from Melbourne, Australia",
       "licence": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Cathedral_Square,_Sydney.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sydney_as_seen_from_the_Sydney_Harbour_Bridge_(16448539798).jpg"
     },
     "berlin": {
       "src": "/city-media/berlin/1.jpg",
@@ -254,9 +254,9 @@
     },
     "dallas": {
       "src": "/city-media/dallas/1.jpg",
-      "creator": "Photo: Andreas Praefcke",
-      "licence": "CC BY 3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dallas_skyline_and_suburbs.jpg"
+      "creator": "airbus777",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dallas_skyline_and_streetcar_-_Feb_8,_2017.jpg"
     },
     "minneapolis": {
       "src": "/city-media/minneapolis/1.jpg",
@@ -290,9 +290,9 @@
     },
     "madrid": {
       "src": "/city-media/madrid/1.jpg",
-      "creator": "chicadelatele",
-      "licence": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madrid-Almudena_Cathedral_and_Royal_Palace.jpg"
+      "creator": "Tamorlan",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_Madrid_from_Debod_-_2011.JPG"
     },
     "barcelona": {
       "src": "/city-media/barcelona/1.jpg",
@@ -374,9 +374,9 @@
     },
     "bucharest": {
       "src": "/city-media/bucharest/1.jpg",
-      "creator": "Bianca9012",
+      "creator": "falco",
       "licence": "CC0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bucharest_St_Joseph_Cathedral_sideview.jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bucharest_Patriarchal_Cathedral_of_St_Constantine_and_Helena.jpg"
     },
     "kyiv": {
       "src": "/city-media/kyiv/1.jpg",
@@ -470,9 +470,9 @@
     },
     "chengdu": {
       "src": "/city-media/chengdu/1.jpg",
-      "creator": "Hallelujahgod",
-      "licence": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgin_Mary_Statue_in_Chengdu_Green_Bridge_Church.jpg"
+      "creator": "George N",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chengdu_skyline_June_2017.jpg"
     },
     "wuhan": {
       "src": "/city-media/wuhan/1.jpg",
@@ -908,9 +908,9 @@
     },
     "hallstatt": {
       "src": "/city-media/hallstatt/1.jpg",
-      "creator": "Pavel.Shulekin",
-      "licence": "CC BY 3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hallstatt_cathedral_-_panoramio.jpg"
+      "creator": "Andrim",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Austria_hallstatt.JPG"
     },
     "bruges": {
       "src": "/city-media/bruges/1.jpg",
@@ -968,9 +968,9 @@
     },
     "gdansk": {
       "src": "/city-media/gdansk/1.jpg",
-      "creator": "Łukasz Golowanow",
+      "creator": "Kdybx",
       "licence": "CC BY 3.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gda%C5%84sk_21.JPG"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:City_of_Gdansk.jpg"
     },
     "matera": {
       "src": "/city-media/matera/1.jpg",
@@ -1052,9 +1052,9 @@
     },
     "paphos": {
       "src": "/city-media/paphos/1.jpg",
-      "creator": "George M. Groutas from Dali, Nicosia, Cyprus",
-      "licence": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arminou,_Paphos_District,_Cyprus.jpg"
+      "creator": "Dmitry Panov",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paphos_Marine,_Cyprus_-_panoramio.jpg"
     },
     "aqaba": {
       "src": "/city-media/aqaba/1.jpg",
@@ -1334,15 +1334,15 @@
     },
     "key-west": {
       "src": "/city-media/key-west/1.jpg",
-      "creator": "Boston Public Library",
-      "licence": "Public domain",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahia_Honda_Bridge,_highest_span_of_Overseas_Highway_on_way_to_Key_West,_Florida.jpg"
+      "creator": "Gervacio Rosales",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calle_durval_-_panoramio.jpg"
     },
     "banff": {
       "src": "/city-media/banff/1.jpg",
-      "creator": "Daniel from Glasgow, United Kingdom",
+      "creator": "Phil Whitehouse from London, United Kingdom",
       "licence": "CC BY 2.0",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_day_in_Banff_(48743834378).jpg"
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banff_Avenue_(3866849216).jpg"
     },
     "capri": {
       "src": "/city-media/capri/1.jpg",
