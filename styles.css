@@ -12445,3 +12445,67 @@ footer.footer {
   color: #5A5046;
   font-size: 0.92rem;
 }
+
+/* Light editorial homepage: real London photograph, no clock dial. */
+.hero-instrument-section {
+  --bone: #1E1A16;
+  --ivory: #1E1A16;
+  --ash: #4E453C;
+  --sand: #4E453C;
+  color: #1E1A16;
+  background: #F7F3EC;
+}
+.hero-instrument-section::before {
+  background-color: #E7F1F8;
+  background-image:
+    linear-gradient(to right,
+      rgba(251, 248, 242, 0.92) 0%,
+      rgba(251, 248, 242, 0.78) 34%,
+      rgba(251, 248, 242, 0.28) 58%,
+      rgba(251, 248, 242, 0.06) 78%,
+      rgba(251, 248, 242, 0) 100%),
+    url('/city-media/london/1.jpg');
+  background-size: cover, cover;
+  background-position: center, 62% center;
+}
+.hero-headline,
+.hero-subhead,
+.hero-search-input,
+.hero-search-go,
+.hero-cta {
+  color: #1E1A16 !important;
+}
+.hero-search-input {
+  background: rgba(255, 252, 247, 0.88) !important;
+  border-color: #CDBFA8 !important;
+}
+.hero-search-go {
+  background: rgba(255, 252, 247, 0.88) !important;
+  border-color: #CDBFA8 !important;
+}
+.hero-instrument,
+.hero-sound-toggle {
+  display: none !important;
+}
+.welcome-intro-dots { display: none !important; }
+
+/* Vertical readings as plain numbers, not clock dials. */
+.instrument-dial {
+  width: auto;
+  height: auto;
+  min-width: 4.5rem;
+  padding: 0.15rem 0.2rem 0.35rem;
+  border-bottom: 2px solid #C4A46A;
+}
+.instrument-dial::before,
+.instrument-dial svg {
+  display: none !important;
+}
+.instrument-value,
+.instrument-value-compact {
+  position: static;
+  transform: none;
+  display: block;
+  font-size: 1.55rem;
+  color: #2A241E;
+}
