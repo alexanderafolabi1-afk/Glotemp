@@ -1,1594 +1,1792 @@
 {
- "cities": {
-  "tokyo": {
-   "src": "/city-media/tokyo/1.jpg",
-   "creator": "xegxef",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Residential_skyscrapers_in_Chuo-ku,_Tokyo,_view_from_Rainbow_Bridge_(2016-12-10_by_xegxef_@Pixabay_2086643).jpg"
-  },
-  "delhi": {
-   "src": "/city-media/delhi/1.jpg",
-   "creator": "Art Poskanzer from Berkeley, USA",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Digambar_Jain_Lal_Mandir,_Chandni_Chowk,_Delhi.jpg"
-  },
-  "shanghai": {
-   "src": "/city-media/shanghai/1.jpg",
-   "creator": "xiquinhosilva",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_(32208802494).jpg"
-  },
-  "sao-paulo": {
-   "src": "/city-media/sao-paulo/1.jpg",
-   "creator": "Wilfredo Rodríguez (Wilfredor)",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg"
-  },
-  "mexico-city": {
-   "src": "/city-media/mexico-city/1.jpg",
-   "creator": "Eternalsleeper at English Wikipedia",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mexico_City_Metropolitan_Cathedral_cross.jpg"
-  },
-  "cairo": {
-   "src": "/city-media/cairo/1.jpg",
-   "creator": "Richard Mortel",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_Ibn_Tulun_and_spiral_minaret_of_Mamluk_Sultan_Lajin,_1296,_Cairo.jpg"
-  },
-  "mumbai": {
-   "src": "/city-media/mumbai/1.jpg",
-   "creator": "https://reddit.com/u/AffectionateMind26",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mumbai_Skyline_Sunrise.jpg"
-  },
-  "beijing": {
-   "src": "/city-media/beijing/1.jpg",
-   "creator": "Francisco Anzola",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Skyline_(6230262259).jpg"
-  },
-  "osaka": {
-   "src": "/city-media/osaka/1.jpg",
-   "creator": "excl-zoo",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minato-Great-Bridge_Osaka.jpg"
-  },
-  "nyc": {
-   "src": "/city-media/nyc/1.jpg",
-   "creator": "Jakub Hałun",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_and_One_Manhattan_Square,_New_York_City,_20231002_0915_1578.jpg"
-  },
-  "london": {
-   "src": "/city-media/london/1.jpg",
-   "creator": "Jim Linwood from London",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Paul%27s_Cathedral_Seen_From_The_South_Bank_-_London._(37697369275).jpg"
-  },
-  "paris": {
-   "src": "/city-media/paris/1.jpg",
-   "creator": "Getfunky Paris",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg"
-  },
-  "toronto": {
-   "src": "/city-media/toronto/1.jpg",
-   "creator": "Chester from Toronto, Canada",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toronto_skyline_near_St_James_Cathedral_(33326362208).jpg"
-  },
-  "sydney": {
-   "src": "/city-media/sydney/1.jpg",
-   "creator": "Robert Montgomery",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Cathedral_Square,_Sydney.jpg"
-  },
-  "berlin": {
-   "src": "/city-media/berlin/1.jpg",
-   "creator": "Bleppo",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%9Cber_den_D%C3%A4chern_von_Berlin.jpg"
-  },
-  "dubai": {
-   "src": "/city-media/dubai/1.jpg",
-   "creator": "Norlando Pobre",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg"
-  },
-  "singapore": {
-   "src": "/city-media/singapore/1.jpg",
-   "creator": "Merlion444",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Singapore_Skyline_from_Elgin_Bridge.JPG"
-  },
-  "hong-kong": {
-   "src": "/city-media/hong-kong/1.jpg",
-   "creator": "Simon Ho from Hong Kong, China",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_%E2%80%93_Hong_Kong.jpg"
-  },
-  "bangkok": {
-   "src": "/city-media/bangkok/1.jpg",
-   "creator": "Photo Dharma from Sadao, Thailand",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:001_Central_Prang_and_Satellite_(9173671438).jpg"
-  },
-  "istanbul": {
-   "src": "/city-media/istanbul/1.jpg",
-   "creator": "Hunanuk",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg"
-  },
-  "medellin": {
-   "src": "/city-media/medellin/1.jpg",
-   "creator": "User: (WT-shared) CONOCER at wts wikivoyage",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valley_of_Medell%C3%ADn-_skyline.jpg"
-  },
-  "bogota": {
-   "src": "/city-media/bogota/1.jpg",
-   "creator": "Leandro Neumann Ciuffo from Catania, Italy",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral_primada_(Bogot%C3%A1).jpg"
-  },
-  "buenos-aires": {
-   "src": "/city-media/buenos-aires/1.jpg",
-   "creator": "Luis Argerich from Buenos Aires, Argentina",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_skyline_day.jpg"
-  },
-  "santiago": {
-   "src": "/city-media/santiago/1.jpg",
-   "creator": "She Paused 4 Thought",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Around_Santiago_(16363770954).jpg"
-  },
-  "lima": {
-   "src": "/city-media/lima/1.jpg",
-   "creator": "Pavel Špindler",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lima_-_n%C3%A1m%C4%9Bst%C3%AD_Plaza_de_Armas_-_panoramio.jpg"
-  },
-  "moscow": {
-   "src": "/city-media/moscow/1.jpg",
-   "creator": "Jorge Láscar from Melbourne, Australia",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_domes_at_Cathedral_Square_(inside_the_Moscow_Kremlin)_(19968714741).jpg"
-  },
-  "seoul": {
-   "src": "/city-media/seoul/1.jpg",
-   "creator": "pixabay: @heecheol890102",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yeouido_Han_River_Seoul_Bamseom_Pixabay_1602524.jpg"
-  },
-  "ankara": {
-   "src": "/city-media/ankara/1.jpg",
-   "creator": "William Neuheisel from DC, US",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ataturk%27s_Mausoleum_(6225341313).jpg"
-  },
-  "nairobi": {
-   "src": "/city-media/nairobi/1.jpg",
-   "creator": "afromusing",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nairobi_Skyline_from_BBC_Studios.jpg"
-  },
-  "los-angeles": {
-   "src": "/city-media/los-angeles/1.jpg",
-   "creator": "Matthew Field",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Griffith_observatory_2006.jpg"
-  },
-  "chicago": {
-   "src": "/city-media/chicago/1.jpg",
-   "creator": "(vincent desjardins) from Paris, France",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicago_(ILL)_Art_institute_of_Chicago,_Lakeshore_East_%22_Skyline_%22_(4825808893).jpg"
-  },
-  "miami": {
-   "src": "/city-media/miami/1.jpg",
-   "creator": "Averette",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_skyline_20080517.jpg"
-  },
-  "houston": {
-   "src": "/city-media/houston/1.jpg",
-   "creator": "Ed Uthman , Houston, Texas, USA",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houston_Downtown_Skyline_2010.JPG"
-  },
-  "vancouver": {
-   "src": "/city-media/vancouver/1.jpg",
-   "creator": "quinet",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vancouver-bridge.jpg"
-  },
-  "montreal": {
-   "src": "/city-media/montreal/1.jpg",
-   "creator": "Jiaqian AirplaneFan",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montreal_downtown_-_panoramio.jpg"
-  },
-  "san-francisco": {
-   "src": "/city-media/san-francisco/1.jpg",
-   "creator": "Kylelovesyou",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Light_on_the_Portsmouth_Square_pedestrian_bridge_in_San_Francisco.jpg"
-  },
-  "guadalajara": {
-   "src": "/city-media/guadalajara/1.jpg",
-   "creator": "El Gran Dee",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santuario_de_Guadalupe_-_GDL_JAL.jpg"
-  },
-  "atlanta": {
-   "src": "/city-media/atlanta/1.jpg",
-   "creator": "Thomson200",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium,_July_2018.jpg"
-  },
-  "seattle": {
-   "src": "/city-media/seattle/1.jpg",
-   "creator": "User:Cmglee modification of original by User:Spicypepper999",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Downtown_Aerial,_July_2025_(zoomed_and_perspective_corrected).jpg"
-  },
-  "washington-dc": {
-   "src": "/city-media/washington-dc/1.jpg",
-   "creator": "Shubert Ciencia",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Cathedral_(Washington_DC).jpg"
-  },
-  "phoenix": {
-   "src": "/city-media/phoenix/1.jpg",
-   "creator": "Mark S. Süever",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phoenix_Midtown_Punchcard_-_panoramio.jpg"
-  },
-  "monterrey": {
-   "src": "/city-media/monterrey/1.jpg",
-   "creator": "Thierry Caro 's father",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%89glise-Monterrey.JPG"
-  },
-  "dallas": {
-   "src": "/city-media/dallas/1.jpg",
-   "creator": "Photo: Andreas Praefcke",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dallas_skyline_and_suburbs.jpg"
-  },
-  "minneapolis": {
-   "src": "/city-media/minneapolis/1.jpg",
-   "creator": "Tony Webster from Portland, Oregon, United States",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minneapolis_Skyline_(2537339475).jpg"
-  },
-  "denver": {
-   "src": "/city-media/denver/1.jpg",
-   "creator": "Alex Gray",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Denver_Skyline_(147779451).jpeg"
-  },
-  "philadelphia": {
-   "src": "/city-media/philadelphia/1.jpg",
-   "creator": "TECHNICALINTERFACE",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philadelphia_Skyline_Amtrak.jpg"
-  },
-  "san-diego": {
-   "src": "/city-media/san-diego/1.jpg",
-   "creator": "Scott Cameron",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Diego_Skyline_-_panoramio.jpg"
-  },
-  "havana": {
-   "src": "/city-media/havana/1.jpg",
-   "creator": "Christopher Michel",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cuba_libre_(6941395159).jpg"
-  },
-  "madrid": {
-   "src": "/city-media/madrid/1.jpg",
-   "creator": "chicadelatele",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madrid-Almudena_Cathedral_and_Royal_Palace.jpg"
-  },
-  "barcelona": {
-   "src": "/city-media/barcelona/1.jpg",
-   "creator": "Felix König",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avinguda_de_la_Reina_Maria_Cristina_Barcelona_2013.jpg"
-  },
-  "milan": {
-   "src": "/city-media/milan/1.jpg",
-   "creator": "l0da_ralta",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo,_Milan,_Italy_(9474121942).jpg"
-  },
-  "amsterdam": {
-   "src": "/city-media/amsterdam/1.jpg",
-   "creator": "pxhere photo",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_Skyline_View.jpg"
-  },
-  "warsaw": {
-   "src": "/city-media/warsaw/1.jpg",
-   "creator": "Quintin Soloviev",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_of_Warsaw,_Poland_(cropped).jpg"
-  },
-  "stockholm": {
-   "src": "/city-media/stockholm/1.jpg",
-   "creator": "OleNeitzel",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Munkbroleden_with_Kornhamstorg_at_Gamla_Stan,_Stockholm,_Sweden_01.jpg"
-  },
-  "vienna": {
-   "src": "/city-media/vienna/1.jpg",
-   "creator": "Felix König",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karlskirche_Wien_September_2016.jpg"
-  },
-  "prague": {
-   "src": "/city-media/prague/1.jpg",
-   "creator": "MurderousPass",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prague_skyline_view.jpg"
-  },
-  "budapest": {
-   "src": "/city-media/budapest/1.jpg",
-   "creator": "Thomas Quine",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chain_Bridge_east_part_from_Pest,_Budapest_skyline_(22936122885).jpg"
-  },
-  "munich": {
-   "src": "/city-media/munich/1.jpg",
-   "creator": "Pixelteufel",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schloss_Nymphenburg_M%C3%BCnich.jpg"
-  },
-  "brussels": {
-   "src": "/city-media/brussels/1.jpg",
-   "creator": "Luca Mangiat",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tour_et_Taxis_-_Brussels_Skyline_(cropped).jpg"
-  },
-  "copenhagen": {
-   "src": "/city-media/copenhagen/1.jpg",
-   "creator": "Albertyanks - Albert Jankowski",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copenhagen_Cathedral_as_seen_from_Rundet%C3%A5n_321.jpg"
-  },
-  "helsinki": {
-   "src": "/city-media/helsinki/1.jpg",
-   "creator": "Jorge Láscar from Australia",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lascar_Suurkirkko_(Helsinki_Cathedral)_(4548657637).jpg"
-  },
-  "athens": {
-   "src": "/city-media/athens/1.jpg",
-   "creator": "Steve Swayne",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
-  },
-  "bucharest": {
-   "src": "/city-media/bucharest/1.jpg",
-   "creator": "Bianca9012",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bucharest_St_Joseph_Cathedral_sideview.jpg"
-  },
-  "kyiv": {
-   "src": "/city-media/kyiv/1.jpg",
-   "creator": "Sajmon",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Michael%27s_cathedral_2006,_Kyiv.jpg"
-  },
-  "lyon": {
-   "src": "/city-media/lyon/1.png",
-   "creator": "Benoit Prieur",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancien_palais_de_justice_depuis_la_Passerelle_du_Palais_de_Justice_(Lyon)_en_juin_2019.jpg"
-  },
-  "rotterdam": {
-   "src": "/city-media/rotterdam/1.jpg",
-   "creator": "Rob Oo",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_Rotterdam,_taken_from_the_roof_of_the_Maassilo,_Rotterdam,_The_Netherlands.jpg"
-  },
-  "krakow": {
-   "src": "/city-media/krakow/1.jpg",
-   "creator": "Rj1979",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_236.jpg"
-  },
-  "hamburg": {
-   "src": "/city-media/hamburg/1.jpg",
-   "creator": "Andrew Milligan sumo",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nikolaifleet,_HafenCity,_Hamburg_(48854701806).jpg"
-  },
-  "seville": {
-   "src": "/city-media/seville/1.jpg",
-   "creator": "JaimePF55",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gold_Tower_Guadalquivir_Seville_Tower_Arabic.jpg"
-  },
-  "porto": {
-   "src": "/city-media/porto/1.jpg",
-   "creator": "Валерий Дед",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto,_Ponte_da_Arr%C3%A1bida_-_panoramio.jpg"
-  },
-  "sofia": {
-   "src": "/city-media/sofia/1.jpg",
-   "creator": "acediscovery",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Cathedral_Sofia.jpg"
-  },
-  "vilnius": {
-   "src": "/city-media/vilnius/1.jpg",
-   "creator": "Pavel Pavel",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vilnius_Cathedral_Square_in_winter_(2014).jpg"
-  },
-  "bangalore": {
-   "src": "/city-media/bangalore/1.jpg",
-   "creator": "Abhiman Singh",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangalore_Panorama_(48186394847).jpg"
-  },
-  "hyderabad": {
-   "src": "/city-media/hyderabad/1.jpg",
-   "creator": "K.Venkataramana",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pochammatalli_temple_at_Gangaram,_Chandanagar,_Hyderabad.jpg"
-  },
-  "dhaka": {
-   "src": "/city-media/dhaka/1.jpg",
-   "creator": "Francisco Anzola from United States",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ahsan_Manzil_(31391134405).jpg"
-  },
-  "karachi": {
-   "src": "/city-media/karachi/1.jpg",
-   "creator": "Ktownboy103",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clifton_Karachi_View.jpg"
-  },
-  "kolkata": {
-   "src": "/city-media/kolkata/1.jpg",
-   "creator": "Syed098",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolkata_skyline_viewed_from_Howrah_Bridge.jpg"
-  },
-  "guangzhou": {
-   "src": "/city-media/guangzhou/1.jpg",
-   "creator": "jo.sau",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guangzhou_skyline.jpg"
-  },
-  "chengdu": {
-   "src": "/city-media/chengdu/1.jpg",
-   "creator": "Hallelujahgod",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgin_Mary_Statue_in_Chengdu_Green_Bridge_Church.jpg"
-  },
-  "wuhan": {
-   "src": "/city-media/wuhan/1.jpg",
-   "creator": "Sherbet",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gude_Temple,_Wuhan,_Hubei,_China1.jpg"
-  },
-  "taipei": {
-   "src": "/city-media/taipei/1.jpg",
-   "creator": "Sinchen.Lin",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taipei_Skyline_2016.jpg"
-  },
-  "kuala-lumpur": {
-   "src": "/city-media/kuala-lumpur/1.jpg",
-   "creator": "Santaria Fi",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Mosque_of_Malaysia,_Kuala_Lumpur_2026.jpg"
-  },
-  "jakarta": {
-   "src": "/city-media/jakarta/1.jpg",
-   "creator": "Henk van Rinsum",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Collectie_NMvWereldculturen,_TM-20020673,_Dia-_Oud_en_nieuw_Jakarta_rond_het_Merdeka_plein.,_Henk_van_Rinsum,_1980.jpg"
-  },
-  "manila": {
-   "src": "/city-media/manila/1.jpg",
-   "creator": "Judgefloro",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:01063jfIntramuros_Manila_Landmarks_Buildingsfvf_19.jpg"
-  },
-  "ho-chi-minh": {
-   "src": "/city-media/ho-chi-minh/1.jpg",
-   "creator": "yeowatzup",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Notre_Dame_Cathedral,_Ho_Chi_Minh_City,_Vietnam_(2513853472).jpg"
-  },
-  "hanoi": {
-   "src": "/city-media/hanoi/1.jpg",
-   "creator": "Syced",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_on_Hanoi_West_Lake,_2003_summer.jpg"
-  },
-  "melbourne": {
-   "src": "/city-media/melbourne/1.jpg",
-   "creator": "Justin Halliday",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melbourne_City_Misty_Skyline_Federation_Square.jpg"
-  },
-  "auckland": {
-   "src": "/city-media/auckland/1.jpg",
-   "creator": "Joerg Mueller",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auckland-skyline.jpg"
-  },
-  "lahore": {
-   "src": "/city-media/lahore/1.jpg",
-   "creator": "Guilhem Vellut from Annecy, France",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Badshahi_Masjid_from_Shahi_Qila_(Lahore_Fort)_@_Lahore_(15459168662).jpg"
-  },
-  "colombo": {
-   "src": "/city-media/colombo/1.jpg",
-   "creator": "Just a Brazilian man from Brazil",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colombo,_Sri_Lanka_(51257827156).jpg"
-  },
-  "yangon": {
-   "src": "/city-media/yangon/1.jpg",
-   "creator": "khaipi",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Mary%27s_Cathedral,_Yangon,_Myanmar.jpg"
-  },
-  "kathmandu": {
-   "src": "/city-media/kathmandu/1.jpg",
-   "creator": "Vyacheslav Argenberg",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Maju_Dega_2,_Nepal.jpg"
-  },
-  "chennai": {
-   "src": "/city-media/chennai/1.jpg",
-   "creator": "B Balaji from Chennai, India",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chennai,_Beach.jpg"
-  },
-  "pune": {
-   "src": "/city-media/pune/1.jpg",
-   "creator": "Randy Breese",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_of_Pune_city_as_seen_from_The_Westin_Koregaon_Park.jpg"
-  },
-  "tianjin": {
-   "src": "/city-media/tianjin/1.jpg",
-   "creator": "Silenceman",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009%E5%B9%B4%E5%BB%BA%E8%AE%BE%E4%B8%AD%E7%9A%84%E6%B4%A5%E5%A1%94%E5%92%8C%E6%B4%A5%E9%97%A8_-_panoramio.jpg"
-  },
-  "chongqing": {
-   "src": "/city-media/chongqing/1.jpg",
-   "creator": "山城崽儿",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shibanpo_Bridge_in_Chongqing.jpg"
-  },
-  "nanjing": {
-   "src": "/city-media/nanjing/1.jpg",
-   "creator": "HanjoH",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nanjing_Skyline_2010.jpg"
-  },
-  "perth": {
-   "src": "/city-media/perth/1.jpg",
-   "creator": "User:JarrahTree",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perth_skyline_from_northside_of_Horseshoe_bridge_in_2012.jpg"
-  },
-  "brisbane": {
-   "src": "/city-media/brisbane/1.jpg",
-   "creator": "-wuppertaler",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:AUS_Brisbane,_Central_Business_District,_Reddacliff_Place_008_(cropped).jpg"
-  },
-  "phnom-penh": {
-   "src": "/city-media/phnom-penh/1.jpg",
-   "creator": "epidemiks",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:SKYLINE.OF.PHNOM.PENH.OLYMPIC.jpg"
-  },
-  "busan": {
-   "src": "/city-media/busan/1.jpg",
-   "creator": "부산대학교 홍보실",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EB%B6%80%EC%82%B0%EB%8C%80_%EC%A0%84%EA%B2%BD_%EB%93%9C%EB%A1%A0.jpg"
-  },
-  "nagoya": {
-   "src": "/city-media/nagoya/1.jpg",
-   "creator": "Bariston",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Higashiyama_sky_tower.jpg"
-  },
-  "surabaya": {
-   "src": "/city-media/surabaya/1.jpg",
-   "creator": "Sakurai Midori",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel_Sahid_Surabaya.JPG"
-  },
-  "harbin": {
-   "src": "/city-media/harbin/1.jpg",
-   "creator": "ChiralJon",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Sophia_Cathedral,_Harbin,_China.jpg"
-  },
-  "adelaide": {
-   "src": "/city-media/adelaide/1.jpg",
-   "creator": "SuperEgz",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adelaide_2014.jpg"
-  },
-  "ulaanbaatar": {
-   "src": "/city-media/ulaanbaatar/1.jpg",
-   "creator": "Susynoid",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%BCkhbaatar_Square,_Ulaanbaatar,_Mongolia_(2007).jpg"
-  },
-  "sapporo": {
-   "src": "/city-media/sapporo/1.jpg",
-   "creator": "663highland",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hokkaido_Prefectural_Office02s5s4272.jpg"
-  },
-  "vientiane": {
-   "src": "/city-media/vientiane/1.jpg",
-   "creator": "Francisco Anzola",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vientiane_Temple_(1490743564).jpg"
-  },
-  "tehran": {
-   "src": "/city-media/tehran/1.jpg",
-   "creator": "Behrooz Rezvani",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arteah_Highway,_Tehran,_march,2010_-_panoramio.jpg"
-  },
-  "caracas": {
-   "src": "/city-media/caracas/1.jpg",
-   "creator": "Guillermo Ramos Flamerich",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caracas_Cathedral.jpg"
-  },
-  "guayaquil": {
-   "src": "/city-media/guayaquil/1.jpg",
-   "creator": "Athena Lao",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puente_en_malec%C3%B3n,_Guayaquil,_Ecuador.jpg"
-  },
-  "quito": {
-   "src": "/city-media/quito/1.jpg",
-   "creator": "Krunchky (talk)",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basilica_del_Voto_Nacional.jpg"
-  },
-  "fortaleza": {
-   "src": "/city-media/fortaleza/1.jpg",
-   "creator": "Joao Carlos Medau from Campinas, Brazil",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_-_Fortaleza-CE_(8433951864).jpg"
-  },
-  "porto-alegre": {
-   "src": "/city-media/porto-alegre/1.jpg",
-   "creator": "Edgar Weber",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_Alegre_Skyline.jpg"
-  },
-  "recife": {
-   "src": "/city-media/recife/1.jpg",
-   "creator": "denalidog - Alan",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Recife_Brazile_Temple_by_denalidog_-_Alan.jpg"
-  },
-  "cali": {
-   "src": "/city-media/cali/1.jpg",
-   "creator": "Mario Carvajal",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristo_Rey_en_Cali,_Colombia.jpg"
-  },
-  "montevideo": {
-   "src": "/city-media/montevideo/1.png",
-   "creator": "Aymatth2",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montevideo_aym8_Rambla.png"
-  },
-  "curitiba": {
-   "src": "/city-media/curitiba/1.jpg",
-   "creator": "henribergius",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curitiba_skyline_(Nov_28,_2005).jpg"
-  },
-  "johannesburg": {
-   "src": "/city-media/johannesburg/1.jpg",
-   "creator": "Evan Bench",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannesburg_CBD.jpg"
-  },
-  "cape-town": {
-   "src": "/city-media/cape-town/1.jpg",
-   "creator": "Marlin Clark/Unsplash",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Cape_Town_(iau2305a).jpg"
-  },
-  "kinshasa": {
-   "src": "/city-media/kinshasa/1.jpg",
-   "creator": "OtikolenoiL",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Immeuble_Sozacom_en_2024.jpg"
-  },
-  "addis-ababa": {
-   "src": "/city-media/addis-ababa/1.jpg",
-   "creator": "Sailko",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Addis_abeba,_cattedrale_di_san_giorgio,_esterno_05.jpg"
-  },
-  "accra": {
-   "src": "/city-media/accra/1.jpg",
-   "creator": "Francisco Anzola from United States",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Theatre_of_Ghana_(46534792205).jpg"
-  },
-  "dar-es-salaam": {
-   "src": "/city-media/dar-es-salaam/1.jpg",
-   "creator": "omoo Original uploader was Omoo at en.wikipedia",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dar-es-salaam.JPG"
-  },
-  "casablanca": {
-   "src": "/city-media/casablanca/1.jpg",
-   "creator": "User: (WT-shared) Radouane at wts wikivoyage",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place-ON_Casablanca.jpg"
-  },
-  "dakar": {
-   "src": "/city-media/dakar/1.jpg",
-   "creator": "mostroneddo",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dakar-Ind%C3%A9pendance.jpg"
-  },
-  "algiers": {
-   "src": "/city-media/algiers/1.jpg",
-   "creator": "Damouns (Damien Boilley) from France",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Algeri08.jpg"
-  },
-  "tunis": {
-   "src": "/city-media/tunis/1.jpg",
-   "creator": "Dacoslett",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:TunisAveHabibBourguiba.jpg"
-  },
-  "riyadh": {
-   "src": "/city-media/riyadh/1.jpg",
-   "creator": "Francisco Anzola",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masmak_Fort_(12753717253).jpg"
-  },
-  "doha": {
-   "src": "/city-media/doha/1.jpg",
-   "creator": "Zairon",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doha_Skyline_01.jpg"
-  },
-  "abu-dhabi": {
-   "src": "/city-media/abu-dhabi/1.jpg",
-   "creator": "giggel",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_-_Corniche_%E2%80%93_Skyline_-_%D8%A7%D9%84%D9%83%D9%88%D8%B1%D9%86%D9%8A%D8%B4_-_%D8%A7%D9%84%D8%A3%D9%81%D9%82_-_panoramio.jpg"
-  },
-  "tel-aviv": {
-   "src": "/city-media/tel-aviv/1.jpg",
-   "creator": "sunshinecity from Italy",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tel_Aviv-Yafo_(12275871006).jpg"
-  },
-  "beirut": {
-   "src": "/city-media/beirut/1.jpg",
-   "creator": "Rachel Ricci",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._George%27s_Cathedral,_Beirut.jpg"
-  },
-  "muscat": {
-   "src": "/city-media/muscat/1.jpg",
-   "creator": "Tristan",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Alam_Palace.jpg"
-  },
-  "kuwait-city": {
-   "src": "/city-media/kuwait-city/1.jpg",
-   "creator": "Francisco Anzola from United States",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuwait_City_skyline_(39710595225).jpg"
-  },
-  "jeddah": {
-   "src": "/city-media/jeddah/1.jpg",
-   "creator": "alimkasim",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotels_In_Jeddah_Corniche_-_panoramio.jpg"
-  },
-  "baghdad": {
-   "src": "/city-media/baghdad/1.jpg",
-   "creator": "Photo by U.S. Army Staff Sgt. Lorie Jewell",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarifiyah_Bridge,_Baghdad,_Iraq.jpg"
-  },
-  "milton-keynes": {
-   "src": "/city-media/milton-keynes/1.jpg",
-   "creator": "Steizer at English Wikipedia",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milton_Keynes_skyline.jpg"
-  },
-  "kyoto": {
-   "src": "/city-media/kyoto/1.jpg",
-   "creator": "Ray in Manila",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kinkakuji_(Golden_Pavilion),_Kyoto,_Japan_-_34036736784.jpg"
-  },
-  "hiroshima": {
-   "src": "/city-media/hiroshima/1.jpg",
-   "creator": "Rachelle Haun",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiroshima-003-2_(49324583538).jpg"
-  },
-  "nara": {
-   "src": "/city-media/nara/1.jpg",
-   "creator": "Saigen Jiro",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasuga-taisha,_chumon-1.jpg"
-  },
-  "kanazawa": {
-   "src": "/city-media/kanazawa/1.jpg",
-   "creator": "先従隗始",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanazawa_Castle_20200820_04.jpg"
-  },
-  "yokohama": {
-   "src": "/city-media/yokohama/1.jpg",
-   "creator": "663highland",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yokohama_landmark_tower01s3200.jpg"
-  },
-  "kobe": {
-   "src": "/city-media/kobe/1.jpg",
-   "creator": "Balon Greyjoy",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20190901_Kobe_Port_Tower-1.jpg"
-  },
-  "sendai": {
-   "src": "/city-media/sendai/1.jpg",
-   "creator": "Neuropower",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyscrapers_near_the_X-shaped_bridge_viewed_from_Sendai_castle_1.JPG"
-  },
-  "nagasaki": {
-   "src": "/city-media/nagasaki/1.jpg",
-   "creator": "Houjyou-Minori",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oura_Cathedral_20180623.jpg"
-  },
-  "naha": {
-   "src": "/city-media/naha/1.jpg",
-   "creator": "663highland",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saion_Square_Naha_Okinawa01s3s4500.jpg"
-  },
-  "takayama": {
-   "src": "/city-media/takayama/1.jpg",
-   "creator": "erysimum9",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naka_Bridge_over_the_Miya_River,_Takayama_-_Oct_23,_2010.jpg"
-  },
-  "beppu": {
-   "src": "/city-media/beppu/1.jpg",
-   "creator": "Harm from Hasselt, Belgium",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beppu_Myoban_bridge.jpg"
-  },
-  "gran-canaria": {
-   "src": "/city-media/gran-canaria/1.jpg",
-   "creator": "Gerd Fahrenhorst",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gran_Canaria_GC-1_Bridge_over_Barranco_de_Tauro_9558.jpg"
-  },
-  "salzburg": {
-   "src": "/city-media/salzburg/1.jpg",
-   "creator": "Herbert Ortner , Vienna, Austria",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salzburg_Samstrasse.jpg"
-  },
-  "hallstatt": {
-   "src": "/city-media/hallstatt/1.jpg",
-   "creator": "Pavel.Shulekin",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hallstatt_cathedral_-_panoramio.jpg"
-  },
-  "bruges": {
-   "src": "/city-media/bruges/1.jpg",
-   "creator": "Tim Adams",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beguinage_Bridge_Bruges_Belgium.jpg"
-  },
-  "interlaken": {
-   "src": "/city-media/interlaken/1.jpg",
-   "creator": "Yannick Bammert",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rail_bridge_across_the_Aare_in_Interlaken_(4871673535).jpg"
-  },
-  "dubrovnik": {
-   "src": "/city-media/dubrovnik/1.jpg",
-   "creator": "Bengt Nyman from Vaxholm, Sweden",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubrovnik_D81_4055_(38627453362).jpg"
-  },
-  "split": {
-   "src": "/city-media/split/1.jpg",
-   "creator": "TimeTravelRome",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peristyle_of_Diocletian%27s_Palace_-_Split_-_51387487617.jpg"
-  },
-  "ljubljana": {
-   "src": "/city-media/ljubljana/1.jpg",
-   "creator": "Andrew Milligan Sumo",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ljubljana_Old_Town,_Slovenia_(Old_Camera)_(33286165680).jpg"
-  },
-  "faro": {
-   "src": "/city-media/faro/1.jpg",
-   "creator": "Glen Bowman from Newcastle, England",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:FaroCathedral.jpg"
-  },
-  "valletta": {
-   "src": "/city-media/valletta/1.jpg",
-   "creator": "Ronny Siegel",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valletta_-_Our_Lady_of_Victories_Church.jpg"
-  },
-  "reykjavik": {
-   "src": "/city-media/reykjavik/1.jpg",
-   "creator": "Szilas",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk_Botanic_Garden_2014-08-02-2.jpg"
-  },
-  "tromso": {
-   "src": "/city-media/tromso/1.jpg",
-   "creator": "Bernt Rostad from Oslo, Norway",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Troms%C3%B8_Bridge_(8526973647).jpg"
-  },
-  "gdansk": {
-   "src": "/city-media/gdansk/1.jpg",
-   "creator": "Łukasz Golowanow",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gda%C5%84sk_21.JPG"
-  },
-  "matera": {
-   "src": "/city-media/matera/1.jpg",
-   "creator": "Sailko",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duomo_di_matera,_esterno,_portale_della_piazza.jpg"
-  },
-  "funchal": {
-   "src": "/city-media/funchal/1.jpg",
-   "creator": "Bengt Nyman",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madeira_4093.jpg"
-  },
-  "ronda": {
-   "src": "/city-media/ronda/1.jpg",
-   "creator": "Michal Osmenda from Brussels, Belgium",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Puente_Nuevo_in_Ronda_(7077354065).jpg"
-  },
-  "colmar": {
-   "src": "/city-media/colmar/1.jpg",
-   "creator": "Tangopaso",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xmas_market_Colmar.jpg"
-  },
-  "tbilisi": {
-   "src": "/city-media/tbilisi/1.jpg",
-   "creator": "Kober",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Tbilisi.JPG"
-  },
-  "batumi": {
-   "src": "/city-media/batumi/1.jpg",
-   "creator": "სანდრო at English Wikipedia",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Square_in_Batumi.jpg"
-  },
-  "almaty": {
-   "src": "/city-media/almaty/1.jpg",
-   "creator": "Irene2005",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ascension_Cathedral,_Almaty.jpg"
-  },
-  "astana": {
-   "src": "/city-media/astana/1.jpg",
-   "creator": "Ken and Nyetta",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Central_Downtown_Astana_pamorama.jpg"
-  },
-  "tashkent": {
-   "src": "/city-media/tashkent/1.jpg",
-   "creator": "Yury Golubev / Юрий Голубев",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tashkent_Cathedral_2007_4-197.jpg"
-  },
-  "bishkek": {
-   "src": "/city-media/bishkek/1.jpg",
-   "creator": "litt26",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ala-Too_Square_(7487412386).jpg"
-  },
-  "luxor": {
-   "src": "/city-media/luxor/1.jpg",
-   "creator": "Chrissie talk - Christian Rosenbaum Author on German Wikipedia: Chrissie talk",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor_westliche_Nilseite.jpg"
-  },
-  "aswan": {
-   "src": "/city-media/aswan/1.jpg",
-   "creator": "Marc Ryckaert ( MJJR )",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aswan_Coptic_Cathedral_R01.jpg"
-  },
-  "sharm-el-sheikh": {
-   "src": "/city-media/sharm-el-sheikh/1.jpg",
-   "creator": "Tanya Dedyukhina",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sharm_el_Sheikh_-_panoramio_(3).jpg"
-  },
-  "paphos": {
-   "src": "/city-media/paphos/1.jpg",
-   "creator": "George M. Groutas from Dali, Nicosia, Cyprus",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arminou,_Paphos_District,_Cyprus.jpg"
-  },
-  "aqaba": {
-   "src": "/city-media/aqaba/1.jpg",
-   "creator": "Adeeb Atwan",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Hashemi_St.,_Aqaba,_Jordan_-_panoramio.jpg"
-  },
-  "marrakech": {
-   "src": "/city-media/marrakech/1.jpg",
-   "creator": "YoTuT from United States",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marrakech,_Morocco_(5421595453)_(5).jpg"
-  },
-  "kigali": {
-   "src": "/city-media/kigali/1.jpg",
-   "creator": "Chabad Lubavitch",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:1st_Night_2022_Kigali_City_Hall,_Rwanda_(1)_Hanukkah_awareness_campaign.jpg"
-  },
-  "victoria-falls": {
-   "src": "/city-media/victoria-falls/1.jpg",
-   "creator": "Chris Eason",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Bridge_at_Victoria_Falls.jpg"
-  },
-  "lalibela": {
-   "src": "/city-media/lalibela/1.jpg",
-   "creator": "Sailko",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_24.jpg"
-  },
-  "cusco": {
-   "src": "/city-media/cusco/1.jpg",
-   "creator": "WMrapids",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cusco_skyline_-_October_2025.jpg"
-  },
-  "antigua-guatemala": {
-   "src": "/city-media/antigua-guatemala/1.jpg",
-   "creator": "Joseandres96",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Antigua_Guatemala.jpg"
-  },
-  "salvador": {
-   "src": "/city-media/salvador/1.jpg",
-   "creator": "Fotos Gov/Ba",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salvador_BA_(cropped)_2.jpg"
-  },
-  "iguazu": {
-   "src": "/city-media/iguazu/1.jpg",
-   "creator": "Tomfriedel",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iguazu_National_Park_Falls.jpg"
-  },
-  "oaxaca": {
-   "src": "/city-media/oaxaca/1.jpg",
-   "creator": "Tjeerd Wiersma from Amsterdam, The Netherlands",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church-Oaxaca.jpg"
-  },
-  "banos": {
-   "src": "/city-media/banos/1.jpg",
-   "creator": "DickClarkMises",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banos_waterfall.jpg"
-  },
-  "punta-del-este": {
-   "src": "/city-media/punta-del-este/1.jpg",
-   "creator": "mriaco ( NaBUru38's mother)",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punta_del_Este_2012_-_Plaza_de_los_Artesanos.JPG"
-  },
-  "cartagena": {
-   "src": "/city-media/cartagena/1.jpg",
-   "creator": "-- F3rn4nd0 07:10, 27 March 2007 (UTC)",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cartagena,_Colombia_skyline.jpg"
-  },
-  "nassau": {
-   "src": "/city-media/nassau/1.jpg",
-   "creator": "Quintin Soloviev",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nassau,_Bahamas_aerial_view_(cropped).jpg"
-  },
-  "bridgetown": {
-   "src": "/city-media/bridgetown/1.jpg",
-   "creator": "regani",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridgetown_barbados_chamberlain_bridge.jpg"
-  },
-  "george-town-cayman": {
-   "src": "/city-media/george-town-cayman/1.jpg",
-   "creator": "rh43",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:96-124_S_Church_St,_George_Town,_Cayman_Islands_-_panoramio_(1).jpg"
-  },
-  "tulum": {
-   "src": "/city-media/tulum/1.jpg",
-   "creator": "Gary Todd from Xinzheng, China",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tulum_Great_Temple_%26_Temple_of_Descending_God_(9790836565).jpg"
-  },
-  "cancun": {
-   "src": "/city-media/cancun/1.jpg",
-   "creator": "dronepicr",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22143397586).jpg"
-  },
-  "luang-prabang": {
-   "src": "/city-media/luang-prabang/1.jpg",
-   "creator": "josef knecht",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luang_Prabang_-_Temple_-_panoramio.jpg"
-  },
-  "hoi-an": {
-   "src": "/city-media/hoi-an/1.jpg",
-   "creator": "Chainwit.",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_11.jpg"
-  },
-  "hue": {
-   "src": "/city-media/hue/1.jpg",
-   "creator": "Supanut Arunoprayote",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gate_in_Imperial_City,_Hu%E1%BA%BF_(III).jpg"
-  },
-  "da-nang": {
-   "src": "/city-media/da-nang/1.jpg",
-   "creator": "Trung Le",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Bridge_(Vietnam).jpg"
-  },
-  "da-lat": {
-   "src": "/city-media/da-lat/1.jpg",
-   "creator": "thalling55",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dalat.jpg"
-  },
-  "siem-reap": {
-   "src": "/city-media/siem-reap/1.jpg",
-   "creator": "David Sim",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dawn_at_the_temple_Ankor_Wat_at_sunrise,_Siem_Reap,_Cambodia.jpg"
-  },
-  "ubud": {
-   "src": "/city-media/ubud/1.jpg",
-   "creator": "Shawn Allen from San Francisco, CA, USA",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ubud_temple_entrance.jpg"
-  },
-  "chiang-mai": {
-   "src": "/city-media/chiang-mai/1.jpg",
-   "creator": "Supanut Arunoprayote",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Phra_That_Doi_Suthep_(I).jpg"
-  },
-  "chiang-rai": {
-   "src": "/city-media/chiang-rai/1.jpg",
-   "creator": "User: (WT-shared) Roundtheworld at  wts wikivoyage 13:06, 9 August 2010 (EDT)",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_Clock_Tower.JPG"
-  },
-  "krabi": {
-   "src": "/city-media/krabi/1.jpg",
-   "creator": "Максим Улитин",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sala_Dan,_Ko_Lanta_District,_Krabi,_Thailand_-_panoramio_(25).jpg"
-  },
-  "phuket": {
-   "src": "/city-media/phuket/1.jpg",
-   "creator": "Roma Neus",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Big_Budda%22_Phuket_2014_february_-_panoramio_(2).jpg"
-  },
-  "george-town-penang": {
-   "src": "/city-media/george-town-penang/1.jpg",
-   "creator": "LEE 003",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:25_Acheen_Street_(Swee_Hock_Chan).jpg"
-  },
-  "vang-vieng": {
-   "src": "/city-media/vang-vieng/1.jpg",
-   "creator": "adam fletcher",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_of_Death_-_Vang_Vieng,_Laos.jpg"
-  },
-  "varanasi": {
-   "src": "/city-media/varanasi/1.jpg",
-   "creator": "Vyacheslav Argenberg",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varanasi,_India,_Boats,_Ganges_River.jpg"
-  },
-  "udaipur": {
-   "src": "/city-media/udaipur/1.jpg",
-   "creator": "Vyacheslav Argenberg",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Jag_Mandir_Palace.jpg"
-  },
-  "jaisalmer": {
-   "src": "/city-media/jaisalmer/1.jpg",
-   "creator": "Anagoria",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:20170309_094057_Jaisalmer_fort_anagoria.JPG"
-  },
-  "munnar": {
-   "src": "/city-media/munnar/1.jpg",
-   "creator": "www.eatoutzone.com",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tea_plantations_in_Munnar_-_panoramio.jpg"
-  },
-  "galle": {
-   "src": "/city-media/galle/1.jpg",
-   "creator": "shankar s. from sharjah, united arab emirates",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_inside_Galle_fort_(7567650658).jpg"
-  },
-  "pokhara": {
-   "src": "/city-media/pokhara/1.jpg",
-   "creator": "Vyacheslav Argenberg",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pokhara,_Phewa_Lake,_Nepal.jpg"
-  },
-  "yangshuo": {
-   "src": "/city-media/yangshuo/1.jpg",
-   "creator": "E. B. from Phnom Penh, Cambodia",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Li_River,_Yangshuo,_China.jpg"
-  },
-  "queenstown": {
-   "src": "/city-media/queenstown/1.jpg",
-   "creator": "Bernard Spragg. NZ from Christchurch, New Zealand",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Queenstown_1_(8168013172).jpg"
-  },
-  "nadi": {
-   "src": "/city-media/nadi/1.jpg",
-   "creator": "Ben Turner from Georgetown, DC, USA",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hindu_Temple_in_Nadi,_Fiji.jpg"
-  },
-  "granada-nicaragua": {
-   "src": "/city-media/granada-nicaragua/1.jpg",
-   "creator": "Elemaki",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:06.Plaza_de_la_Independencia_de_Granada.JPG"
-  },
-  "las-vegas": {
-   "src": "/city-media/las-vegas/1.jpg",
-   "creator": "Ronnie Macdonald from Chelmsford, United Kingdom",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sahara_(4068107356).jpg"
-  },
-  "venice": {
-   "src": "/city-media/venice/1.jpg",
-   "creator": "Zairon",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venezia_Basilica_di_San_Marco_Fassade_2.jpg"
-  },
-  "ibiza": {
-   "src": "/city-media/ibiza/1.jpg",
-   "creator": "Andy Flatman from Ipswich, UK",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_-_Ibiza_Town_(250670072).jpg"
-  },
-  "santorini": {
-   "src": "/city-media/santorini/1.jpg",
-   "creator": "Christopher Down",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skaros_Rock.jpg"
-  },
-  "new-orleans": {
-   "src": "/city-media/new-orleans/1.jpg",
-   "creator": "2C2K Photography",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jackson_Square_New_Orleans_-_General_Jackson_statue_-_20_Feb_2022.jpg"
-  },
-  "key-west": {
-   "src": "/city-media/key-west/1.jpg",
-   "creator": "Boston Public Library",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahia_Honda_Bridge,_highest_span_of_Overseas_Highway_on_way_to_Key_West,_Florida.jpg"
-  },
-  "banff": {
-   "src": "/city-media/banff/1.jpg",
-   "creator": "Daniel from Glasgow, United Kingdom",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_day_in_Banff_(48743834378).jpg"
-  },
-  "capri": {
-   "src": "/city-media/capri/1.jpg",
-   "creator": "Unknown author Unknown author",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capri,_la_piazzetta.jpg"
-  },
-  "amalfi": {
-   "src": "/city-media/amalfi/1.jpg",
-   "creator": "Elliott Brown from Birmingham, United Kingdom",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo_-_Amalfi_-_Cathedral_of_Amalfi_(7679156090).jpg"
-  },
-  "lake-como": {
-   "src": "/city-media/lake-como/1.jpg",
-   "creator": "Guilhem Vellut from Annecy, France",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bellagio_(49591397638).jpg"
-  },
-  "st-tropez": {
-   "src": "/city-media/st-tropez/1.jpg",
-   "creator": "Pgmail",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place_Auguste-Blanqui_%E2%80%93_Gendarmerie_de_Saint-Tropez_(2011).jpg"
-  },
-  "bordeaux": {
-   "src": "/city-media/bordeaux/1.jpg",
-   "creator": "Bert Kaufmann from Roermond, Netherlands",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bordeaux_(2418988310).jpg"
-  },
-  "monaco": {
-   "src": "/city-media/monaco/1.jpg",
-   "creator": "Ivelin Vraykov",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_Monaco_1290.jpg"
-  },
-  "zermatt": {
-   "src": "/city-media/zermatt/1.jpg",
-   "creator": "Christopher Michel from San Francisco, USA",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008Nov10_switzerland_2342_(3018607577).jpg"
-  },
-  "innsbruck": {
-   "src": "/city-media/innsbruck/1.jpg",
-   "creator": "lienyuan lee",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Town_Square_Innsbruck_%E8%8C%B5%E6%96%AF%E5%B8%83%E9%AD%AF%E5%85%8B%E5%B8%82%E5%BB%A3%E5%A0%B4_-_panoramio.jpg"
-  },
-  "san-sebastian": {
-   "src": "/city-media/san-sebastian/1.jpg",
-   "creator": "Zarateman",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Sebasti%C3%A1n_-_Ayuntamiento_10.jpg"
-  },
-  "cordoba": {
-   "src": "/city-media/cordoba/1.jpg",
-   "creator": "James (Jim) Gordon",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roman_Bridge,_C%C3%B3rdoba,_Espana.jpg"
-  },
-  "rhodes": {
-   "src": "/city-media/rhodes/1.jpg",
-   "creator": "Jebulon",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_Apollon_Rhodes.jpg"
-  },
-  "heraklion": {
-   "src": "/city-media/heraklion/1.jpg",
-   "creator": "Jebulon",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agios_Minas_cathedral_Heraklion.jpg"
-  },
-  "jerusalem": {
-   "src": "/city-media/jerusalem/1.jpg",
-   "creator": "Martin Furtschegger",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blick_vom_Tempelberg_auf_die_Kircht%C3%BCrme_des_christlichen_Viertels_von_Jerusalem_-_panoramio.jpg"
-  },
-  "tangier": {
-   "src": "/city-media/tangier/1.jpg",
-   "creator": "Yvrsigmatech",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tangiers,_Morocco_(55490474480).jpg"
-  },
-  "sousse": {
-   "src": "/city-media/sousse/1.jpg",
-   "creator": "Jorge Franganillo",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_El_Kantaoui_-_panoramio_(19).jpg"
-  },
-  "hurghada": {
-   "src": "/city-media/hurghada/1.jpg",
-   "creator": "Sowr",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hurghada_in_2012.jpg"
-  },
-  "mombasa": {
-   "src": "/city-media/mombasa/1.jpg",
-   "creator": "Leo Hempstone",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mombasa_Island.jpg"
-  },
-  "st-lucia": {
-   "src": "/city-media/st-lucia/1.jpg",
-   "creator": "gailhampshire from Cradley, Malvern, U.K",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castries_Cathedral._-_Flickr_-_gailhampshire.jpg"
-  },
-  "aruba": {
-   "src": "/city-media/aruba/1.jpg",
-   "creator": "David Stanley from Nanaimo, Canada",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Downtown_Oranjestad,_Aruba_(4901401611).jpg"
-  },
-  "curacao": {
-   "src": "/city-media/curacao/1.jpg",
-   "creator": "Wladimir Balentien",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luis_Brion_Square_Willemstad_Curacao.jpg"
-  },
-  "puerto-vallarta": {
-   "src": "/city-media/puerto-vallarta/1.jpg",
-   "creator": "TerryDOtt",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_the_coast_of_Puerto_Vallarta.jpg"
-  },
-  "playa-del-carmen": {
-   "src": "/city-media/playa-del-carmen/1.jpg",
-   "creator": "Drew Shuller",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modern_Cathedral_in_Playa_Del_Carmen_02718.jpg"
-  },
-  "aguas-calientes": {
-   "src": "/city-media/aguas-calientes/1.jpg",
-   "creator": "Elemaki",
-   "licence": "CC BY 2.5",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aguas_Calientes.JPG"
-  },
-  "valparaiso": {
-   "src": "/city-media/valparaiso/1.jpg",
-   "creator": "Robert Cutts from Bristol, England, UK",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral_de_Valpara%C3%ADso.jpg"
-  },
-  "mendoza": {
-   "src": "/city-media/mendoza/1.jpg",
-   "creator": "CavernSaga",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Mendoza.png"
-  },
-  "langkawi": {
-   "src": "/city-media/langkawi/1.jpg",
-   "creator": "Dylan Walters",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Langkawi_Sky_Bridge_3.jpg"
-  },
-  "ha-long": {
-   "src": "/city-media/ha-long/1.jpg",
-   "creator": "Vyacheslav Argenberg",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halong_Bay,_Rock_formations_in_fog.jpg"
-  },
-  "sapa": {
-   "src": "/city-media/sapa/1.jpg",
-   "creator": "Jon Wick",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Village_vietnam_sapa_bridge.jpg"
-  },
-  "pai": {
-   "src": "/city-media/pai/1.jpg",
-   "creator": "Tomjonescoaley",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bamboo_bridge_over_Pai_River.jpg"
-  },
-  "bagan": {
-   "src": "/city-media/bagan/1.jpg",
-   "creator": "Francisco Anzola",
-   "licence": "CC BY 3.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagan_S_Skyline_(226784739).jpeg"
-  },
-  "kandy": {
-   "src": "/city-media/kandy/1.jpg",
-   "creator": "McKay Savage from Chennai, India",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg"
-  },
-  "shimla": {
-   "src": "/city-media/shimla/1.jpg",
-   "creator": "Kirtibhatia123",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shali_Tibba_Temple,_Shimla.jpg"
-  },
-  "rishikesh": {
-   "src": "/city-media/rishikesh/1.jpg",
-   "creator": "meg and rahul",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rishikesh_view_across_bridge.jpg"
-  },
-  "amritsar": {
-   "src": "/city-media/amritsar/1.jpg",
-   "creator": "Harvinder Chandigarh",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Complete_view_of_Golden_Temple_complex_09.jpg"
-  },
-  "gyeongju": {
-   "src": "/city-media/gyeongju/1.jpg",
-   "creator": "Unknown author Unknown author",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju,_Korea.jpg"
-  },
-  "kota-kinabalu": {
-   "src": "/city-media/kota-kinabalu/1.jpg",
-   "creator": "To see all my photos, search for 'thienzieyung'! :) from Kota kinabalu, Malaysia",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kota_Kinabalu,_Sabah,_Malaysia-1June2011.jpg"
-  },
-  "cairns": {
-   "src": "/city-media/cairns/1.jpg",
-   "creator": "Jack Bain",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cairns_City_and_Mooroobool_Range_QUT-7267.jpg"
-  },
-  "gold-coast": {
-   "src": "/city-media/gold-coast/1.jpg",
-   "creator": "Riley from Christchurch, New Zealand",
-   "licence": "CC BY 2.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Surfers_Paradise,_Gold_Coast,_Queensland,_Australia_(8066143511).jpg"
-  },
-  "san-pedro-la-laguna": {
-   "src": "/city-media/san-pedro-la-laguna/1.jpg",
-   "creator": "Unknown",
-   "licence": "Public domain",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lago_Atitl%C3%A0n.JPG"
-  },
-  "mykonos": {
-   "src": "/city-media/mykonos/1.jpg",
-   "creator": "Jason Blackeye jeisblack",
-   "licence": "CC0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mykonos_Windmill_(Unsplash).jpg"
-  },
-  "koh-samui": {
-   "src": "/city-media/koh-samui/1.jpg",
-   "creator": "Vyacheslav Argenberg",
-   "licence": "CC BY 4.0",
-   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui,_Sea_beach,_Blue_sky,_Thailand.jpg"
+  "cities": {
+    "tokyo": {
+      "src": "/city-media/tokyo/1.jpg",
+      "creator": "xegxef",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Residential_skyscrapers_in_Chuo-ku,_Tokyo,_view_from_Rainbow_Bridge_(2016-12-10_by_xegxef_@Pixabay_2086643).jpg"
+    },
+    "delhi": {
+      "src": "/city-media/delhi/1.jpg",
+      "creator": "Art Poskanzer from Berkeley, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Digambar_Jain_Lal_Mandir,_Chandni_Chowk,_Delhi.jpg"
+    },
+    "shanghai": {
+      "src": "/city-media/shanghai/1.jpg",
+      "creator": "xiquinhosilva",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Huangpu_Park_20124-Shanghai_(32208802494).jpg"
+    },
+    "sao-paulo": {
+      "src": "/city-media/sao-paulo/1.jpg",
+      "creator": "Wilfredo Rodríguez (Wilfredor)",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg"
+    },
+    "mexico-city": {
+      "src": "/city-media/mexico-city/1.jpg",
+      "creator": "Eternalsleeper at English Wikipedia",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mexico_City_Metropolitan_Cathedral_cross.jpg"
+    },
+    "cairo": {
+      "src": "/city-media/cairo/1.jpg",
+      "creator": "Richard Mortel",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosque_of_Ibn_Tulun_and_spiral_minaret_of_Mamluk_Sultan_Lajin,_1296,_Cairo.jpg"
+    },
+    "mumbai": {
+      "src": "/city-media/mumbai/1.jpg",
+      "creator": "https://reddit.com/u/AffectionateMind26",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mumbai_Skyline_Sunrise.jpg"
+    },
+    "beijing": {
+      "src": "/city-media/beijing/1.jpg",
+      "creator": "Francisco Anzola",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beijing_Skyline_(6230262259).jpg"
+    },
+    "osaka": {
+      "src": "/city-media/osaka/1.jpg",
+      "creator": "excl-zoo",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minato-Great-Bridge_Osaka.jpg"
+    },
+    "nyc": {
+      "src": "/city-media/nyc/1.jpg",
+      "creator": "Jakub Hałun",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manhattan_Bridge_and_One_Manhattan_Square,_New_York_City,_20231002_0915_1578.jpg"
+    },
+    "london": {
+      "src": "/city-media/london/1.jpg",
+      "creator": "Jim Linwood from London",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Paul%27s_Cathedral_Seen_From_The_South_Bank_-_London._(37697369275).jpg"
+    },
+    "paris": {
+      "src": "/city-media/paris/1.jpg",
+      "creator": "Getfunky Paris",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg"
+    },
+    "toronto": {
+      "src": "/city-media/toronto/1.jpg",
+      "creator": "Chester from Toronto, Canada",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toronto_skyline_near_St_James_Cathedral_(33326362208).jpg"
+    },
+    "sydney": {
+      "src": "/city-media/sydney/1.jpg",
+      "creator": "Robert Montgomery",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Cathedral_Square,_Sydney.jpg"
+    },
+    "berlin": {
+      "src": "/city-media/berlin/1.jpg",
+      "creator": "Bleppo",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%9Cber_den_D%C3%A4chern_von_Berlin.jpg"
+    },
+    "dubai": {
+      "src": "/city-media/dubai/1.jpg",
+      "creator": "Norlando Pobre",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg"
+    },
+    "singapore": {
+      "src": "/city-media/singapore/1.jpg",
+      "creator": "Merlion444",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Singapore_Skyline_from_Elgin_Bridge.JPG"
+    },
+    "hong-kong": {
+      "src": "/city-media/hong-kong/1.jpg",
+      "creator": "Simon Ho from Hong Kong, China",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stonecutters_Bridge_%E2%80%93_Hong_Kong.jpg"
+    },
+    "bangkok": {
+      "src": "/city-media/bangkok/1.jpg",
+      "creator": "Photo Dharma from Sadao, Thailand",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:001_Central_Prang_and_Satellite_(9173671438).jpg"
+    },
+    "istanbul": {
+      "src": "/city-media/istanbul/1.jpg",
+      "creator": "Hunanuk",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Historical_peninsula_and_modern_skyline_of_Istanbul.jpg"
+    },
+    "medellin": {
+      "src": "/city-media/medellin/1.jpg",
+      "creator": "User: (WT-shared) CONOCER at wts wikivoyage",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valley_of_Medell%C3%ADn-_skyline.jpg"
+    },
+    "bogota": {
+      "src": "/city-media/bogota/1.jpg",
+      "creator": "Leandro Neumann Ciuffo from Catania, Italy",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral_primada_(Bogot%C3%A1).jpg"
+    },
+    "buenos-aires": {
+      "src": "/city-media/buenos-aires/1.jpg",
+      "creator": "Luis Argerich from Buenos Aires, Argentina",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Buenos_Aires_skyline_day.jpg"
+    },
+    "santiago": {
+      "src": "/city-media/santiago/1.jpg",
+      "creator": "She Paused 4 Thought",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Around_Santiago_(16363770954).jpg"
+    },
+    "lima": {
+      "src": "/city-media/lima/1.jpg",
+      "creator": "Pavel Špindler",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lima_-_n%C3%A1m%C4%9Bst%C3%AD_Plaza_de_Armas_-_panoramio.jpg"
+    },
+    "moscow": {
+      "src": "/city-media/moscow/1.jpg",
+      "creator": "Jorge Láscar from Melbourne, Australia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_domes_at_Cathedral_Square_(inside_the_Moscow_Kremlin)_(19968714741).jpg"
+    },
+    "seoul": {
+      "src": "/city-media/seoul/1.jpg",
+      "creator": "pixabay: @heecheol890102",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yeouido_Han_River_Seoul_Bamseom_Pixabay_1602524.jpg"
+    },
+    "ankara": {
+      "src": "/city-media/ankara/1.jpg",
+      "creator": "William Neuheisel from DC, US",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ataturk%27s_Mausoleum_(6225341313).jpg"
+    },
+    "nairobi": {
+      "src": "/city-media/nairobi/1.jpg",
+      "creator": "afromusing",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nairobi_Skyline_from_BBC_Studios.jpg"
+    },
+    "los-angeles": {
+      "src": "/city-media/los-angeles/1.jpg",
+      "creator": "Matthew Field",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Griffith_observatory_2006.jpg"
+    },
+    "chicago": {
+      "src": "/city-media/chicago/1.jpg",
+      "creator": "(vincent desjardins) from Paris, France",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicago_(ILL)_Art_institute_of_Chicago,_Lakeshore_East_%22_Skyline_%22_(4825808893).jpg"
+    },
+    "miami": {
+      "src": "/city-media/miami/1.jpg",
+      "creator": "Averette",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Miami_skyline_20080517.jpg"
+    },
+    "houston": {
+      "src": "/city-media/houston/1.jpg",
+      "creator": "Ed Uthman , Houston, Texas, USA",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Houston_Downtown_Skyline_2010.JPG"
+    },
+    "vancouver": {
+      "src": "/city-media/vancouver/1.jpg",
+      "creator": "quinet",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vancouver-bridge.jpg"
+    },
+    "montreal": {
+      "src": "/city-media/montreal/1.jpg",
+      "creator": "Jiaqian AirplaneFan",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montreal_downtown_-_panoramio.jpg"
+    },
+    "san-francisco": {
+      "src": "/city-media/san-francisco/1.jpg",
+      "creator": "Kylelovesyou",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Light_on_the_Portsmouth_Square_pedestrian_bridge_in_San_Francisco.jpg"
+    },
+    "guadalajara": {
+      "src": "/city-media/guadalajara/1.jpg",
+      "creator": "El Gran Dee",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santuario_de_Guadalupe_-_GDL_JAL.jpg"
+    },
+    "atlanta": {
+      "src": "/city-media/atlanta/1.jpg",
+      "creator": "Thomson200",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Stadium,_July_2018.jpg"
+    },
+    "seattle": {
+      "src": "/city-media/seattle/1.jpg",
+      "creator": "User:Cmglee modification of original by User:Spicypepper999",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seattle_Downtown_Aerial,_July_2025_(zoomed_and_perspective_corrected).jpg"
+    },
+    "washington-dc": {
+      "src": "/city-media/washington-dc/1.jpg",
+      "creator": "Shubert Ciencia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Cathedral_(Washington_DC).jpg"
+    },
+    "phoenix": {
+      "src": "/city-media/phoenix/1.jpg",
+      "creator": "Mark S. Süever",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phoenix_Midtown_Punchcard_-_panoramio.jpg"
+    },
+    "monterrey": {
+      "src": "/city-media/monterrey/1.jpg",
+      "creator": "Thierry Caro 's father",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%89glise-Monterrey.JPG"
+    },
+    "dallas": {
+      "src": "/city-media/dallas/1.jpg",
+      "creator": "Photo: Andreas Praefcke",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dallas_skyline_and_suburbs.jpg"
+    },
+    "minneapolis": {
+      "src": "/city-media/minneapolis/1.jpg",
+      "creator": "Tony Webster from Portland, Oregon, United States",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minneapolis_Skyline_(2537339475).jpg"
+    },
+    "denver": {
+      "src": "/city-media/denver/1.jpg",
+      "creator": "Alex Gray",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Denver_Skyline_(147779451).jpeg"
+    },
+    "philadelphia": {
+      "src": "/city-media/philadelphia/1.jpg",
+      "creator": "TECHNICALINTERFACE",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philadelphia_Skyline_Amtrak.jpg"
+    },
+    "san-diego": {
+      "src": "/city-media/san-diego/1.jpg",
+      "creator": "Scott Cameron",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Diego_Skyline_-_panoramio.jpg"
+    },
+    "havana": {
+      "src": "/city-media/havana/1.jpg",
+      "creator": "Christopher Michel",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cuba_libre_(6941395159).jpg"
+    },
+    "madrid": {
+      "src": "/city-media/madrid/1.jpg",
+      "creator": "chicadelatele",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madrid-Almudena_Cathedral_and_Royal_Palace.jpg"
+    },
+    "barcelona": {
+      "src": "/city-media/barcelona/1.jpg",
+      "creator": "Felix König",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Avinguda_de_la_Reina_Maria_Cristina_Barcelona_2013.jpg"
+    },
+    "milan": {
+      "src": "/city-media/milan/1.jpg",
+      "creator": "l0da_ralta",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo,_Milan,_Italy_(9474121942).jpg"
+    },
+    "amsterdam": {
+      "src": "/city-media/amsterdam/1.jpg",
+      "creator": "pxhere photo",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_Skyline_View.jpg"
+    },
+    "warsaw": {
+      "src": "/city-media/warsaw/1.jpg",
+      "creator": "Quintin Soloviev",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_of_Warsaw,_Poland_(cropped).jpg"
+    },
+    "stockholm": {
+      "src": "/city-media/stockholm/1.jpg",
+      "creator": "OleNeitzel",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Munkbroleden_with_Kornhamstorg_at_Gamla_Stan,_Stockholm,_Sweden_01.jpg"
+    },
+    "vienna": {
+      "src": "/city-media/vienna/1.jpg",
+      "creator": "Felix König",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karlskirche_Wien_September_2016.jpg"
+    },
+    "prague": {
+      "src": "/city-media/prague/1.jpg",
+      "creator": "MurderousPass",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prague_skyline_view.jpg"
+    },
+    "budapest": {
+      "src": "/city-media/budapest/1.jpg",
+      "creator": "Thomas Quine",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chain_Bridge_east_part_from_Pest,_Budapest_skyline_(22936122885).jpg"
+    },
+    "munich": {
+      "src": "/city-media/munich/1.jpg",
+      "creator": "Pixelteufel",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schloss_Nymphenburg_M%C3%BCnich.jpg"
+    },
+    "brussels": {
+      "src": "/city-media/brussels/1.jpg",
+      "creator": "Luca Mangiat",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tour_et_Taxis_-_Brussels_Skyline_(cropped).jpg"
+    },
+    "copenhagen": {
+      "src": "/city-media/copenhagen/1.jpg",
+      "creator": "Albertyanks - Albert Jankowski",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Copenhagen_Cathedral_as_seen_from_Rundet%C3%A5n_321.jpg"
+    },
+    "helsinki": {
+      "src": "/city-media/helsinki/1.jpg",
+      "creator": "Jorge Láscar from Australia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lascar_Suurkirkko_(Helsinki_Cathedral)_(4548657637).jpg"
+    },
+    "athens": {
+      "src": "/city-media/athens/1.jpg",
+      "creator": "Steve Swayne",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg"
+    },
+    "bucharest": {
+      "src": "/city-media/bucharest/1.jpg",
+      "creator": "Bianca9012",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bucharest_St_Joseph_Cathedral_sideview.jpg"
+    },
+    "kyiv": {
+      "src": "/city-media/kyiv/1.jpg",
+      "creator": "Sajmon",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Michael%27s_cathedral_2006,_Kyiv.jpg"
+    },
+    "lyon": {
+      "src": "/city-media/lyon/1.png",
+      "creator": "Benoit Prieur",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ancien_palais_de_justice_depuis_la_Passerelle_du_Palais_de_Justice_(Lyon)_en_juin_2019.jpg"
+    },
+    "rotterdam": {
+      "src": "/city-media/rotterdam/1.jpg",
+      "creator": "Rob Oo",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_view_of_Rotterdam,_taken_from_the_roof_of_the_Maassilo,_Rotterdam,_The_Netherlands.jpg"
+    },
+    "krakow": {
+      "src": "/city-media/krakow/1.jpg",
+      "creator": "Rj1979",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_236.jpg"
+    },
+    "hamburg": {
+      "src": "/city-media/hamburg/1.jpg",
+      "creator": "Andrew Milligan sumo",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nikolaifleet,_HafenCity,_Hamburg_(48854701806).jpg"
+    },
+    "seville": {
+      "src": "/city-media/seville/1.jpg",
+      "creator": "JaimePF55",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gold_Tower_Guadalquivir_Seville_Tower_Arabic.jpg"
+    },
+    "porto": {
+      "src": "/city-media/porto/1.jpg",
+      "creator": "Валерий Дед",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto,_Ponte_da_Arr%C3%A1bida_-_panoramio.jpg"
+    },
+    "sofia": {
+      "src": "/city-media/sofia/1.jpg",
+      "creator": "acediscovery",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alexander_Nevsky_Cathedral_Sofia.jpg"
+    },
+    "vilnius": {
+      "src": "/city-media/vilnius/1.jpg",
+      "creator": "Pavel Pavel",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vilnius_Cathedral_Square_in_winter_(2014).jpg"
+    },
+    "bangalore": {
+      "src": "/city-media/bangalore/1.jpg",
+      "creator": "Abhiman Singh",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bangalore_Panorama_(48186394847).jpg"
+    },
+    "hyderabad": {
+      "src": "/city-media/hyderabad/1.jpg",
+      "creator": "K.Venkataramana",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pochammatalli_temple_at_Gangaram,_Chandanagar,_Hyderabad.jpg"
+    },
+    "dhaka": {
+      "src": "/city-media/dhaka/1.jpg",
+      "creator": "Francisco Anzola from United States",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ahsan_Manzil_(31391134405).jpg"
+    },
+    "karachi": {
+      "src": "/city-media/karachi/1.jpg",
+      "creator": "Ktownboy103",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clifton_Karachi_View.jpg"
+    },
+    "kolkata": {
+      "src": "/city-media/kolkata/1.jpg",
+      "creator": "Syed098",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kolkata_skyline_viewed_from_Howrah_Bridge.jpg"
+    },
+    "guangzhou": {
+      "src": "/city-media/guangzhou/1.jpg",
+      "creator": "jo.sau",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guangzhou_skyline.jpg"
+    },
+    "chengdu": {
+      "src": "/city-media/chengdu/1.jpg",
+      "creator": "Hallelujahgod",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Virgin_Mary_Statue_in_Chengdu_Green_Bridge_Church.jpg"
+    },
+    "wuhan": {
+      "src": "/city-media/wuhan/1.jpg",
+      "creator": "Sherbet",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gude_Temple,_Wuhan,_Hubei,_China1.jpg"
+    },
+    "taipei": {
+      "src": "/city-media/taipei/1.jpg",
+      "creator": "Sinchen.Lin",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taipei_Skyline_2016.jpg"
+    },
+    "kuala-lumpur": {
+      "src": "/city-media/kuala-lumpur/1.jpg",
+      "creator": "Santaria Fi",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Mosque_of_Malaysia,_Kuala_Lumpur_2026.jpg"
+    },
+    "jakarta": {
+      "src": "/city-media/jakarta/1.jpg",
+      "creator": "Henk van Rinsum",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Collectie_NMvWereldculturen,_TM-20020673,_Dia-_Oud_en_nieuw_Jakarta_rond_het_Merdeka_plein.,_Henk_van_Rinsum,_1980.jpg"
+    },
+    "manila": {
+      "src": "/city-media/manila/1.jpg",
+      "creator": "Judgefloro",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:01063jfIntramuros_Manila_Landmarks_Buildingsfvf_19.jpg"
+    },
+    "ho-chi-minh": {
+      "src": "/city-media/ho-chi-minh/1.jpg",
+      "creator": "yeowatzup",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Notre_Dame_Cathedral,_Ho_Chi_Minh_City,_Vietnam_(2513853472).jpg"
+    },
+    "hanoi": {
+      "src": "/city-media/hanoi/1.jpg",
+      "creator": "Syced",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_on_Hanoi_West_Lake,_2003_summer.jpg"
+    },
+    "melbourne": {
+      "src": "/city-media/melbourne/1.jpg",
+      "creator": "Justin Halliday",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melbourne_City_Misty_Skyline_Federation_Square.jpg"
+    },
+    "auckland": {
+      "src": "/city-media/auckland/1.jpg",
+      "creator": "Joerg Mueller",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Auckland-skyline.jpg"
+    },
+    "lahore": {
+      "src": "/city-media/lahore/1.jpg",
+      "creator": "Guilhem Vellut from Annecy, France",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Badshahi_Masjid_from_Shahi_Qila_(Lahore_Fort)_@_Lahore_(15459168662).jpg"
+    },
+    "colombo": {
+      "src": "/city-media/colombo/1.jpg",
+      "creator": "Just a Brazilian man from Brazil",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colombo,_Sri_Lanka_(51257827156).jpg"
+    },
+    "yangon": {
+      "src": "/city-media/yangon/1.jpg",
+      "creator": "khaipi",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint_Mary%27s_Cathedral,_Yangon,_Myanmar.jpg"
+    },
+    "kathmandu": {
+      "src": "/city-media/kathmandu/1.jpg",
+      "creator": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kathmandu_Durbar_Square,_Maju_Dega_2,_Nepal.jpg"
+    },
+    "chennai": {
+      "src": "/city-media/chennai/1.jpg",
+      "creator": "B Balaji from Chennai, India",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chennai,_Beach.jpg"
+    },
+    "pune": {
+      "src": "/city-media/pune/1.jpg",
+      "creator": "Randy Breese",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyline_of_Pune_city_as_seen_from_The_Westin_Koregaon_Park.jpg"
+    },
+    "tianjin": {
+      "src": "/city-media/tianjin/1.jpg",
+      "creator": "Silenceman",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2009%E5%B9%B4%E5%BB%BA%E8%AE%BE%E4%B8%AD%E7%9A%84%E6%B4%A5%E5%A1%94%E5%92%8C%E6%B4%A5%E9%97%A8_-_panoramio.jpg"
+    },
+    "chongqing": {
+      "src": "/city-media/chongqing/1.jpg",
+      "creator": "山城崽儿",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shibanpo_Bridge_in_Chongqing.jpg"
+    },
+    "nanjing": {
+      "src": "/city-media/nanjing/1.jpg",
+      "creator": "HanjoH",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nanjing_Skyline_2010.jpg"
+    },
+    "perth": {
+      "src": "/city-media/perth/1.jpg",
+      "creator": "User:JarrahTree",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perth_skyline_from_northside_of_Horseshoe_bridge_in_2012.jpg"
+    },
+    "brisbane": {
+      "src": "/city-media/brisbane/1.jpg",
+      "creator": "-wuppertaler",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:AUS_Brisbane,_Central_Business_District,_Reddacliff_Place_008_(cropped).jpg"
+    },
+    "phnom-penh": {
+      "src": "/city-media/phnom-penh/1.jpg",
+      "creator": "epidemiks",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SKYLINE.OF.PHNOM.PENH.OLYMPIC.jpg"
+    },
+    "busan": {
+      "src": "/city-media/busan/1.jpg",
+      "creator": "부산대학교 홍보실",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%EB%B6%80%EC%82%B0%EB%8C%80_%EC%A0%84%EA%B2%BD_%EB%93%9C%EB%A1%A0.jpg"
+    },
+    "nagoya": {
+      "src": "/city-media/nagoya/1.jpg",
+      "creator": "Bariston",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Higashiyama_sky_tower.jpg"
+    },
+    "surabaya": {
+      "src": "/city-media/surabaya/1.jpg",
+      "creator": "Sakurai Midori",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel_Sahid_Surabaya.JPG"
+    },
+    "harbin": {
+      "src": "/city-media/harbin/1.jpg",
+      "creator": "ChiralJon",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._Sophia_Cathedral,_Harbin,_China.jpg"
+    },
+    "adelaide": {
+      "src": "/city-media/adelaide/1.jpg",
+      "creator": "SuperEgz",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adelaide_2014.jpg"
+    },
+    "ulaanbaatar": {
+      "src": "/city-media/ulaanbaatar/1.jpg",
+      "creator": "Susynoid",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:S%C3%BCkhbaatar_Square,_Ulaanbaatar,_Mongolia_(2007).jpg"
+    },
+    "sapporo": {
+      "src": "/city-media/sapporo/1.jpg",
+      "creator": "663highland",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hokkaido_Prefectural_Office02s5s4272.jpg"
+    },
+    "vientiane": {
+      "src": "/city-media/vientiane/1.jpg",
+      "creator": "Francisco Anzola",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vientiane_Temple_(1490743564).jpg"
+    },
+    "tehran": {
+      "src": "/city-media/tehran/1.jpg",
+      "creator": "Behrooz Rezvani",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arteah_Highway,_Tehran,_march,2010_-_panoramio.jpg"
+    },
+    "caracas": {
+      "src": "/city-media/caracas/1.jpg",
+      "creator": "Guillermo Ramos Flamerich",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caracas_Cathedral.jpg"
+    },
+    "guayaquil": {
+      "src": "/city-media/guayaquil/1.jpg",
+      "creator": "Athena Lao",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puente_en_malec%C3%B3n,_Guayaquil,_Ecuador.jpg"
+    },
+    "quito": {
+      "src": "/city-media/quito/1.jpg",
+      "creator": "Krunchky (talk)",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basilica_del_Voto_Nacional.jpg"
+    },
+    "fortaleza": {
+      "src": "/city-media/fortaleza/1.jpg",
+      "creator": "Joao Carlos Medau from Campinas, Brazil",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_-_Fortaleza-CE_(8433951864).jpg"
+    },
+    "porto-alegre": {
+      "src": "/city-media/porto-alegre/1.jpg",
+      "creator": "Edgar Weber",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Porto_Alegre_Skyline.jpg"
+    },
+    "recife": {
+      "src": "/city-media/recife/1.jpg",
+      "creator": "denalidog - Alan",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Recife_Brazile_Temple_by_denalidog_-_Alan.jpg"
+    },
+    "cali": {
+      "src": "/city-media/cali/1.jpg",
+      "creator": "Mario Carvajal",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cristo_Rey_en_Cali,_Colombia.jpg"
+    },
+    "montevideo": {
+      "src": "/city-media/montevideo/1.png",
+      "creator": "Aymatth2",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montevideo_aym8_Rambla.png"
+    },
+    "curitiba": {
+      "src": "/city-media/curitiba/1.jpg",
+      "creator": "henribergius",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curitiba_skyline_(Nov_28,_2005).jpg"
+    },
+    "johannesburg": {
+      "src": "/city-media/johannesburg/1.jpg",
+      "creator": "Evan Bench",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Johannesburg_CBD.jpg"
+    },
+    "cape-town": {
+      "src": "/city-media/cape-town/1.jpg",
+      "creator": "Marlin Clark/Unsplash",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_Cape_Town_(iau2305a).jpg"
+    },
+    "kinshasa": {
+      "src": "/city-media/kinshasa/1.jpg",
+      "creator": "OtikolenoiL",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Immeuble_Sozacom_en_2024.jpg"
+    },
+    "addis-ababa": {
+      "src": "/city-media/addis-ababa/1.jpg",
+      "creator": "Sailko",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Addis_abeba,_cattedrale_di_san_giorgio,_esterno_05.jpg"
+    },
+    "accra": {
+      "src": "/city-media/accra/1.jpg",
+      "creator": "Francisco Anzola from United States",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_Theatre_of_Ghana_(46534792205).jpg"
+    },
+    "dar-es-salaam": {
+      "src": "/city-media/dar-es-salaam/1.jpg",
+      "creator": "omoo Original uploader was Omoo at en.wikipedia",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dar-es-salaam.JPG"
+    },
+    "casablanca": {
+      "src": "/city-media/casablanca/1.jpg",
+      "creator": "User: (WT-shared) Radouane at wts wikivoyage",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place-ON_Casablanca.jpg"
+    },
+    "dakar": {
+      "src": "/city-media/dakar/1.jpg",
+      "creator": "mostroneddo",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dakar-Ind%C3%A9pendance.jpg"
+    },
+    "algiers": {
+      "src": "/city-media/algiers/1.jpg",
+      "creator": "Damouns (Damien Boilley) from France",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Algeri08.jpg"
+    },
+    "tunis": {
+      "src": "/city-media/tunis/1.jpg",
+      "creator": "Dacoslett",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:TunisAveHabibBourguiba.jpg"
+    },
+    "riyadh": {
+      "src": "/city-media/riyadh/1.jpg",
+      "creator": "Francisco Anzola",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Masmak_Fort_(12753717253).jpg"
+    },
+    "doha": {
+      "src": "/city-media/doha/1.jpg",
+      "creator": "Zairon",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doha_Skyline_01.jpg"
+    },
+    "abu-dhabi": {
+      "src": "/city-media/abu-dhabi/1.jpg",
+      "creator": "giggel",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abu_Dhabi_-_Corniche_%E2%80%93_Skyline_-_%D8%A7%D9%84%D9%83%D9%88%D8%B1%D9%86%D9%8A%D8%B4_-_%D8%A7%D9%84%D8%A3%D9%81%D9%82_-_panoramio.jpg"
+    },
+    "tel-aviv": {
+      "src": "/city-media/tel-aviv/1.jpg",
+      "creator": "sunshinecity from Italy",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tel_Aviv-Yafo_(12275871006).jpg"
+    },
+    "beirut": {
+      "src": "/city-media/beirut/1.jpg",
+      "creator": "Rachel Ricci",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:St._George%27s_Cathedral,_Beirut.jpg"
+    },
+    "muscat": {
+      "src": "/city-media/muscat/1.jpg",
+      "creator": "Tristan",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al_Alam_Palace.jpg"
+    },
+    "kuwait-city": {
+      "src": "/city-media/kuwait-city/1.jpg",
+      "creator": "Francisco Anzola from United States",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kuwait_City_skyline_(39710595225).jpg"
+    },
+    "jeddah": {
+      "src": "/city-media/jeddah/1.jpg",
+      "creator": "alimkasim",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotels_In_Jeddah_Corniche_-_panoramio.jpg"
+    },
+    "baghdad": {
+      "src": "/city-media/baghdad/1.jpg",
+      "creator": "Photo by U.S. Army Staff Sgt. Lorie Jewell",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sarifiyah_Bridge,_Baghdad,_Iraq.jpg"
+    },
+    "milton-keynes": {
+      "src": "/city-media/milton-keynes/1.jpg",
+      "creator": "Steizer at English Wikipedia",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Milton_Keynes_skyline.jpg"
+    },
+    "kyoto": {
+      "src": "/city-media/kyoto/1.jpg",
+      "creator": "Ray in Manila",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kinkakuji_(Golden_Pavilion),_Kyoto,_Japan_-_34036736784.jpg"
+    },
+    "hiroshima": {
+      "src": "/city-media/hiroshima/1.jpg",
+      "creator": "Rachelle Haun",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hiroshima-003-2_(49324583538).jpg"
+    },
+    "nara": {
+      "src": "/city-media/nara/1.jpg",
+      "creator": "Saigen Jiro",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kasuga-taisha,_chumon-1.jpg"
+    },
+    "kanazawa": {
+      "src": "/city-media/kanazawa/1.jpg",
+      "creator": "先従隗始",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kanazawa_Castle_20200820_04.jpg"
+    },
+    "yokohama": {
+      "src": "/city-media/yokohama/1.jpg",
+      "creator": "663highland",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yokohama_landmark_tower01s3200.jpg"
+    },
+    "kobe": {
+      "src": "/city-media/kobe/1.jpg",
+      "creator": "Balon Greyjoy",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20190901_Kobe_Port_Tower-1.jpg"
+    },
+    "sendai": {
+      "src": "/city-media/sendai/1.jpg",
+      "creator": "Neuropower",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skyscrapers_near_the_X-shaped_bridge_viewed_from_Sendai_castle_1.JPG"
+    },
+    "nagasaki": {
+      "src": "/city-media/nagasaki/1.jpg",
+      "creator": "Houjyou-Minori",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oura_Cathedral_20180623.jpg"
+    },
+    "naha": {
+      "src": "/city-media/naha/1.jpg",
+      "creator": "663highland",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saion_Square_Naha_Okinawa01s3s4500.jpg"
+    },
+    "takayama": {
+      "src": "/city-media/takayama/1.jpg",
+      "creator": "erysimum9",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Naka_Bridge_over_the_Miya_River,_Takayama_-_Oct_23,_2010.jpg"
+    },
+    "beppu": {
+      "src": "/city-media/beppu/1.jpg",
+      "creator": "Harm from Hasselt, Belgium",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beppu_Myoban_bridge.jpg"
+    },
+    "gran-canaria": {
+      "src": "/city-media/gran-canaria/1.jpg",
+      "creator": "Gerd Fahrenhorst",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gran_Canaria_GC-1_Bridge_over_Barranco_de_Tauro_9558.jpg"
+    },
+    "salzburg": {
+      "src": "/city-media/salzburg/1.jpg",
+      "creator": "Herbert Ortner , Vienna, Austria",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salzburg_Samstrasse.jpg"
+    },
+    "hallstatt": {
+      "src": "/city-media/hallstatt/1.jpg",
+      "creator": "Pavel.Shulekin",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hallstatt_cathedral_-_panoramio.jpg"
+    },
+    "bruges": {
+      "src": "/city-media/bruges/1.jpg",
+      "creator": "Tim Adams",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beguinage_Bridge_Bruges_Belgium.jpg"
+    },
+    "interlaken": {
+      "src": "/city-media/interlaken/1.jpg",
+      "creator": "Yannick Bammert",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rail_bridge_across_the_Aare_in_Interlaken_(4871673535).jpg"
+    },
+    "dubrovnik": {
+      "src": "/city-media/dubrovnik/1.jpg",
+      "creator": "Bengt Nyman from Vaxholm, Sweden",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dubrovnik_D81_4055_(38627453362).jpg"
+    },
+    "split": {
+      "src": "/city-media/split/1.jpg",
+      "creator": "TimeTravelRome",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peristyle_of_Diocletian%27s_Palace_-_Split_-_51387487617.jpg"
+    },
+    "ljubljana": {
+      "src": "/city-media/ljubljana/1.jpg",
+      "creator": "Andrew Milligan Sumo",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ljubljana_Old_Town,_Slovenia_(Old_Camera)_(33286165680).jpg"
+    },
+    "faro": {
+      "src": "/city-media/faro/1.jpg",
+      "creator": "Glen Bowman from Newcastle, England",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:FaroCathedral.jpg"
+    },
+    "valletta": {
+      "src": "/city-media/valletta/1.jpg",
+      "creator": "Ronny Siegel",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valletta_-_Our_Lady_of_Victories_Church.jpg"
+    },
+    "reykjavik": {
+      "src": "/city-media/reykjavik/1.jpg",
+      "creator": "Szilas",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk_Botanic_Garden_2014-08-02-2.jpg"
+    },
+    "tromso": {
+      "src": "/city-media/tromso/1.jpg",
+      "creator": "Bernt Rostad from Oslo, Norway",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Troms%C3%B8_Bridge_(8526973647).jpg"
+    },
+    "gdansk": {
+      "src": "/city-media/gdansk/1.jpg",
+      "creator": "Łukasz Golowanow",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gda%C5%84sk_21.JPG"
+    },
+    "matera": {
+      "src": "/city-media/matera/1.jpg",
+      "creator": "Sailko",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duomo_di_matera,_esterno,_portale_della_piazza.jpg"
+    },
+    "funchal": {
+      "src": "/city-media/funchal/1.jpg",
+      "creator": "Bengt Nyman",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madeira_4093.jpg"
+    },
+    "ronda": {
+      "src": "/city-media/ronda/1.jpg",
+      "creator": "Michal Osmenda from Brussels, Belgium",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Puente_Nuevo_in_Ronda_(7077354065).jpg"
+    },
+    "colmar": {
+      "src": "/city-media/colmar/1.jpg",
+      "creator": "Tangopaso",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Xmas_market_Colmar.jpg"
+    },
+    "tbilisi": {
+      "src": "/city-media/tbilisi/1.jpg",
+      "creator": "Kober",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_Tbilisi.JPG"
+    },
+    "batumi": {
+      "src": "/city-media/batumi/1.jpg",
+      "creator": "სანდრო at English Wikipedia",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Square_in_Batumi.jpg"
+    },
+    "almaty": {
+      "src": "/city-media/almaty/1.jpg",
+      "creator": "Irene2005",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ascension_Cathedral,_Almaty.jpg"
+    },
+    "astana": {
+      "src": "/city-media/astana/1.jpg",
+      "creator": "Ken and Nyetta",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Central_Downtown_Astana_pamorama.jpg"
+    },
+    "tashkent": {
+      "src": "/city-media/tashkent/1.jpg",
+      "creator": "Yury Golubev / Юрий Голубев",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tashkent_Cathedral_2007_4-197.jpg"
+    },
+    "bishkek": {
+      "src": "/city-media/bishkek/1.jpg",
+      "creator": "litt26",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ala-Too_Square_(7487412386).jpg"
+    },
+    "luxor": {
+      "src": "/city-media/luxor/1.jpg",
+      "creator": "Chrissie talk - Christian Rosenbaum Author on German Wikipedia: Chrissie talk",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor_westliche_Nilseite.jpg"
+    },
+    "aswan": {
+      "src": "/city-media/aswan/1.jpg",
+      "creator": "Marc Ryckaert ( MJJR )",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aswan_Coptic_Cathedral_R01.jpg"
+    },
+    "sharm-el-sheikh": {
+      "src": "/city-media/sharm-el-sheikh/1.jpg",
+      "creator": "Tanya Dedyukhina",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sharm_el_Sheikh_-_panoramio_(3).jpg"
+    },
+    "paphos": {
+      "src": "/city-media/paphos/1.jpg",
+      "creator": "George M. Groutas from Dali, Nicosia, Cyprus",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arminou,_Paphos_District,_Cyprus.jpg"
+    },
+    "aqaba": {
+      "src": "/city-media/aqaba/1.jpg",
+      "creator": "Adeeb Atwan",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Al-Hashemi_St.,_Aqaba,_Jordan_-_panoramio.jpg"
+    },
+    "marrakech": {
+      "src": "/city-media/marrakech/1.jpg",
+      "creator": "YoTuT from United States",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marrakech,_Morocco_(5421595453)_(5).jpg"
+    },
+    "kigali": {
+      "src": "/city-media/kigali/1.jpg",
+      "creator": "Chabad Lubavitch",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:1st_Night_2022_Kigali_City_Hall,_Rwanda_(1)_Hanukkah_awareness_campaign.jpg"
+    },
+    "victoria-falls": {
+      "src": "/city-media/victoria-falls/1.jpg",
+      "creator": "Chris Eason",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Bridge_at_Victoria_Falls.jpg"
+    },
+    "lalibela": {
+      "src": "/city-media/lalibela/1.jpg",
+      "creator": "Sailko",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lalibela,_san_giorgio,_esterno_24.jpg"
+    },
+    "cusco": {
+      "src": "/city-media/cusco/1.jpg",
+      "creator": "WMrapids",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cusco_skyline_-_October_2025.jpg"
+    },
+    "antigua-guatemala": {
+      "src": "/city-media/antigua-guatemala/1.jpg",
+      "creator": "Joseandres96",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Antigua_Guatemala.jpg"
+    },
+    "salvador": {
+      "src": "/city-media/salvador/1.jpg",
+      "creator": "Fotos Gov/Ba",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salvador_BA_(cropped)_2.jpg"
+    },
+    "iguazu": {
+      "src": "/city-media/iguazu/1.jpg",
+      "creator": "Tomfriedel",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iguazu_National_Park_Falls.jpg"
+    },
+    "oaxaca": {
+      "src": "/city-media/oaxaca/1.jpg",
+      "creator": "Tjeerd Wiersma from Amsterdam, The Netherlands",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church-Oaxaca.jpg"
+    },
+    "banos": {
+      "src": "/city-media/banos/1.jpg",
+      "creator": "DickClarkMises",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banos_waterfall.jpg"
+    },
+    "punta-del-este": {
+      "src": "/city-media/punta-del-este/1.jpg",
+      "creator": "mriaco ( NaBUru38's mother)",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punta_del_Este_2012_-_Plaza_de_los_Artesanos.JPG"
+    },
+    "cartagena": {
+      "src": "/city-media/cartagena/1.jpg",
+      "creator": "-- F3rn4nd0 07:10, 27 March 2007 (UTC)",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cartagena,_Colombia_skyline.jpg"
+    },
+    "nassau": {
+      "src": "/city-media/nassau/1.jpg",
+      "creator": "Quintin Soloviev",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nassau,_Bahamas_aerial_view_(cropped).jpg"
+    },
+    "bridgetown": {
+      "src": "/city-media/bridgetown/1.jpg",
+      "creator": "regani",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridgetown_barbados_chamberlain_bridge.jpg"
+    },
+    "george-town-cayman": {
+      "src": "/city-media/george-town-cayman/1.jpg",
+      "creator": "rh43",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:96-124_S_Church_St,_George_Town,_Cayman_Islands_-_panoramio_(1).jpg"
+    },
+    "tulum": {
+      "src": "/city-media/tulum/1.jpg",
+      "creator": "Gary Todd from Xinzheng, China",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tulum_Great_Temple_%26_Temple_of_Descending_God_(9790836565).jpg"
+    },
+    "cancun": {
+      "src": "/city-media/cancun/1.jpg",
+      "creator": "dronepicr",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cancun_Strand_Luftbild_(22143397586).jpg"
+    },
+    "luang-prabang": {
+      "src": "/city-media/luang-prabang/1.jpg",
+      "creator": "josef knecht",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luang_Prabang_-_Temple_-_panoramio.jpg"
+    },
+    "hoi-an": {
+      "src": "/city-media/hoi-an/1.jpg",
+      "creator": "Chainwit.",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2024_H%E1%BB%99i_An_-_Japanese_Covered_Bridge_(Ch%C3%B9a_C%E1%BA%A7u)_after_renovation_-_img_11.jpg"
+    },
+    "hue": {
+      "src": "/city-media/hue/1.jpg",
+      "creator": "Supanut Arunoprayote",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gate_in_Imperial_City,_Hu%E1%BA%BF_(III).jpg"
+    },
+    "da-nang": {
+      "src": "/city-media/da-nang/1.jpg",
+      "creator": "Trung Le",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Golden_Bridge_(Vietnam).jpg"
+    },
+    "da-lat": {
+      "src": "/city-media/da-lat/1.jpg",
+      "creator": "thalling55",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dalat.jpg"
+    },
+    "siem-reap": {
+      "src": "/city-media/siem-reap/1.jpg",
+      "creator": "David Sim",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dawn_at_the_temple_Ankor_Wat_at_sunrise,_Siem_Reap,_Cambodia.jpg"
+    },
+    "ubud": {
+      "src": "/city-media/ubud/1.jpg",
+      "creator": "Shawn Allen from San Francisco, CA, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ubud_temple_entrance.jpg"
+    },
+    "chiang-mai": {
+      "src": "/city-media/chiang-mai/1.jpg",
+      "creator": "Supanut Arunoprayote",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wat_Phra_That_Doi_Suthep_(I).jpg"
+    },
+    "chiang-rai": {
+      "src": "/city-media/chiang-rai/1.jpg",
+      "creator": "User: (WT-shared) Roundtheworld at  wts wikivoyage 13:06, 9 August 2010 (EDT)",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chiang_Rai_Clock_Tower.JPG"
+    },
+    "krabi": {
+      "src": "/city-media/krabi/1.jpg",
+      "creator": "Максим Улитин",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sala_Dan,_Ko_Lanta_District,_Krabi,_Thailand_-_panoramio_(25).jpg"
+    },
+    "phuket": {
+      "src": "/city-media/phuket/1.jpg",
+      "creator": "Roma Neus",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Big_Budda%22_Phuket_2014_february_-_panoramio_(2).jpg"
+    },
+    "george-town-penang": {
+      "src": "/city-media/george-town-penang/1.jpg",
+      "creator": "LEE 003",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:25_Acheen_Street_(Swee_Hock_Chan).jpg"
+    },
+    "vang-vieng": {
+      "src": "/city-media/vang-vieng/1.jpg",
+      "creator": "adam fletcher",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bridge_of_Death_-_Vang_Vieng,_Laos.jpg"
+    },
+    "varanasi": {
+      "src": "/city-media/varanasi/1.jpg",
+      "creator": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Varanasi,_India,_Boats,_Ganges_River.jpg"
+    },
+    "udaipur": {
+      "src": "/city-media/udaipur/1.jpg",
+      "creator": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Udaipur,_India,_Jag_Mandir_Palace.jpg"
+    },
+    "jaisalmer": {
+      "src": "/city-media/jaisalmer/1.jpg",
+      "creator": "Anagoria",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20170309_094057_Jaisalmer_fort_anagoria.JPG"
+    },
+    "munnar": {
+      "src": "/city-media/munnar/1.jpg",
+      "creator": "www.eatoutzone.com",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tea_plantations_in_Munnar_-_panoramio.jpg"
+    },
+    "galle": {
+      "src": "/city-media/galle/1.jpg",
+      "creator": "shankar s. from sharjah, united arab emirates",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_inside_Galle_fort_(7567650658).jpg"
+    },
+    "pokhara": {
+      "src": "/city-media/pokhara/1.jpg",
+      "creator": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pokhara,_Phewa_Lake,_Nepal.jpg"
+    },
+    "yangshuo": {
+      "src": "/city-media/yangshuo/1.jpg",
+      "creator": "E. B. from Phnom Penh, Cambodia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Li_River,_Yangshuo,_China.jpg"
+    },
+    "queenstown": {
+      "src": "/city-media/queenstown/1.jpg",
+      "creator": "Bernard Spragg. NZ from Christchurch, New Zealand",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Queenstown_1_(8168013172).jpg"
+    },
+    "nadi": {
+      "src": "/city-media/nadi/1.jpg",
+      "creator": "Ben Turner from Georgetown, DC, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hindu_Temple_in_Nadi,_Fiji.jpg"
+    },
+    "granada-nicaragua": {
+      "src": "/city-media/granada-nicaragua/1.jpg",
+      "creator": "Elemaki",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:06.Plaza_de_la_Independencia_de_Granada.JPG"
+    },
+    "las-vegas": {
+      "src": "/city-media/las-vegas/1.jpg",
+      "creator": "Ronnie Macdonald from Chelmsford, United Kingdom",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sahara_(4068107356).jpg"
+    },
+    "venice": {
+      "src": "/city-media/venice/1.jpg",
+      "creator": "Zairon",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Venezia_Basilica_di_San_Marco_Fassade_2.jpg"
+    },
+    "ibiza": {
+      "src": "/city-media/ibiza/1.jpg",
+      "creator": "Andy Flatman from Ipswich, UK",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cathedral_-_Ibiza_Town_(250670072).jpg"
+    },
+    "santorini": {
+      "src": "/city-media/santorini/1.jpg",
+      "creator": "Christopher Down",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Skaros_Rock.jpg"
+    },
+    "new-orleans": {
+      "src": "/city-media/new-orleans/1.jpg",
+      "creator": "2C2K Photography",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jackson_Square_New_Orleans_-_General_Jackson_statue_-_20_Feb_2022.jpg"
+    },
+    "key-west": {
+      "src": "/city-media/key-west/1.jpg",
+      "creator": "Boston Public Library",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bahia_Honda_Bridge,_highest_span_of_Overseas_Highway_on_way_to_Key_West,_Florida.jpg"
+    },
+    "banff": {
+      "src": "/city-media/banff/1.jpg",
+      "creator": "Daniel from Glasgow, United Kingdom",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_day_in_Banff_(48743834378).jpg"
+    },
+    "capri": {
+      "src": "/city-media/capri/1.jpg",
+      "creator": "Unknown author Unknown author",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capri,_la_piazzetta.jpg"
+    },
+    "amalfi": {
+      "src": "/city-media/amalfi/1.jpg",
+      "creator": "Elliott Brown from Birmingham, United Kingdom",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Piazza_del_Duomo_-_Amalfi_-_Cathedral_of_Amalfi_(7679156090).jpg"
+    },
+    "lake-como": {
+      "src": "/city-media/lake-como/1.jpg",
+      "creator": "Guilhem Vellut from Annecy, France",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bellagio_(49591397638).jpg"
+    },
+    "st-tropez": {
+      "src": "/city-media/st-tropez/1.jpg",
+      "creator": "Pgmail",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Place_Auguste-Blanqui_%E2%80%93_Gendarmerie_de_Saint-Tropez_(2011).jpg"
+    },
+    "bordeaux": {
+      "src": "/city-media/bordeaux/1.jpg",
+      "creator": "Bert Kaufmann from Roermond, Netherlands",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bordeaux_(2418988310).jpg"
+    },
+    "monaco": {
+      "src": "/city-media/monaco/1.jpg",
+      "creator": "Ivelin Vraykov",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Cathedral_of_Monaco_1290.jpg"
+    },
+    "zermatt": {
+      "src": "/city-media/zermatt/1.jpg",
+      "creator": "Christopher Michel from San Francisco, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2008Nov10_switzerland_2342_(3018607577).jpg"
+    },
+    "innsbruck": {
+      "src": "/city-media/innsbruck/1.jpg",
+      "creator": "lienyuan lee",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Town_Square_Innsbruck_%E8%8C%B5%E6%96%AF%E5%B8%83%E9%AD%AF%E5%85%8B%E5%B8%82%E5%BB%A3%E5%A0%B4_-_panoramio.jpg"
+    },
+    "san-sebastian": {
+      "src": "/city-media/san-sebastian/1.jpg",
+      "creator": "Zarateman",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:San_Sebasti%C3%A1n_-_Ayuntamiento_10.jpg"
+    },
+    "cordoba": {
+      "src": "/city-media/cordoba/1.jpg",
+      "creator": "James (Jim) Gordon",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roman_Bridge,_C%C3%B3rdoba,_Espana.jpg"
+    },
+    "rhodes": {
+      "src": "/city-media/rhodes/1.jpg",
+      "creator": "Jebulon",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Temple_Apollon_Rhodes.jpg"
+    },
+    "heraklion": {
+      "src": "/city-media/heraklion/1.jpg",
+      "creator": "Jebulon",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Agios_Minas_cathedral_Heraklion.jpg"
+    },
+    "jerusalem": {
+      "src": "/city-media/jerusalem/1.jpg",
+      "creator": "Martin Furtschegger",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blick_vom_Tempelberg_auf_die_Kircht%C3%BCrme_des_christlichen_Viertels_von_Jerusalem_-_panoramio.jpg"
+    },
+    "tangier": {
+      "src": "/city-media/tangier/1.jpg",
+      "creator": "Yvrsigmatech",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tangiers,_Morocco_(55490474480).jpg"
+    },
+    "sousse": {
+      "src": "/city-media/sousse/1.jpg",
+      "creator": "Jorge Franganillo",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Port_El_Kantaoui_-_panoramio_(19).jpg"
+    },
+    "hurghada": {
+      "src": "/city-media/hurghada/1.jpg",
+      "creator": "Sowr",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hurghada_in_2012.jpg"
+    },
+    "mombasa": {
+      "src": "/city-media/mombasa/1.jpg",
+      "creator": "Leo Hempstone",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mombasa_Island.jpg"
+    },
+    "st-lucia": {
+      "src": "/city-media/st-lucia/1.jpg",
+      "creator": "gailhampshire from Cradley, Malvern, U.K",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castries_Cathedral._-_Flickr_-_gailhampshire.jpg"
+    },
+    "aruba": {
+      "src": "/city-media/aruba/1.jpg",
+      "creator": "David Stanley from Nanaimo, Canada",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Downtown_Oranjestad,_Aruba_(4901401611).jpg"
+    },
+    "curacao": {
+      "src": "/city-media/curacao/1.jpg",
+      "creator": "Wladimir Balentien",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luis_Brion_Square_Willemstad_Curacao.jpg"
+    },
+    "puerto-vallarta": {
+      "src": "/city-media/puerto-vallarta/1.jpg",
+      "creator": "TerryDOtt",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:View_of_the_coast_of_Puerto_Vallarta.jpg"
+    },
+    "playa-del-carmen": {
+      "src": "/city-media/playa-del-carmen/1.jpg",
+      "creator": "Drew Shuller",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Modern_Cathedral_in_Playa_Del_Carmen_02718.jpg"
+    },
+    "aguas-calientes": {
+      "src": "/city-media/aguas-calientes/1.jpg",
+      "creator": "Elemaki",
+      "licence": "CC BY 2.5",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aguas_Calientes.JPG"
+    },
+    "valparaiso": {
+      "src": "/city-media/valparaiso/1.jpg",
+      "creator": "Robert Cutts from Bristol, England, UK",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catedral_de_Valpara%C3%ADso.jpg"
+    },
+    "mendoza": {
+      "src": "/city-media/mendoza/1.jpg",
+      "creator": "CavernSaga",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Mendoza.png"
+    },
+    "langkawi": {
+      "src": "/city-media/langkawi/1.jpg",
+      "creator": "Dylan Walters",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Langkawi_Sky_Bridge_3.jpg"
+    },
+    "ha-long": {
+      "src": "/city-media/ha-long/1.jpg",
+      "creator": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Halong_Bay,_Rock_formations_in_fog.jpg"
+    },
+    "sapa": {
+      "src": "/city-media/sapa/1.jpg",
+      "creator": "Jon Wick",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Village_vietnam_sapa_bridge.jpg"
+    },
+    "pai": {
+      "src": "/city-media/pai/1.jpg",
+      "creator": "Tomjonescoaley",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bamboo_bridge_over_Pai_River.jpg"
+    },
+    "bagan": {
+      "src": "/city-media/bagan/1.jpg",
+      "creator": "Francisco Anzola",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bagan_S_Skyline_(226784739).jpeg"
+    },
+    "kandy": {
+      "src": "/city-media/kandy/1.jpg",
+      "creator": "McKay Savage from Chennai, India",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg"
+    },
+    "shimla": {
+      "src": "/city-media/shimla/1.jpg",
+      "creator": "Kirtibhatia123",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shali_Tibba_Temple,_Shimla.jpg"
+    },
+    "rishikesh": {
+      "src": "/city-media/rishikesh/1.jpg",
+      "creator": "meg and rahul",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rishikesh_view_across_bridge.jpg"
+    },
+    "amritsar": {
+      "src": "/city-media/amritsar/1.jpg",
+      "creator": "Harvinder Chandigarh",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Complete_view_of_Golden_Temple_complex_09.jpg"
+    },
+    "gyeongju": {
+      "src": "/city-media/gyeongju/1.jpg",
+      "creator": "Unknown author Unknown author",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lotus_Flower_Bridge_and_Seven_Treasure_Bridge_at_Bulguksa_in_Gyeongju,_Korea.jpg"
+    },
+    "kota-kinabalu": {
+      "src": "/city-media/kota-kinabalu/1.jpg",
+      "creator": "To see all my photos, search for 'thienzieyung'! :) from Kota kinabalu, Malaysia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kota_Kinabalu,_Sabah,_Malaysia-1June2011.jpg"
+    },
+    "cairns": {
+      "src": "/city-media/cairns/1.jpg",
+      "creator": "Jack Bain",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cairns_City_and_Mooroobool_Range_QUT-7267.jpg"
+    },
+    "gold-coast": {
+      "src": "/city-media/gold-coast/1.jpg",
+      "creator": "Riley from Christchurch, New Zealand",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Surfers_Paradise,_Gold_Coast,_Queensland,_Australia_(8066143511).jpg"
+    },
+    "san-pedro-la-laguna": {
+      "src": "/city-media/san-pedro-la-laguna/1.jpg",
+      "creator": "Unknown",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lago_Atitl%C3%A0n.JPG"
+    },
+    "mykonos": {
+      "src": "/city-media/mykonos/1.jpg",
+      "creator": "Jason Blackeye jeisblack",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mykonos_Windmill_(Unsplash).jpg"
+    },
+    "koh-samui": {
+      "src": "/city-media/koh-samui/1.jpg",
+      "creator": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Samui,_Sea_beach,_Blue_sky,_Thailand.jpg"
+    },
+    "zurich": {
+      "src": "/city-media/zurich/1.jpg",
+      "creator": "-wuppertaler",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACH_Z%C3%BCrich%2C_Limmat_001.jpg"
+    },
+    "wadi-musa": {
+      "src": "/city-media/wadi-musa/1.jpg",
+      "creator": "David Berkowitz from New York, NY, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAl_Khazneh_%28The_Treasury%29_-_Petra%2C_Jordan_-_14_Oct._2009.jpg"
+    },
+    "zanzibar-city": {
+      "src": "/city-media/zanzibar-city/1.jpg",
+      "creator": "Vito Cirielli",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACasa_delle_Meraviglie%2C_Stone_Town%2C_Zanzibar.jpg"
+    },
+    "lagos": {
+      "src": "/city-media/lagos/1.jpg",
+      "creator": "Jeremy Weate from Abuja, Nigeria",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A2014_Tinubu_Square_Lagos_Nigeria_14640600637.jpg"
+    },
+    "oslo": {
+      "src": "/city-media/oslo/1.jpg",
+      "creator": "Tore Urnes",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AOslo_Opera_House.jpg"
+    },
+    "bariloche": {
+      "src": "/city-media/bariloche/1.jpg",
+      "creator": "Gajes del Youtuber",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AVista_a%C3%A9rea_de_Bariloche_y_la_Catedral.jpg"
+    },
+    "lanzarote": {
+      "src": "/city-media/lanzarote/1.jpg",
+      "creator": "Martin Weinhardt",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AArrecife_Lanzarote_Canary_Islands_%28156610565%29.jpeg"
+    },
+    "bora-bora": {
+      "src": "/city-media/bora-bora/1.jpg",
+      "creator": "Taka-0905",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABorabora.jpg"
+    },
+    "chefchaouen": {
+      "src": "/city-media/chefchaouen/1.jpg",
+      "creator": "Emilien Lebourgeois",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A20230914_12h5138EX_Chefchaouen_%2853256409728%29.jpg"
+    },
+    "essaouira": {
+      "src": "/city-media/essaouira/1.jpg",
+      "creator": "Jerzy Strzelecki",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASkala_de_Ville.jpg"
+    },
+    "florence": {
+      "src": "/city-media/florence/1.jpg",
+      "creator": "MajaK.",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACathedral_of_Santa_Maria%2C_Florence_-_panoramio_%282%29.jpg"
+    },
+    "male": {
+      "src": "/city-media/male/1.jpg",
+      "creator": "David Stanley from Nanaimo, Canada",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AMale_Waterfront_%2832822673711%29.jpg"
+    },
+    "san-miguel-de-allende": {
+      "src": "/city-media/san-miguel-de-allende/1.jpg",
+      "creator": "Russ Bowling from Greenwood, SC, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASan_Miguel_Allende_%2813744662985%29.jpg"
+    },
+    "jaipur": {
+      "src": "/city-media/jaipur/1.jpg",
+      "creator": "Knowledge Seeker",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJantar_Mantar_at_Jaipur.jpg"
+    },
+    "el-nido": {
+      "src": "/city-media/el-nido/1.jpg",
+      "creator": "Vyacheslav Argenberg",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ALimestone_islands_in_Bacuit_Bay%2C_El_Nido%2C_Palawan%2C_Philippines.jpg"
+    },
+    "dublin": {
+      "src": "/city-media/dublin/1.jpg",
+      "creator": "psyberartist",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A1HaPenny_Bridge12_%288158671221%29.jpg"
+    },
+    "rome": {
+      "src": "/city-media/rome/1.jpg",
+      "creator": "Jean-Pol GRANDMONT",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A0_Colosseum_-_Rome_20110929_%281%29.JPG"
+    },
+    "positano": {
+      "src": "/city-media/positano/1.jpg",
+      "creator": "AML KING",
+      "licence": "CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APositano_Panoramic_view.jpg"
+    },
+    "bali-denpasar": {
+      "src": "/city-media/bali-denpasar/1.jpg",
+      "creator": "trezy humanoiz from Denpasar, indonesia",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_Bajra_Sandhi_Monument_Denpasar_Bali_Indonesia.jpg"
+    },
+    "shenzhen": {
+      "src": "/city-media/shenzhen/1.jpg",
+      "creator": "xiquinhosilva",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A16751-Shenzhen_%2835129108984%29.jpg"
+    },
+    "lisbon": {
+      "src": "/city-media/lisbon/1.jpg",
+      "creator": "Shadowgate from Novara, ITALY",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABelem_Tower_%2833641421694%29_%28cropped%29.jpg"
+    },
+    "goa": {
+      "src": "/city-media/goa/1.jpg",
+      "creator": "Amey Hegde",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AGMC_building.jpg"
+    },
+    "bled": {
+      "src": "/city-media/bled/1.jpg",
+      "creator": "Human write at English Wikipedia",
+      "licence": "Public domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABled_island_July_2005.jpg"
+    },
+    "jeju": {
+      "src": "/city-media/jeju/1.jpg",
+      "creator": "lumoplank",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AJeju%2C_assorted_-_Jeju2570.jpg"
+    },
+    "boracay": {
+      "src": "/city-media/boracay/1.jpg",
+      "creator": "Tuderna",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APuka_Beach_Boracay_-_panoramio_-_Tuderna_%282%29.jpg"
+    },
+    "salalah": {
+      "src": "/city-media/salalah/1.jpg",
+      "creator": "mustafa hesham",
+      "licence": "CC BY 3.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3A%D8%AC%D8%A7%D9%85%D8%B9_%D8%A7%D9%84%D8%B4%D9%86%D9%81%D8%B1%D9%89_-_panoramio.jpg"
+    },
+    "edinburgh": {
+      "src": "/city-media/edinburgh/1.jpg",
+      "creator": "Andrew Colin",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ASkyline_of_Edinburgh.jpg"
+    },
+    "ushuaia": {
+      "src": "/city-media/ushuaia/1.jpg",
+      "creator": "Deensel",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AUshuaia_aerial_panorama.jpg"
+    },
+    "belo-horizonte": {
+      "src": "/city-media/belo-horizonte/1.jpg",
+      "creator": "Marina Campos Vinhal",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3APraca_do_Papa%2C_Belo_Horizonte_%28cropped%292.jpg"
+    },
+    "boston": {
+      "src": "/city-media/boston/1.jpg",
+      "creator": "Ajay Suresh from New York, NY, USA",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ABoston_-Massachusetts_State_House_%2848718911666%29.jpg"
+    },
+    "chania": {
+      "src": "/city-media/chania/1.jpg",
+      "creator": "dronepicr",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_the_Old_Venetian_Harbour_in_Chania%2C_Greece.jpg"
+    },
+    "xi-an": {
+      "src": "/city-media/xi-an/1.jpg",
+      "creator": "xiquinhosilva",
+      "licence": "CC BY 2.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3ACity_wall_of_Xi%27an_51550-Xian_%2827959363326%29.jpg"
+    },
+    "amman": {
+      "src": "/city-media/amman/1.jpg",
+      "creator": "Makeandtoss",
+      "licence": "CC0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File%3AView_of_the_New_Abdali_from_the_northeast%2C_Amman%2C_2024.jpg"
+    }
   }
- }
 }
