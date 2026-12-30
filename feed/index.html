@@ -306,6 +306,80 @@
       }
     }
 
+    function asUtc(value) {
+      if (!value) return value;
+      const text = String(value);
+      if (/Z$|[+-]\d\d:?\d\d$/.test(text)) return text;
+      return text + 'Z';
+    }
+
+    function readingRowsFrom(rows, kind) {
+      const latest = new Map();
+      rows.forEach((row) => {
+        const value = Number(row.value);
+        if (!Number.isFinite(value) || value === 0) return;
+        const slug = row.city_slug;
+        if (!slug || latest.has(slug)) return;
+        const when = asUtc(row.fetched_at);
+        if (kind === 'pulse') {
+          latest.set(slug, {
+            id: 'reading-pulse-' + slug,
+            city_slug: slug,
+            mode: 'watch',
+            intensity: value,
+            readingText: value.toFixed(1) + '/10',
+            note: 'News sentiment ' + value.toFixed(1) + '/10.',
+            created_at: when,
+            profiles: null,
+            is_synthetic: true,
+          });
+        } else {
+          latest.set(slug, {
+            id: 'reading-aqi-' + slug,
+            city_slug: slug,
+            mode: 'watch',
+            intensity: value,
+            readingText: 'AQI ' + Math.round(value),
+            note: 'Air quality index ' + Math.round(value) + '.',
+            created_at: when,
+            profiles: null,
+            is_synthetic: true,
+          });
+        }
+      });
+      return latest;
+    }
+
+    async function freshReadingRows() {
+      const headers = { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, Accept: 'application/json' };
+      async function get(metric) {
+        try {
+          const resp = await fetch(
+            SUPABASE_URL + '/rest/v1/readings?select=city_slug,metric,value,label,fetched_at&metric=eq.' + metric + '&order=fetched_at.desc&limit=1000',
+            { headers }
+          );
+          if (!resp.ok) return [];
+          const data = await resp.json();
+          return Array.isArray(data) ? data : [];
+        } catch (e) {
+          return [];
+        }
+      }
+      const pair = await Promise.all([get('sentiment_score'), get('air_quality_index')]);
+      const pulseLatest = readingRowsFrom(pair[0], 'pulse');
+      const airLatest = readingRowsFrom(pair[1], 'air');
+      const cutoff = Date.now() - 48 * 3600000;
+      const merged = new Map(airLatest);
+      pulseLatest.forEach((row, slug) => {
+        const t = new Date(row.created_at).getTime();
+        if (Number.isFinite(t) && t >= cutoff) merged.set(slug, row);
+      });
+      return Array.from(merged.values()).filter((row) => {
+        const t = new Date(row.created_at).getTime();
+        return Number.isFinite(t) && (Date.now() - t) <= 7 * 24 * 3600000;
+      });
+    }
+
     function isStale(rows) {
       if (!rows.length) return true;
       const newest = Math.max.apply(null, rows.map(r => new Date(r.created_at).getTime()).filter(n => Number.isFinite(n)));
@@ -327,7 +401,7 @@
             <a class="feed-city" href="/cities/${esc(slug)}.html" data-city-link="${esc(slug)}" data-city-nav="false">${esc(cityName(slug))}</a>
             <span class="feed-name${editorial ? ' gt-editorial-label' : ''}">${esc(name)}</span>
             <span class="feed-mode">${esc(MODE_LABELS[row.mode] || row.mode)}</span>
-            <span class="feed-intensity">${Number(row.intensity)}/10</span>
+            <span class="feed-intensity">${esc(row.readingText || (Number(row.intensity) ? Number(row.intensity) + "/10" : ""))}</span>
           </div>
           ${row.note ? `<p class="feed-note">${esc(row.note)}</p>` : ''}
           <time class="feed-time" datetime="${esc(row.created_at)}">${esc(GlotempCore.getTimeAgo(new Date(row.created_at)))}</time>
@@ -351,11 +425,11 @@
         );
         if (resp.ok) rows = await resp.json();
       } catch (e) { /* falls through to the seed set below */ }
+      rows = (rows || []).filter((row) => Number(row.intensity) > 0);
       if (isStale(rows)) {
-        const snaps = await snapshotRows();
-        if (snaps.length) rows = snaps;
-        else if (!rows.length) rows = seedRows();
-        else rows = seedRows().concat(rows);
+        const fresh = await freshReadingRows();
+        if (fresh.length) rows = fresh;
+        else rows = (rows || []).filter((row) => Number(row.intensity) > 0);
       }
       if (!rows.length) rows = seedRows();
       if (!rows.length) {
